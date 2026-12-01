@@ -50,7 +50,22 @@ window.DATA = (function () {
     b('amazon-eventual', 'amazon', 'Eventually Consistent — Werner Vogels’ classic', 'Eventually Consistent - Revisited', 2008, 8, ['Consistency', 'Replication']),
     b('amazon-retries', 'amazon', 'Timeouts, retries and backoff with jitter', 'Timeouts, retries, and backoff with jitter', 2019, 9, ['Resilience', 'Retries', 'Backoff']),
     b('figma-multiplayer', 'figma', 'How Figma’s multiplayer editing works', 'How Figma’s multiplayer technology works', 2019, 9, ['CRDT', 'Real-time', 'WebSockets']),
-    b('figma-sharding', 'figma', 'Scaling Postgres at Figma: vertical then horizontal sharding', 'How Figma’s databases team lived to tell the scale', 2024, 9, ['Postgres', 'Sharding'])
+    b('figma-sharding', 'figma', 'Scaling Postgres at Figma: vertical then horizontal sharding', 'How Figma’s databases team lived to tell the scale', 2024, 9, ['Postgres', 'Sharding']),
+    b('netflix-hystrix', 'netflix', 'Hystrix: circuit breakers, bulkheads and fallbacks at Netflix', 'Introducing Hystrix for Resilience Engineering', 2012, 8, ['Resilience', 'Circuit Breaker', 'Bulkhead']),
+    b('uber-h3', 'uber', 'H3: Uber’s hexagonal grid for geospatial indexing', 'H3: Uber’s Hexagonal Hierarchical Spatial Index', 2018, 8, ['Geospatial', 'Indexing', 'Marketplace']),
+    b('discord-go-rust', 'discord', 'Why Discord moved a hot service from Go to Rust', 'Why Discord is switching from Go to Rust', 2020, 8, ['Rust', 'GC', 'Latency']),
+    b('shopify-semian', 'shopify', 'Semian and resiliency engineering for flash sales', 'Building and Testing Resilient Ruby on Rails Applications', 2014, 8, ['Resilience', 'Circuit Breaker', 'Bulkhead']),
+    b('stripe-ratelimiters', 'stripe', 'Four rate limiters that keep Stripe’s API up', 'Scaling your API with rate limiters', 2017, 8, ['Rate Limiting', 'Load Shedding', 'API Design']),
+    b('cloudflare-quicksilver', 'cloudflare', 'Quicksilver: replicating config to every edge server in seconds', 'Introducing Quicksilver: Configuration Distribution at Internet Scale', 2020, 8, ['Replication', 'Config', 'KV Store']),
+    b('meta-shardmanager', 'meta', 'Shard Manager: a generic platform for sharded services', 'Scaling services with Shard Manager', 2020, 8, ['Sharding', 'Platform', 'Load Balancing']),
+    b('linkedin-samza', 'linkedin', 'Samza: stateful stream processing with local state', 'Apache Samza: LinkedIn’s Real-time Stream Processing Framework', 2013, 8, ['Stream Processing', 'Kafka', 'State']),
+    b('slack-outage-2021', 'slack', 'Slack’s January 4, 2021 outage: when scaling met the network', 'Slack’s Outage on January 4th 2021', 2021, 8, ['Postmortem', 'Autoscaling', 'Networking']),
+    b('airbnb-minerva', 'airbnb', 'Minerva: one consistent definition for every metric', 'How Airbnb Achieved Metric Consistency at Scale', 2021, 8, ['Data Platform', 'Metrics', 'Semantic Layer']),
+    b('spotify-fleet', 'spotify', 'Fleet Management: changing thousands of repos automatically', 'Spotify’s Shift to a Fleet-First Mindset', 2023, 8, ['Platform Engineering', 'Automation', 'Dependencies']),
+    b('dropbox-mypy', 'dropbox', 'Type-checking 4 million lines of Python', 'Our journey to type checking 4 million lines of Python', 2019, 8, ['Type Safety', 'Migration', 'DevEx']),
+    b('google-maglev', 'google', 'Maglev: Google’s software network load balancer', 'Maglev: A Fast and Reliable Software Network Load Balancer', 2016, 9, ['Load Balancing', 'Consistent Hashing', 'Networking']),
+    b('amazon-static-stability', 'amazon', 'Static stability: surviving failures without making changes', 'Static stability using Availability Zones', 2020, 8, ['Resilience', 'Availability Zones', 'Architecture']),
+    b('figma-livegraph', 'figma', 'LiveGraph: real-time data fetching at Figma', 'LiveGraph: real-time data fetching at Figma', 2021, 8, ['Real-time', 'CDC', 'Subscriptions'])
   ];
 
   // p(id, title, authors, year, venue, mins, tags, era)
@@ -77,21 +92,57 @@ window.DATA = (function () {
     p('attention', 'Attention Is All You Need', 'Vaswani et al.', 2017, 'NeurIPS', 12, ['AI', 'Transformers']),
     p('scaling-laws', 'Scaling Laws for Neural Language Models', 'Kaplan et al.', 2020, 'arXiv (OpenAI)', 9, ['AI', 'LLMs']),
     p('rag', 'Retrieval-Augmented Generation for Knowledge-Intensive NLP', 'Lewis et al.', 2020, 'NeurIPS', 10, ['AI', 'RAG']),
-    p('react', 'ReAct: Synergizing Reasoning and Acting in Language Models', 'Yao et al.', 2022, 'ICLR 2023', 9, ['AI', 'Agents'])
+    p('react', 'ReAct: Synergizing Reasoning and Acting in Language Models', 'Yao et al.', 2022, 'ICLR 2023', 9, ['AI', 'Agents']),
+    p('chubby', 'The Chubby Lock Service for Loosely-Coupled Distributed Systems', 'Mike Burrows', 2006, 'OSDI', 10, ['Coordination', 'Consensus', 'Google']),
+    p('dremel', 'Dremel: Interactive Analysis of Web-Scale Datasets', 'Melnik et al.', 2010, 'VLDB', 10, ['Analytics', 'Storage', 'Google']),
+    p('crdt', 'Conflict-free Replicated Data Types', 'Shapiro, Preguiça, Baquero, Zawirski', 2011, 'SSS', 10, ['Consistency', 'Replication']),
+    p('memcache-fb', 'Scaling Memcache at Facebook', 'Nishtala et al.', 2013, 'NSDI', 11, ['Caching', 'Consistency']),
+    p('dataflow-model', 'The Dataflow Model', 'Akidau et al.', 2015, 'VLDB', 11, ['Streaming', 'Batch', 'Google']),
+    p('zanzibar', 'Zanzibar: Google’s Consistent, Global Authorization System', 'Pang et al.', 2019, 'USENIX ATC', 10, ['Security', 'Consistency', 'Google']),
+    p('metastable', 'Metastable Failures in Distributed Systems', 'Bronson, Aghayev, Charapko, Zhu', 2021, 'HotOS', 9, ['Reliability', 'Latency']),
+    p('lora', 'LoRA: Low-Rank Adaptation of Large Language Models', 'Hu et al.', 2021, 'ICLR 2022', 9, ['AI', 'Fine-tuning']),
+    p('dynamodb-2022', 'Amazon DynamoDB: A Scalable, Predictably Performant, Fully Managed NoSQL Database', 'Elhemali et al.', 2022, 'USENIX ATC', 11, ['Storage', 'NoSQL', 'Cloud']),
+    p('instructgpt', 'Training Language Models to Follow Instructions with Human Feedback', 'Ouyang et al.', 2022, 'NeurIPS', 10, ['AI', 'LLMs', 'Alignment']),
+    p('chain-of-thought', 'Chain-of-Thought Prompting Elicits Reasoning in Large Language Models', 'Wei et al.', 2022, 'NeurIPS', 8, ['AI', 'Prompting']),
+    p('vllm', 'Efficient Memory Management for LLM Serving with PagedAttention (vLLM)', 'Kwon et al.', 2023, 'SOSP', 10, ['AI', 'LLM Serving'])
+  ];
+
+  // c(id, title, mins, tags) — concept primers that connect papers and posts
+  const c = (id, title, blurb, mins, tags) => ({ id, title, blurb, mins, tags, kind: 'concept' });
+  const concepts = [
+    c('consistent-hashing', 'Consistent hashing', 'Spread keys over nodes so adding a node moves only a sliver of data.', 7, ['Partitioning', 'Load Balancing']),
+    c('sharding', 'Partitioning & sharding', 'Choosing shard keys, hot spots, resharding and cross-shard queries.', 8, ['Partitioning', 'Sharding', 'Databases']),
+    c('replication-consistency', 'Replication & consistency models', 'Leader/follower, multi-leader, leaderless — and what each read guarantee means.', 9, ['Replication', 'Consistency']),
+    c('consensus', 'Consensus & leader election', 'Why majorities, terms and fencing tokens keep one leader in charge.', 8, ['Consensus', 'Coordination']),
+    c('caching', 'Caching patterns', 'Cache-aside, write-through, invalidation, stampedes and TTL strategy.', 8, ['Caching', 'Latency']),
+    c('storage-engines', 'Storage engines: B-trees vs LSM trees', 'How databases lay data on disk, and why it decides your write and read costs.', 8, ['Storage', 'Databases']),
+    c('messaging', 'Queues, logs & backpressure', 'Kafka vs RabbitMQ, delivery semantics, ordering, consumer lag and DLQs.', 9, ['Kafka', 'Messaging', 'Streaming']),
+    c('idempotency', 'Idempotency & exactly-once', 'Why exactly-once is an end-to-end property and how to build it.', 7, ['Idempotency', 'Payments', 'Kafka']),
+    c('transactions-sagas', 'Distributed transactions: 2PC, sagas & outbox', 'Keeping data consistent across services without a global transaction.', 9, ['Microservices', 'Consistency', 'Transactions']),
+    c('resilience', 'Resilience patterns', 'Timeouts, retries, circuit breakers, bulkheads, load shedding and fallbacks.', 8, ['Resilience', 'Reliability']),
+    c('rate-limiting', 'Rate limiting algorithms', 'Token bucket, leaky bucket, fixed and sliding windows — and distributed limits.', 7, ['Rate Limiting', 'API Design']),
+    c('load-balancing', 'Load balancing', 'L4 vs L7, algorithms, health checks, and global traffic management.', 7, ['Load Balancing', 'Networking']),
+    c('observability', 'Observability: logs, metrics, traces', 'SLIs, RED/USE, cardinality, sampling and debugging in production.', 8, ['Observability', 'SRE']),
+    c('llm-serving', 'LLM serving in production', 'Prefill vs decode, KV cache, batching, quantization, latency and cost.', 9, ['AI', 'LLM Serving']),
+    c('rag-production', 'Production RAG & AI agents', 'Chunking, hybrid search, reranking, evals, guardrails and tool use.', 9, ['AI', 'RAG', 'Agents'])
   ];
 
   const paths = [
-    { id: 'consensus', title: 'Consensus & Coordination', blurb: 'From logical clocks to globally consistent databases — the ideas behind every leader election, lock and replicated log you rely on.', steps: ['paper:lamport-clocks', 'paper:cap', 'paper:paxos', 'paper:zookeeper', 'paper:raft', 'paper:spanner'] },
-    { id: 'storage', title: 'Storage at Scale', blurb: 'How the industry learned to store petabytes: GFS to Bigtable, Dynamo to Cassandra, then what Discord, Uber and Figma did in production.', steps: ['paper:gfs', 'paper:bigtable', 'paper:dynamo', 'paper:cassandra', 'blog:discord-billions', 'blog:discord-trillions', 'blog:uber-schemaless', 'paper:aurora', 'blog:figma-sharding'] },
-    { id: 'streaming', title: 'Logs, Streams & Events', blurb: 'Why the append-only log became the backbone of modern data systems, and how batch turned into streaming.', steps: ['blog:linkedin-log', 'paper:kafka', 'blog:linkedin-kafka-scale', 'paper:mapreduce', 'paper:spark', 'blog:spotify-events'] },
-    { id: 'microservices', title: 'Microservices & Architecture', blurb: 'Where to put logic, how to split a monolith, and how to make service calls safe to retry.', steps: ['paper:end-to-end', 'blog:shopify-monolith', 'blog:airbnb-soa', 'blog:uber-doma', 'blog:netflix-zuul2', 'blog:stripe-idempotency', 'blog:stripe-migrations', 'blog:spotify-backstage'] },
-    { id: 'reliability', title: 'Reliability & Operations', blurb: 'Tail latency, tracing, retries, error budgets — and three outages that taught the industry humility.', steps: ['paper:tail-at-scale', 'paper:dapper', 'blog:amazon-retries', 'blog:google-sre-errorbudgets', 'blog:netflix-chaos', 'paper:borg', 'blog:cloudflare-outage-2019', 'blog:meta-outage-2021'] },
-    { id: 'ai', title: 'AI for Backend Engineers', blurb: 'The four papers that explain today’s LLM stack: transformers, scaling, retrieval and agents.', steps: ['paper:attention', 'paper:scaling-laws', 'paper:rag', 'paper:react'] }
+    { id: 'consensus', title: 'Consensus & Coordination', blurb: 'From logical clocks to globally consistent databases — the ideas behind every leader election, lock and replicated log you rely on.', steps: ['concept:consensus', 'paper:lamport-clocks', 'paper:cap', 'paper:paxos', 'paper:chubby', 'paper:zookeeper', 'paper:raft', 'paper:spanner', 'paper:crdt'] },
+    { id: 'storage', title: 'Storage at Scale', blurb: 'How the industry learned to store petabytes: GFS to Bigtable, Dynamo to Cassandra, then what Discord, Uber and Figma did in production.', steps: ['paper:gfs', 'paper:bigtable', 'paper:dynamo', 'paper:cassandra', 'blog:discord-billions', 'blog:discord-trillions', 'blog:uber-schemaless', 'paper:aurora', 'paper:dynamodb-2022', 'blog:figma-sharding', 'concept:storage-engines'] },
+    { id: 'streaming', title: 'Logs, Streams & Events', blurb: 'Why the append-only log became the backbone of modern data systems, and how batch turned into streaming.', steps: ['blog:linkedin-log', 'paper:kafka', 'blog:linkedin-kafka-scale', 'paper:mapreduce', 'paper:spark', 'paper:dataflow-model', 'blog:linkedin-samza', 'paper:dremel', 'blog:spotify-events'] },
+    { id: 'microservices', title: 'Microservices & Architecture', blurb: 'Where to put logic, how to split a monolith, and how to make service calls safe to retry.', steps: ['paper:end-to-end', 'blog:shopify-monolith', 'blog:airbnb-soa', 'blog:uber-doma', 'blog:netflix-zuul2', 'blog:stripe-idempotency', 'blog:stripe-migrations', 'concept:transactions-sagas', 'blog:spotify-backstage', 'paper:zanzibar'] },
+    { id: 'reliability', title: 'Reliability & Operations', blurb: 'Tail latency, tracing, retries, error budgets — and three outages that taught the industry humility.', steps: ['paper:tail-at-scale', 'paper:dapper', 'blog:amazon-retries', 'blog:google-sre-errorbudgets', 'blog:netflix-chaos', 'paper:borg', 'blog:cloudflare-outage-2019', 'blog:meta-outage-2021', 'paper:metastable', 'blog:amazon-static-stability', 'blog:slack-outage-2021'] },
+    { id: 'ai', title: 'AI for Backend Engineers', blurb: 'The papers behind today’s LLM stack — transformers, scaling, alignment, prompting, retrieval, agents, fine-tuning and serving.', steps: ['paper:attention', 'paper:scaling-laws', 'paper:instructgpt', 'paper:chain-of-thought', 'paper:rag', 'paper:react', 'paper:lora', 'paper:vllm', 'concept:llm-serving', 'concept:rag-production'] },
+    { id: 'caching', title: 'Caching & Read Scale', blurb: 'From cache-aside basics to Facebook-scale memcache, TAO and request coalescing.', steps: ['concept:caching', 'paper:memcache-fb', 'blog:meta-tao', 'blog:discord-trillions', 'concept:consistent-hashing', 'blog:google-maglev'] },
+    { id: 'interview', title: 'System Design Interview Core', blurb: 'The minimum set of primers and reads to reason confidently in any HLD round.', steps: ['concept:consistent-hashing', 'concept:sharding', 'concept:replication-consistency', 'concept:caching', 'concept:messaging', 'concept:rate-limiting', 'concept:idempotency', 'concept:transactions-sagas', 'concept:resilience', 'paper:dynamo', 'blog:stripe-idempotency', 'blog:slack-realtime'] }
   ];
 
   const company = id => companies.find(c => c.id === id);
   const post = id => posts.find(x => x.id === id);
   const paper = id => papers.find(x => x.id === id);
-  const ref = s => { const [k, id] = s.split(':'); return k === 'paper' ? paper(id) : post(id); };
-  return { companies, posts, papers, paths, company, post, paper, ref };
+  const concept = id => concepts.find(x => x.id === id);
+  const ref = s => { const [k, id] = s.split(':'); return k === 'paper' ? paper(id) : k === 'concept' ? concept(id) : post(id); };
+  const all = () => [...concepts, ...papers, ...posts];
+  return { companies, posts, papers, concepts, paths, company, post, paper, concept, ref, all };
 })();

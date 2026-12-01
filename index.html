@@ -3,8 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Distilled — Engineering, distilled</title>
-  <meta name="description" content="A premium reading room for backend engineers: landmark papers written out in full, top tech-company engineering blogs distilled, and an endless feed of must-reads on distributed systems, microservices, system design and AI." />
+  <title>Devstop — the one stop for serious backend engineers</title>
+  <meta name="description" content="Devstop — landmark CS papers written out in full, top tech-company engineering blogs distilled, system design primers, interview prep and an endless must-read feed on distributed systems, microservices and AI." />
+  <meta property="og:title" content="Devstop — the one stop for serious backend engineers" />
+  <meta property="og:description" content="Landmark papers in full, top engineering blogs distilled, primers, interview prep and an endless must-read feed." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="icons/icon-512.png" />
+  <meta name="twitter:card" content="summary" />
   <meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#121519" media="(prefers-color-scheme: dark)" />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -15,21 +20,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <script>
-    try { const t = localStorage.getItem('distilled.theme'); if (t) document.documentElement.dataset.theme = t;
+    try { const t = localStorage.getItem('devstop.theme'); if (t) document.documentElement.dataset.theme = t;
       else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch (e) {}
   </script>
 </head>
 <body>
   <div class="progress" id="readProgress"></div>
   <header class="topbar">
-    <a href="#/" class="brand" aria-label="Distilled home">
-      <span class="brand-mark">D</span><span class="brand-name">Distilled</span>
+    <a href="#/" class="brand" aria-label="Devstop home">
+      <span class="brand-mark">D</span><span class="brand-name">Devstop</span>
     </a>
     <nav class="topnav" aria-label="Primary">
       <a href="#/" data-nav="home">Home</a>
+      <a href="#/concepts" data-nav="concepts">Concepts</a>
       <a href="#/companies" data-nav="companies">Tech Blogs</a>
       <a href="#/papers" data-nav="papers">Papers</a>
       <a href="#/feed" data-nav="feed">Must-Read</a>
+      <a href="#/interview" data-nav="interview">Interview</a>
       <a href="#/paths" data-nav="paths">Paths</a>
       <a href="#/library" data-nav="library">Library</a>
     </nav>
@@ -51,12 +58,12 @@
     <a href="#/companies" data-nav="companies"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16M9 21v-5h6v5M8 8h2M14 8h2M8 12h2M14 12h2"/></svg><span>Blogs</span></a>
     <a href="#/papers" data-nav="papers"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h6"/></svg><span>Papers</span></a>
     <a href="#/feed" data-nav="feed"><svg viewBox="0 0 24 24"><path d="M4 4a16 16 0 0 1 16 16M4 10a10 10 0 0 1 10 10M5 19h.01"/></svg><span>Feed</span></a>
-    <a href="#/library" data-nav="library"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Library</span></a>
+    <a href="#/more" data-nav="more"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>More</span></a>
   </nav>
 
   <div class="search-overlay" id="searchOverlay" hidden>
     <div class="search-box">
-      <input id="searchInput" type="search" placeholder="Search papers, companies, topics…" autocomplete="off" />
+      <input id="searchInput" type="search" placeholder="Search every paper, post and primer — full text…" autocomplete="off" />
       <div id="searchResults" class="search-results"></div>
     </div>
   </div>

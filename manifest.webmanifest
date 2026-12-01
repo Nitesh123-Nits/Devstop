@@ -1,7 +1,7 @@
 {
-  "name": "Distilled — Engineering, distilled",
-  "short_name": "Distilled",
-  "description": "Landmark papers, top tech engineering blogs and an endless must-read feed for backend engineers.",
+  "name": "Devstop — the one stop for backend engineers",
+  "short_name": "Devstop",
+  "description": "Landmark papers in full, top engineering blogs distilled, system design primers, interview prep and an endless must-read feed.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

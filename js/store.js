@@ -1,7 +1,7 @@
 /* Local reading state: saved items, finished items, last opened, daily streak. */
 window.Store = (function () {
-  const KEY = 'distilled.state.v1';
-  let s = { saved: {}, done: {}, recent: [], days: {}, savedLinks: {} };
+  const KEY = 'devstop.state.v1';
+  let s = { saved: {}, done: {}, recent: [], days: {}, savedLinks: {}, pos: {}, notes: {}, quiz: { seen: 0, known: 0 } };
   try { s = Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
   const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
   const today = () => new Date().toISOString().slice(0, 10);
@@ -17,6 +17,13 @@ window.Store = (function () {
     saveLink(item) { if (s.savedLinks[item.url]) delete s.savedLinks[item.url]; else s.savedLinks[item.url] = Object.assign({ at: Date.now() }, item); persist(); return !!s.savedLinks[item.url]; },
     isLinkSaved: url => !!s.savedLinks[url],
     savedLinks: () => Object.values(s.savedLinks).sort((a, b) => b.at - a.at),
+    pos: k => s.pos[k] || 0,
+    setPos(k, v) { s.pos[k] = Math.round(v * 1000) / 1000; clearTimeout(this._t); this._t = setTimeout(persist, 400); },
+    note: k => s.notes[k] || '',
+    setNote(k, v) { if (v.trim()) s.notes[k] = v; else delete s.notes[k]; persist(); },
+    notes: () => Object.entries(s.notes),
+    quiz: () => s.quiz,
+    quizMark(known) { s.quiz.seen++; if (known) s.quiz.known++; persist(); },
     streak() {
       let n = 0; const d = new Date();
       if (!(today() in s.days)) d.setDate(d.getDate() - 1);

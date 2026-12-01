@@ -98,7 +98,12 @@ window.Feed = (function () {
 
   const SOURCES = { hn: hnBatch, dev: devBatch, rss: rssBatch };
 
-  function create({ topic = 'all', source = 'all', onItems, onState }) {
+  function create({ topic = 'all', source = 'all', query = '', onItems, onState }) {
+    if (query) {
+      const esc = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      TOPICS.__q = { label: query, hn: [query], dev: [query.toLowerCase().replace(/[^a-z0-9]/g, '') || 'programming'], kw: new RegExp(esc.split(/\s+/).join('|'), 'i') };
+      topic = '__q';
+    }
     const order = source === 'all' ? ['rss', 'hn', 'dev'] : [source];
     const cursor = { hn: 0, dev: 0, rss: 0 }; const dead = {}; const fails = {};
     const seen = new Set(); let busy = false, rot = 0, total = 0, stopped = false;
