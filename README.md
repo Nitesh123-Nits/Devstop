@@ -2,6 +2,7 @@
 
 A premium reading room for backend engineers, built as a static PWA (no build step, no backend).
 
+- **Playbooks** — 6 staff-level guides: API design (idempotency, concurrency, resilience, rate limits, async, observability), API versioning & backward compatibility (web, mobile, partners, events, DB migrations), API security (OWASP API Top 10), scaling an API layer, database scaling step by step, and scaling a system from 0 to 100 million users.
 - **Concepts** — 15 system-design and AI primers (consistent hashing, sharding, replication, consensus, caching, storage engines, messaging, idempotency, sagas/outbox, resilience, rate limiting, load balancing, observability, LLM serving, production RAG) cross-linked to papers and posts.
 - **Tech Blogs** — 15 top engineering blogs (Netflix, Uber, Discord, Shopify, Stripe, Cloudflare, Meta, LinkedIn, Slack, Airbnb, Spotify, Dropbox, Google, Amazon/AWS, Figma), 45 landmark posts summarised in depth with a reference to the original.
 - **Papers** — a fixed canon of 34 papers (Lamport clocks → Paxos, Chubby, GFS, MapReduce, Bigtable, Dynamo, Kafka, Spanner, Raft, Dataflow, Zanzibar, DynamoDB, Transformers, RLHF, CoT, LoRA, vLLM…) written out in full with diagrams, "in your stack" notes and interview angles.
@@ -18,6 +19,7 @@ A premium reading room for backend engineers, built as a static PWA (no build st
 ## Add content
 - Paper: add metadata to `papers` in `js/data.js`, then create `content/papers/<id>.md` with a `tldr:` front-matter line.
 - Blog post: add to `posts` in `js/data.js`, then create `content/blogs/<id>.md`.
+- Playbook: add to `guides` in `js/data.js`, then create `content/guides/<id>.md`.
 - Primer: add to `concepts` in `js/data.js`, then create `content/concepts/<id>.md`.
 - Interview questions are extracted automatically from each article's `> [!INTERVIEW]` callout (`- *Question?* Answer`).
 - Markdown supports tables, callouts (`> [!TIP]`, `> [!INTERVIEW]`) and ```` ```mermaid ```` diagrams.

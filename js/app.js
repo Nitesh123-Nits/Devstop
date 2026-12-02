@@ -3,7 +3,7 @@
   let activeFeed = null, observer = null, scrollHandler = null;
 
   /* ---------------- content loading (articles are markdown files) ---------------- */
-  const DIR = { paper: 'papers', blog: 'blogs', concept: 'concepts' };
+  const DIR = { paper: 'papers', blog: 'blogs', concept: 'concepts', guide: 'guides' };
   const Content = (function () {
     const cache = {}; let allPromise = null;
     async function get(it) {
@@ -66,8 +66,8 @@
   const logo = (c, size) => `<span class="logo" style="background:${c.color}${size ? `;width:${size}px;height:${size}px;font-size:${size * .42}px;border-radius:${size * .28}px` : ''}">${c.name[0]}</span>`;
   const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1800); };
   const tick = it => Store.isDone(keyOf(it)) ? '<span class="done-tick" title="Finished">✓</span>' : '';
-  const kindLabel = it => it.kind === 'paper' ? 'Paper' : it.kind === 'concept' ? 'Primer' : D.company(it.company).name;
-  const sub = it => it.kind === 'paper' ? it.year : it.kind === 'concept' ? 'Primer' : D.company(it.company).name;
+  const kindLabel = it => it.kind === 'paper' ? 'Paper' : it.kind === 'concept' ? 'Primer' : it.kind === 'guide' ? 'Playbook' : D.company(it.company).name;
+  const sub = it => it.kind === 'paper' ? it.year : it.kind === 'concept' ? 'Primer' : it.kind === 'guide' ? 'Playbook' : D.company(it.company).name;
 
   function paperCard(p) {
     return `<a class="card" href="${hrefOf(p)}">${tick(p)}
@@ -93,7 +93,15 @@
       <div class="meta"><div class="tags">${x.tags.map(t => `<span class="tag leaf">${e(t)}</span>`).join('')}</div></div>
     </a>`;
   }
-  const anyCard = it => it.kind === 'paper' ? paperCard(it) : it.kind === 'concept' ? conceptCard(it) : postCard(it);
+  function guideCard(x, n) {
+    return `<a class="card guide-card" href="${hrefOf(x)}">${tick(x)}
+      <span class="eyebrow">${n ? `Playbook ${n} · ` : 'Playbook · '}${e(x.step)} · ${x.mins} min</span>
+      <h3>${e(x.title)}</h3>
+      <p>${e(x.blurb)}</p>
+      <div class="meta"><div class="tags">${x.tags.map(t => `<span class="tag">${e(t)}</span>`).join('')}</div></div>
+    </a>`;
+  }
+  const anyCard = it => it.kind === 'paper' ? paperCard(it) : it.kind === 'concept' ? conceptCard(it) : it.kind === 'guide' ? guideCard(it) : postCard(it);
   function companyCard(c) {
     const n = D.posts.filter(p => p.company === c.id).length;
     return `<a class="card company-card" href="#/company/${c.id}">${logo(c)}<div class="info"><h3>${e(c.name)}</h3><p>${e(c.tagline)}</p><div class="meta" style="padding-top:2px">${n} distilled posts</div></div></a>`;
@@ -131,6 +139,7 @@
   }
   const quickTiles = () => `<div class="tiles">
       <a class="tile" href="#/radar"><b>Engineering Radar</b><span>Fresh stories from top tech blogs, auto-updated</span></a>
+      <a class="tile" href="#/playbooks"><b>Playbooks</b><span>API design, versioning, security & scaling guides</span></a>
       <a class="tile" href="#/concepts"><b>Concepts</b><span>${D.concepts.length} primers that connect everything</span></a>
       <a class="tile" href="#/interview"><b>Interview Prep</b><span>Every interview question, plus quiz mode</span></a>
       <a class="tile" href="#/paths"><b>Reading Paths</b><span>${D.paths.length} curated tracks with progress</span></a>
@@ -172,6 +181,9 @@
 
       ${recent.length ? `<section class="section"><div class="section-head"><h2>Continue reading</h2><a href="#/library">Library →</a></div><div class="row-scroll">${recent.map(anyCard).join('')}</div></section>` : ''}
 
+      <section class="section"><div class="section-head"><h2>Staff-level playbooks</h2><a href="#/playbooks">All playbooks →</a></div>
+        <div class="row-scroll">${D.guides.map((x, i) => guideCard(x, i + 1)).join('')}</div></section>
+
       <section class="section"><div class="section-head"><h2>Start with the fundamentals</h2><a href="#/concepts">All primers →</a></div>
         <div class="row-scroll">${D.concepts.slice(0, 8).map(conceptCard).join('')}</div></section>
 
@@ -198,6 +210,17 @@
       onItems: items => { if (!shown) box.innerHTML = ''; items.slice(0, 5 - shown).forEach(i => box.insertAdjacentHTML('beforeend', Feed.itemHTML(i))); shown = box.children.length; },
       onState: s => { if (s === 'error') box.innerHTML = `<div class="feed-status">The live feed needs an internet connection. <a href="#/feed" style="color:var(--leaf)">Try the feed →</a></div>`; } });
     activeFeed.more();
+  }
+
+  function playbooks() {
+    setNav('playbooks');
+    app.innerHTML = `<div class="view">
+      <div class="page-head"><span class="eyebrow">Playbooks</span><h1>How staff engineers design and scale systems</h1>
+        <p>Long-form, opinionated guides that walk every decision in order — designing APIs that survive retries, races and outages; evolving them without breaking web, mobile or partner clients; securing them; and scaling the API, the database and the whole system from zero to 100 million users. Each ends with a checklist and interview answers.</p></div>
+      <div class="grid c2">${D.guides.map((x, i) => guideCard(x, i + 1)).join('')}</div>
+      <section class="section"><div class="section-head"><h2>Read them as a path</h2><a href="#/paths">All paths →</a></div>
+        <div class="grid c2">${pathCard(D.paths.find(p => p.id === 'playbooks'))}</div></section>
+      ${footer()}</div>`;
   }
 
   function concepts() {
@@ -303,7 +326,7 @@
     app.innerHTML = `<div class="view"><a class="back" href="#/more">← All topics</a>
       <div class="page-head"><span class="eyebrow">Topic</span><h1>${e(label)}</h1><p>${items.length} reads across primers, papers and company posts.</p>
       <p style="margin-top:12px"><a class="btn" href="#/feed?q=${encodeURIComponent(label)}">Live feed on ${e(label)} →</a></p></div>
-      ${items.length ? group('concept', 'Primers') + group('paper', 'Papers') + group('blog', 'Company posts') : '<div class="empty">Nothing here yet.</div>'}
+      ${items.length ? group('guide', 'Playbooks') + group('concept', 'Primers') + group('paper', 'Papers') + group('blog', 'Company posts') : '<div class="empty">Nothing here yet.</div>'}
       ${footer()}</div>`;
   }
 
@@ -384,7 +407,7 @@
     setNav('interview');
     app.innerHTML = `<div class="view"><div class="page-head"><span class="eyebrow">Interview prep</span><h1>Every interview angle, in one place</h1><p>Questions collected from every paper, post and primer, with crisp model answers. Practise in quiz mode, then jump to the source for depth.</p></div><div class="skeleton" style="height:200px"></div></div>`;
     const docs = await Content.all(); if (!location.hash.startsWith('#/interview')) return;
-    const qs = extractQuestions(docs); const kinds = { all: 'All', concept: 'Primers', paper: 'Papers', blog: 'Company posts' };
+    const qs = extractQuestions(docs); const kinds = { all: 'All', guide: 'Playbooks', concept: 'Primers', paper: 'Papers', blog: 'Company posts' };
     let filter = 'all', quizMode = params.get('mode') === 'quiz', order = [], idx = 0, shown = false;
     const pool = () => qs.filter(x => filter === 'all' || x.it.kind === filter);
     const shuffle = () => { order = pool().map((_, i) => i).sort(() => Math.random() - .5); idx = 0; shown = false; };
@@ -444,8 +467,8 @@
 
   /* ---------------- reader ---------------- */
   async function article(kind, id, anchor) {
-    const it = kind === 'paper' ? D.paper(id) : kind === 'concept' ? D.concept(id) : D.post(id); if (!it) return notFound();
-    setNav(kind === 'paper' ? 'papers' : kind === 'concept' ? 'concepts' : 'companies');
+    const it = kind === 'paper' ? D.paper(id) : kind === 'concept' ? D.concept(id) : kind === 'guide' ? D.guide(id) : D.post(id); if (!it) return notFound();
+    setNav(kind === 'paper' ? 'papers' : kind === 'concept' ? 'concepts' : kind === 'guide' ? 'playbooks' : 'companies');
     const k = keyOf(it); Store.opened(k);
     const c = kind === 'blog' ? D.company(it.company) : null;
     app.innerHTML = `<div class="view"><div class="reader"><div class="reader-main"><div class="skeleton" style="height:40px;margin-bottom:14px"></div><div class="skeleton" style="height:300px"></div></div></div></div>`;
@@ -455,11 +478,11 @@
     if (!location.hash.startsWith(`#/${kind}/${id}`)) return; // navigated away while loading
     const { meta, body } = MD.frontMatter(text); const { html, toc } = MD.render(body);
     const words = body.split(/\s+/).length;
-    const seq = kind === 'paper' ? [...D.papers].sort((a, b) => a.year - b.year) : kind === 'concept' ? D.concepts : D.posts;
+    const seq = kind === 'paper' ? [...D.papers].sort((a, b) => a.year - b.year) : kind === 'concept' ? D.concepts : kind === 'guide' ? D.guides : D.posts;
     const next = seq[(seq.indexOf(it) + 1) % seq.length];
     const rel = related(it); const inPaths = pathsContaining(it);
-    const back = kind === 'paper' ? ['#/papers', 'Paper library'] : kind === 'concept' ? ['#/concepts', 'All primers'] : [`#/company/${c.id}`, `${c.name} Engineering`];
-    const eyebrow = kind === 'paper' ? `Paper · ${it.year} · ${e(it.venue)}` : kind === 'concept' ? 'Concept primer' : `${e(c.name)} Engineering · ${it.year}`;
+    const back = kind === 'paper' ? ['#/papers', 'Paper library'] : kind === 'concept' ? ['#/concepts', 'All primers'] : kind === 'guide' ? ['#/playbooks', 'All playbooks'] : [`#/company/${c.id}`, `${c.name} Engineering`];
+    const eyebrow = kind === 'paper' ? `Paper · ${it.year} · ${e(it.venue)}` : kind === 'concept' ? 'Concept primer' : kind === 'guide' ? `Staff-level playbook · ${e(it.step)}` : `${e(c.name)} Engineering · ${it.year}`;
     const refs = kind === 'blog' ? `<div class="refs"><h4>Reference</h4>
         <a href="https://www.google.com/search?q=${encodeURIComponent(`${c.name} engineering blog "${it.original}"`)}" target="_blank" rel="noopener">Original post: “${e(it.original)}” — ${e(c.name)}, ${it.year} ↗</a>
         <a href="${c.blog}" target="_blank" rel="noopener">${e(c.name)} engineering blog ↗</a>
@@ -542,17 +565,17 @@
     const [pathPart, q] = raw.split('?'); const params = new URLSearchParams(q || '');
     const [p, anchor] = pathPart.split('#');
     const seg = p.split('/').filter(Boolean);
-    const views = { companies, papers, paths, library, concepts, more };
+    const views = { companies, papers, paths, library, concepts, more, playbooks };
     if (!seg.length) home();
     else if (views[seg[0]]) views[seg[0]]();
     else if (seg[0] === 'company') company(seg[1]);
-    else if (seg[0] === 'paper' || seg[0] === 'blog' || seg[0] === 'concept') article(seg[0], seg[1], anchor);
+    else if (seg[0] === 'paper' || seg[0] === 'blog' || seg[0] === 'concept' || seg[0] === 'guide') article(seg[0], seg[1], anchor);
     else if (seg[0] === 'topic') topic(seg[1] || '');
     else if (seg[0] === 'feed') feed(params);
     else if (seg[0] === 'interview') interview(params);
     else if (seg[0] === 'radar') radar(params);
     else notFound();
-    if (!/^(paper|blog|concept)$/.test(seg[0] || '')) window.scrollTo(0, 0);
+    if (!/^(paper|blog|concept|guide)$/.test(seg[0] || '')) window.scrollTo(0, 0);
     app.focus({ preventScroll: true });
   }
   addEventListener('hashchange', route);
@@ -565,7 +588,7 @@
   };
 
   const titleIndex = [
-    ...D.all().map(x => ({ t: x.title, s: `${x.kind === 'paper' ? `Paper · ${x.year} · ${x.authors}` : x.kind === 'concept' ? 'Primer' : `${D.company(x.company).name} · ${x.year}`}`, h: hrefOf(x), k: `${x.title} ${x.authors || ''} ${x.original || ''} ${x.blurb || ''} ${x.company ? D.company(x.company).name : ''} ${x.tags.join(' ')}`.toLowerCase(), it: x })),
+    ...D.all().map(x => ({ t: x.title, s: `${x.kind === 'paper' ? `Paper · ${x.year} · ${x.authors}` : x.kind === 'concept' ? 'Primer' : x.kind === 'guide' ? 'Playbook' : `${D.company(x.company).name} · ${x.year}`}`, h: hrefOf(x), k: `${x.title} ${x.authors || ''} ${x.original || ''} ${x.blurb || ''} ${x.company ? D.company(x.company).name : ''} ${x.tags.join(' ')}`.toLowerCase(), it: x })),
     ...D.companies.map(c => ({ t: `${c.name} Engineering`, s: 'Tech blog', h: `#/company/${c.id}`, k: `${c.name} ${c.tagline}`.toLowerCase() })),
     ...D.paths.map(x => ({ t: x.title, s: 'Reading path', h: '#/paths', k: `${x.title} ${x.blurb}`.toLowerCase() })),
     ...allTags().map(t => ({ t: `Topic: ${t.label}`, s: `${t.n} reads`, h: `#/topic/${slugTag(t.label)}`, k: t.label.toLowerCase() }))

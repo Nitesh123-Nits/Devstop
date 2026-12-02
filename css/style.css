@@ -348,3 +348,12 @@ main:focus-visible { outline: none; }
 .tiles { grid-template-columns: repeat(5, 1fr); }
 @media (max-width: 1100px) { .tiles { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 860px) { .tiles { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- v4: playbooks ---------- */
+.guide-card { border-top: 3px solid var(--clay); }
+.guide-card .eyebrow { color: var(--clay); }
+.guide-card h3 { font-size: 20px; }
+.tiles { grid-template-columns: repeat(6, 1fr); }
+@media (max-width: 1180px) { .tiles { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 860px) { .tiles { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 1240px) and (min-width: 861px) { .topnav { gap: 0; margin-left: 4px; } .topnav a { padding: 6px 8px; font-size: 13px; } }

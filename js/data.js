@@ -127,6 +127,17 @@ window.DATA = (function () {
     c('rag-production', 'Production RAG & AI agents', 'Chunking, hybrid search, reranking, evals, guardrails and tool use.', 9, ['AI', 'RAG', 'Agents'])
   ];
 
+  // g(id, title, blurb, mins, tags, step) — long-form staff-level playbooks
+  const g = (id, title, blurb, mins, tags, step) => ({ id, title, blurb, mins, tags, step, kind: 'guide' });
+  const guides = [
+    g('api-design', 'The staff engineer’s API design playbook', 'Designing scalable, resilient, idempotent, concurrency-safe APIs — every decision in order, with a production checklist.', 22, ['API Design', 'Idempotency', 'Resilience'], 'Design'),
+    g('api-versioning', 'API versioning & backward compatibility', 'Breaking changes, tolerant readers, expand–contract, URL vs header vs date versions, mobile apps, events and DB migrations.', 18, ['API Design', 'Versioning', 'Mobile'], 'Evolve'),
+    g('api-security', 'API security playbook', 'OWASP API Top 10 in practice: OAuth2/OIDC, JWT validation, object-level authorization, input handling, abuse prevention, secrets.', 16, ['API Design', 'Security'], 'Protect'),
+    g('api-scaling', 'Scaling an API layer, step by step', 'Capacity maths, stateless scaling, caching layers, async, concurrency models, protection, autoscaling and multi-region.', 15, ['API Design', 'Scaling', 'Performance'], 'Scale'),
+    g('database-scaling', 'Database scaling: the interview ladder', 'Measure → indexes → pooling → scale up → cache → replicas → partitioning → archiving → domain split → CQRS → sharding.', 18, ['Databases', 'Scaling', 'Sharding'], 'Scale data'),
+    g('scaling-0-to-100m', 'Scaling a system from 0 to 100 million users', 'Six stages from one server to multi-region cells — the trigger, the change and the trade-off at every step.', 17, ['Scaling', 'System Design', 'Architecture'], 'Grow')
+  ];
+
   const paths = [
     { id: 'consensus', title: 'Consensus & Coordination', blurb: 'From logical clocks to globally consistent databases — the ideas behind every leader election, lock and replicated log you rely on.', steps: ['concept:consensus', 'paper:lamport-clocks', 'paper:cap', 'paper:paxos', 'paper:chubby', 'paper:zookeeper', 'paper:raft', 'paper:spanner', 'paper:crdt'] },
     { id: 'storage', title: 'Storage at Scale', blurb: 'How the industry learned to store petabytes: GFS to Bigtable, Dynamo to Cassandra, then what Discord, Uber and Figma did in production.', steps: ['paper:gfs', 'paper:bigtable', 'paper:dynamo', 'paper:cassandra', 'blog:discord-billions', 'blog:discord-trillions', 'blog:uber-schemaless', 'paper:aurora', 'paper:dynamodb-2022', 'blog:figma-sharding', 'concept:storage-engines'] },
@@ -135,6 +146,7 @@ window.DATA = (function () {
     { id: 'reliability', title: 'Reliability & Operations', blurb: 'Tail latency, tracing, retries, error budgets — and three outages that taught the industry humility.', steps: ['paper:tail-at-scale', 'paper:dapper', 'blog:amazon-retries', 'blog:google-sre-errorbudgets', 'blog:netflix-chaos', 'paper:borg', 'blog:cloudflare-outage-2019', 'blog:meta-outage-2021', 'paper:metastable', 'blog:amazon-static-stability', 'blog:slack-outage-2021'] },
     { id: 'ai', title: 'AI for Backend Engineers', blurb: 'The papers behind today’s LLM stack — transformers, scaling, alignment, prompting, retrieval, agents, fine-tuning and serving.', steps: ['paper:attention', 'paper:scaling-laws', 'paper:instructgpt', 'paper:chain-of-thought', 'paper:rag', 'paper:react', 'paper:lora', 'paper:vllm', 'concept:llm-serving', 'concept:rag-production'] },
     { id: 'caching', title: 'Caching & Read Scale', blurb: 'From cache-aside basics to Facebook-scale memcache, TAO and request coalescing.', steps: ['concept:caching', 'paper:memcache-fb', 'blog:meta-tao', 'blog:discord-trillions', 'concept:consistent-hashing', 'blog:google-maglev'] },
+    { id: 'playbooks', title: 'API & Scaling Playbooks', blurb: 'Design, evolve, secure and scale APIs, then scale the database and the whole system — the staff-level playbooks in order.', steps: ['guide:api-design', 'concept:idempotency', 'guide:api-versioning', 'guide:api-security', 'guide:api-scaling', 'guide:database-scaling', 'guide:scaling-0-to-100m'] },
     { id: 'interview', title: 'System Design Interview Core', blurb: 'The minimum set of primers and reads to reason confidently in any HLD round.', steps: ['concept:consistent-hashing', 'concept:sharding', 'concept:replication-consistency', 'concept:caching', 'concept:messaging', 'concept:rate-limiting', 'concept:idempotency', 'concept:transactions-sagas', 'concept:resilience', 'paper:dynamo', 'blog:stripe-idempotency', 'blog:slack-realtime'] }
   ];
 
@@ -142,7 +154,8 @@ window.DATA = (function () {
   const post = id => posts.find(x => x.id === id);
   const paper = id => papers.find(x => x.id === id);
   const concept = id => concepts.find(x => x.id === id);
-  const ref = s => { const [k, id] = s.split(':'); return k === 'paper' ? paper(id) : k === 'concept' ? concept(id) : post(id); };
-  const all = () => [...concepts, ...papers, ...posts];
-  return { companies, posts, papers, concepts, paths, company, post, paper, concept, ref, all };
+  const guide = id => guides.find(x => x.id === id);
+  const ref = s => { const [k, id] = s.split(':'); return k === 'paper' ? paper(id) : k === 'concept' ? concept(id) : k === 'guide' ? guide(id) : post(id); };
+  const all = () => [...guides, ...concepts, ...papers, ...posts];
+  return { companies, posts, papers, concepts, guides, paths, company, post, paper, concept, guide, ref, all };
 })();
