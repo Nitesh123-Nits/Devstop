@@ -20,6 +20,7 @@ const MAX_ITEMS = 240;              // history kept in the file
 const MAX_AGE_DAYS = 400;           // drop stories older than this
 const FIRST_RUN_DAYS = 120;         // on an empty file, backfill this far
 const MIN_SCORE = 2;                // relevance threshold
+const HTML_FIRST_RUN_LIMIT = 8;     // listing-page sources: how many to take the first time (no dates)
 const MAX_SUMMARIES = +(process.env.RADAR_MAX_SUMMARIES || 25);
 const MODEL = process.env.RADAR_MODEL || 'claude-haiku-5-5';
 const UA = 'DevstopRadar/1.0 (+https://github.com/Nitesh123-Nits/Devstop)';
@@ -27,24 +28,27 @@ const UA = 'DevstopRadar/1.0 (+https://github.com/Nitesh123-Nits/Devstop)';
 // id must match js/data.js company ids where they exist (for logos/colours)
 const SOURCES = [
   { id: 'netflix', name: 'Netflix', feeds: ['https://netflixtechblog.com/feed', 'https://medium.com/feed/netflix-techblog'] },
-  { id: 'uber', name: 'Uber', feeds: ['https://www.uber.com/blog/engineering/rss/', 'https://www.uber.com/en-US/blog/engineering/rss/', 'https://eng.uber.com/feed/'] },
+  { id: 'uber', name: 'Uber', feeds: ['https://www.uber.com/us/en/blog/engineering/feed/', 'https://www.uber.com/blog/engineering/rss/'],
+    html: { url: 'https://www.uber.com/us/en/blog/engineering/', link: /\/blog\/[a-z0-9-]{8,}\/?$/i } },
   { id: 'discord', name: 'Discord', feeds: ['https://discord.com/blog/rss.xml'] },
   { id: 'shopify', name: 'Shopify', feeds: ['https://shopify.engineering/blog.atom', 'https://shopify.engineering/feed', 'https://shopify.engineering/blog/feed'] },
   { id: 'stripe', name: 'Stripe', feeds: ['https://stripe.com/blog/feed.rss'], filter: /engineer|infra|api|scal|migrat|database|reliab|latency|system|outage|incident|ledger|payments? (infra|platform)/i },
   { id: 'cloudflare', name: 'Cloudflare', feeds: ['https://blog.cloudflare.com/rss/'] },
   { id: 'meta', name: 'Meta', feeds: ['https://engineering.fb.com/feed/'] },
-  { id: 'linkedin', name: 'LinkedIn', feeds: ['https://www.linkedin.com/blog/engineering/feed', 'https://engineering.linkedin.com/blog.rss.html'] },
+  { id: 'linkedin', name: 'LinkedIn', feeds: ['https://www.linkedin.com/blog/engineering/feed', 'https://engineering.linkedin.com/blog.rss.html'],
+    html: { url: 'https://www.linkedin.com/blog/engineering', link: /\/blog\/engineering\/[a-z0-9-]+\/[a-z0-9-]{8,}\/?$/i } },
   { id: 'slack', name: 'Slack', feeds: ['https://slack.engineering/feed/'] },
   { id: 'airbnb', name: 'Airbnb', feeds: ['https://medium.com/feed/airbnb-engineering', 'https://airbnb.tech/feed/'] },
   { id: 'spotify', name: 'Spotify', feeds: ['https://engineering.atspotify.com/feed/', 'https://engineering.atspotify.com/feed'] },
   { id: 'dropbox', name: 'Dropbox', feeds: ['https://dropbox.tech/feed'] },
   { id: 'google', name: 'Google', feeds: ['https://research.google/blog/rss/', 'https://developers.googleblog.com/feeds/posts/default'] },
-  { id: 'amazon', name: 'Amazon / AWS', feeds: ['https://aws.amazon.com/blogs/architecture/feed/', 'https://www.allthingsdistributed.com/atom.xml'] },
+  { id: 'amazon', name: 'Amazon / AWS', merge: true, feeds: ['https://www.allthingsdistributed.com/atom.xml', 'https://aws.amazon.com/blogs/architecture/feed/'],
+    exclude: /\b(on|with|using) (AWS|Amazon)\b|\bAmazon (Bedrock|Q|Connect|QuickSight)\b|\bpartner|\bcustomer/i },
   { id: 'figma', name: 'Figma', feeds: ['https://www.figma.com/blog/feed/atom.xml', 'https://www.figma.com/blog/feed/'] },
   // Extra engineering-heavy companies
   { id: 'pinterest', name: 'Pinterest', feeds: ['https://medium.com/feed/pinterest-engineering'] },
   { id: 'lyft', name: 'Lyft', feeds: ['https://eng.lyft.com/feed'] },
-  { id: 'doordash', name: 'DoorDash', feeds: ['https://careersatdoordash.com/engineering-blog/feed/'] },
+  { id: 'doordash', name: 'DoorDash', feeds: ['https://careersatdoordash.com/blog/category/engineering/feed/', 'https://careers.doordash.com/blog/category/engineering/feed/', 'https://doordash.engineering/feed/'] },
   { id: 'github', name: 'GitHub', feeds: ['https://github.blog/engineering/feed/'] },
   { id: 'grab', name: 'Grab', feeds: ['https://engineering.grab.com/feed.xml'] },
   { id: 'zalando', name: 'Zalando', feeds: ['https://engineering.zalando.com/atom.xml'] },
@@ -56,19 +60,21 @@ const SOURCES = [
 // Story categories: [label, regex]. A story can have several.
 const CATEGORIES = [
   ['Migration', /\bmigrat|\bmoved? (from|to|off)\b|\bmoving (from|to|off)\b|\breplac(e|ed|ing)\b|\bswitch(ed|ing)? (from|to)\b|\btransition(ed|ing)? (from|to)\b|\bre-?platform|\bsunset/i],
-  ['Incident', /\boutage|\bincident\b|\bpost-?mortem|\broot cause|\bservice degradation|(?<!zero[- ]|no |without |minimal |near-zero )\bdowntime|\bwhat went wrong|\bcascading failure/i],
+  ['Incident', /\boutage|\bincident\b|\bpost-?mortem|\broot cause|\bservice degradation|(?<!zero[- ]|no |without |minimal |near-zero )\bdowntime|\bwhat went wrong|\bcascading failure|\bavailability report|\bthundering herd/i],
   ['New System', /\bintroducing\b|\bhow we built\b|\bwe built\b|\bbuilding (a|an|our)\b|\bopen[- ]sourc|\bannouncing\b|\bunder the hood\b|\binside\b|\bnext[- ]generation|\brebuil|\brewrit|\bfrom scratch/i],
   ['Scaling', /\bscal(e|ing|ability)\b|\bperformance\b|\blatency\b|\bthroughput\b|\bfaster\b|\b(millions|billions|trillions)\b|\bat scale\b|\boptimi[sz]/i],
   ['Database', /\bdatabase|\bpostgres|\bmysql|\bcassandra|\bscylla|\bdynamo|\bmongo|\bredis|\bspanner|\bcockroach|\bsharding|\bshard|\bstorage\b|\bindex(ing)?\b|\bvitess|\btidb|\bclickhouse|\bdata ?lake|\biceberg/i],
   ['Streaming', /\bkafka|\bstream(ing)?\b|\bflink|\bpub\/?sub|\bevent[- ]driven|\bqueue|\bcdc\b|\bchange data capture/i],
-  ['Infrastructure', /\bkubernetes|\bk8s\b|\bcontainer|\bservice mesh|\bnetwork|\bload balanc|\bproxy\b|\bedge\b|\bdns\b|\bcdn\b|\bcompute\b|\bcloud\b|\bobservability|\btracing|\bmonitoring|\bci\/?cd|\bbuild system|\bmonorepo/i],
-  ['Architecture', /\bmicroservice|\bmonolith|\barchitecture|\bdistributed|\bconsisten(t|cy)\b|\breplicat|\bconsensus|\bidempoten|\bcaching|\bcache\b|\bapi\b|\bplatform\b/i],
+  ['Infrastructure', /\bkubernetes|\bk8s\b|\bcontainer|\bservice mesh|\bnetwork|\bload balanc|\bproxy\b|\bedge\b|\bdns\b|\bcdn\b|\bcompute\b|\bcloud\b|\bobservability|\btracing|\bmonitoring|\bci\/?cd|\bbuild system|\bmonorepo|\bprofil(er|ing)\b|\bisolation\b|\befficiency\b|\bworkflow engine|\btesting at scale|\btest(ing)? (framework|infrastructure)|\bdeploy(ment)?s?\b/i],
+  ['Architecture', /\bmicroservice|\bmonolith|\barchitecture|\bdistributed|\bconsisten(t|cy)\b|\breplicat|\bconsensus|\bidempoten|\bcaching|\bcache\b|\bapi\b|\bplatform\b|\bcircuit breaker|\breliab|\bresilien|\bfault[- ]toleran|\bsimulat/i],
   ['AI / ML', /\bllm|\bgenai|\bgenerative ai|\bai agents?\b|\b(machine|deep) learning|\bml\b|\binference|\bembedding|\bvector|\brag\b|\bmodel (training|serving)|\bgpu/i],
   ['Security', /\bsecurity|\bvulnerab|\bauth(entication|orization)|\bencrypt|\bzero[- ]trust|\bcve-/i]
 ];
+// A story must touch at least one of these to count as an engineering story
+const CORE = new Set(['Migration', 'Incident', 'Scaling', 'Database', 'Streaming', 'Infrastructure', 'Architecture', 'AI / ML']);
 const WEIGHTS = { 'Migration': 3, 'Incident': 3, 'New System': 2, 'Scaling': 2, 'Database': 2, 'Streaming': 2, 'Infrastructure': 1, 'Architecture': 1, 'AI / ML': 1, 'Security': 1 };
 // Non-engineering noise
-const EXCLUDE = /\b(hiring|we'?re hiring|careers? (fair|day)|intern(ship)?s? (program|spotlight)|diversity|inclusion|meet the team|team spotlight|employee|culture|recap|webinar|podcast|conference|summit|event recap|award|celebrat|holiday|year in review|product update|pricing|customer story|case study|partner(ship)?)\b/i;
+const EXCLUDE = /\b(now (generally )?available|generally available|release notes|what'?s new|changelog|new features?|price|hiring|we'?re hiring|careers? (fair|day)|intern(ship)?s? (program|spotlight)|diversity|inclusion|meet the team|team spotlight|employee|culture|recap|webinar|podcast|conference|summit|event recap|award|celebrat|holiday|year in review|product update|pricing|customer story|case study|partner(ship)?)\b/i;
 
 /* ---------------- tiny RSS/Atom parser ---------------- */
 const decode = s => (s || '')
@@ -106,10 +112,14 @@ function cleanUrl(u) {
 export function classify(item, source) {
   const text = `${item.title} ${item.title} ${item.desc.slice(0, 1500)} ${item.cats.join(' ')}`; // title weighted twice
   if (EXCLUDE.test(item.title)) return null;
+  if (source.exclude && source.exclude.test(item.title)) return null;
   if (source.filter && !source.filter.test(text)) return null;
   const categories = CATEGORIES.filter(([, re]) => re.test(text)).map(([l]) => l);
+  if (!categories.some(c => CORE.has(c))) return null;
   let score = categories.reduce((s, c) => s + WEIGHTS[c], 0);
   if (/\bhow we\b|\bwhy we\b|\blessons\b|\bjourney\b|\bdeep dive\b/i.test(item.title)) score += 2;
+  const own = (source.name || '').split(/[\s/]/)[0];
+  if (own && new RegExp(`\\b(at|inside|behind) ${own}\\b|\\b${own}['’]s\\b`, 'i').test(item.title)) score += 1; // in-house story
   if (categories.length === 0 || score < MIN_SCORE) return null;
   return { categories: categories.slice(0, 4), score };
 }
@@ -123,16 +133,36 @@ async function get(url, ms = 20000) {
     return await r.text();
   } finally { clearTimeout(t); }
 }
+// Fallback for blogs without a working feed: read article links from the listing page.
+export function parseListing(html, base, linkRe) {
+  const seen = new Set(), out = [];
+  for (const m of html.matchAll(/<a\b[^>]*href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
+    let href; try { href = new URL(decode(m[1]), base).toString(); } catch { continue; }
+    const path = new URL(href).pathname;
+    if (!linkRe.test(path) || seen.has(href)) continue;
+    const title = stripHtml(m[2]).replace(/\s*(read more|learn more)\s*$/i, '');
+    if (title.length < 20 || title.length > 200) continue;
+    seen.add(href); out.push({ title, link: cleanUrl(href), date: '', desc: '', cats: [], undated: true });
+  }
+  return out;
+}
 async function fetchSource(src) {
+  let items = [], used = [];
   for (const url of src.feeds) {
     try {
-      const xml = await get(url);
-      const items = parseFeed(xml);
-      if (items.length) return { url, items };
-      console.log(`  ${src.name}: ${url} parsed 0 items`);
+      const got = parseFeed(await get(url));
+      if (got.length) { items.push(...got); used.push(url); if (!src.merge) break; }
+      else console.log(`  ${src.name}: ${url} parsed 0 items`);
     } catch (e) { console.log(`  ${src.name}: ${url} failed (${e.message})`); }
   }
-  return { url: null, items: [] };
+  if (!items.length && src.html) {
+    try {
+      const got = parseListing(await get(src.html.url), src.html.url, src.html.link);
+      if (got.length) { items = got; used.push(src.html.url + ' (listing page)'); }
+      else console.log(`  ${src.name}: listing page had no matching links`);
+    } catch (e) { console.log(`  ${src.name}: listing ${src.html.url} failed (${e.message})`); }
+  }
+  return { url: used.join(' + ') || null, items };
 }
 
 /* ---------------- optional AI summaries ---------------- */
@@ -177,10 +207,22 @@ async function main() {
   const sourceStatus = {};
   const fresh = [];
 
+  // Re-check stored stories against current rules, so rule improvements also clean history
+  const bySrc = Object.fromEntries(SOURCES.map(s => [s.id, s]));
+  for (const [u, old] of known) {
+    const c = classify({ title: old.title, desc: old.excerpt || '', cats: [] }, bySrc[old.companyId] || {});
+    if (!c) known.delete(u); else { old.categories = c.categories; old.score = c.score; }
+  }
+
   const results = await Promise.all(SOURCES.map(async s => [s, await fetchSource(s)]));
   for (const [src, { url, items }] of results) {
-    let kept = 0;
+    let kept = 0, undatedTaken = 0;
+    const hadAny = [...known.values()].some(k => k.companyId === src.id);
     for (const it of items) {
+      if (it.undated) { // listing-page item: date = first time we saw it
+        if (known.has(it.link)) continue;
+        if (!hadAny && ++undatedTaken > HTML_FIRST_RUN_LIMIT) continue;
+      }
       const t = Date.parse(it.date); const ts = isNaN(t) ? now : t;
       if (ts < horizon || ts > now + 864e5) continue;
       const c = classify(it, src); if (!c) continue;
@@ -191,6 +233,7 @@ async function main() {
         excerpt: it.desc.slice(0, 420).replace(/\s+\S*$/, '') + (it.desc.length > 420 ? '…' : ''),
         categories: c.categories, score: c.score, summary: null, addedAt: new Date(now).toISOString().slice(0, 10)
       };
+      if (it.undated) story.firstSeen = true;
       if (known.has(story.url)) { const old = known.get(story.url); old.categories = story.categories; old.score = story.score; continue; }
       fresh.push(story); kept++;
     }
