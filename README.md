@@ -24,3 +24,10 @@ A premium reading room for backend engineers, built as a static PWA (no build st
 - Bump `VERSION` in `sw.js` after content changes so installed apps refresh.
 
 Mermaid is vendored under `vendor/` (MIT licence).
+
+## Engineering Radar (auto-updated)
+`.github/workflows/radar.yml` runs `scripts/update-radar.mjs` every **Monday and Thursday 06:00 IST** (and on demand from the **Actions → Engineering Radar → Run workflow** button). It reads the RSS/Atom feeds of ~24 engineering blogs, keeps only real engineering stories (migrations, incidents/postmortems, new systems, scaling, databases, streaming, infra, AI/ML), classifies them, and commits `data/radar.json`. The site shows them under **Radar**, on the Tech Blogs page, on each company page and on the home page.
+
+**Optional AI summaries:** add a repository secret `ANTHROPIC_API_KEY` (Settings → Secrets and variables → Actions). New stories then get a structured summary (problem, what they did, outcome, takeaways). Optional variables: `RADAR_MODEL`, `RADAR_MAX_SUMMARIES`.
+
+To add or fix a blog, edit the `SOURCES` list at the top of `scripts/update-radar.mjs` (each source can list fallback feed URLs).

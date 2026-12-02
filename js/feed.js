@@ -38,7 +38,7 @@ window.Feed = (function () {
     ['Google Research', 'https://research.google/blog/rss/']
   ];
 
-  const SRC_STYLE = { hn: ['HN', '#E2671B'], dev: ['DEV', '#2B2B2B'], rss: ['ENG', '#2E6A4F'] };
+  const SRC_STYLE = { hn: ['HN', '#E2671B'], dev: ['DEV', '#2B2B2B'], rss: ['ENG', '#2E6A4F'], radar: ['RAD', '#B8602F'] };
   const strip = h => (h || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
   const domain = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
   const ago = d => { const s = (Date.now() - new Date(d)) / 1000; if (isNaN(s)) return ''; if (s < 3600) return Math.max(1, Math.round(s / 60)) + 'm ago'; if (s < 86400) return Math.round(s / 3600) + 'h ago'; if (s < 86400 * 30) return Math.round(s / 86400) + 'd ago'; if (s < 86400 * 365) return Math.round(s / 86400 / 30) + 'mo ago'; return Math.round(s / 86400 / 365) + 'y ago'; };

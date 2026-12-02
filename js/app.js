@@ -28,6 +28,37 @@
     return { get, parse, all };
   })();
 
+  /* ---------------- engineering radar (data/radar.json, refreshed by GitHub Actions) ---------------- */
+  const Radar = (function () {
+    let p = null;
+    const load = () => (p = p || fetch('data/radar.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : { items: [] }).catch(() => { p = null; return { items: [], offline: true }; }));
+    const CAT = { 'Migration': '#B8602F', 'Incident': '#B23A3A', 'New System': '#2E6A4F', 'Scaling': '#3B6FB6', 'Database': '#7A4FB0', 'Streaming': '#2C7F86', 'Infrastructure': '#5A6470', 'Architecture': '#8A6A2F', 'AI / ML': '#B04F86', 'Security': '#6B4E3D' };
+    function ago(iso) { if (!iso) return 'not yet'; const d = Math.floor((Date.now() - Date.parse(iso)) / 864e5); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`; }
+    function card(it) {
+      const c = D.company(it.companyId) || { name: it.company, color: '#4A535D' };
+      const saved = Store.isLinkSaved(it.url);
+      return `<article class="card radar-item">
+        <div class="radar-top">${logo(c, 28)}<span class="radar-co">${e(it.company)}</span><span class="year-badge">${e(it.date)}</span></div>
+        <a href="${e(it.url)}" target="_blank" rel="noopener"><h3>${e(it.title)}</h3></a>
+        <div class="radar-cats">${it.categories.map(k => `<span class="rcat" style="--c:${CAT[k] || '#5A6470'}">${e(k)}</span>`).join('')}</div>
+        ${it.summary ? `<details class="radar-sum"><summary>Devstop summary</summary><div class="prose">${MD.render(it.summary).html}</div></details>` : (it.excerpt ? `<p>${e(it.excerpt)}</p>` : '')}
+        <div class="meta"><a href="${e(it.url)}" target="_blank" rel="noopener" style="color:var(--leaf);font-weight:600">Read the original ↗</a><span>·</span>
+          <button class="save-link" data-url="${e(it.url)}" data-title="${e(it.title)}" data-src="radar" style="border:0;background:none;padding:0;color:var(--leaf);font-weight:600;font-size:12.5px">${saved ? 'Saved ✓' : 'Save'}</button></div>
+      </article>`;
+    }
+    const empty = d => d.offline ? '<div class="empty">The radar needs a connection the first time. Open it online once and it will be cached.</div>'
+      : '<div class="empty">The radar fills itself automatically: a GitHub Action collects new engineering stories every Monday and Thursday. The first run happens right after deployment — check back in a few minutes.</div>';
+    return { load, card, ago, empty, CAT };
+  })();
+  function radarSection(title, items, data, moreHref = '#/radar') {
+    return `<section class="section"><div class="section-head"><h2>${title}</h2><a href="${moreHref}">Full radar →</a></div>
+      ${data.generatedAt ? `<p class="muted radar-updated">Updated ${Radar.ago(data.generatedAt)} · ${data.newThisRun || 0} new in the last refresh</p>` : ''}
+      ${items.length ? `<div class="grid c3">${items.map(Radar.card).join('')}</div>` : Radar.empty(data)}</section>`;
+  }
+  // one global handler for radar "Save" buttons (feed/library pages handle their own)
+  document.addEventListener('click', ev => { const b = ev.target.closest('.save-link[data-src="radar"]'); if (!b) return; const on = Store.saveLink({ url: b.dataset.url, title: b.dataset.title, src: 'radar' }); b.textContent = on ? 'Saved ✓' : 'Save'; toast(on ? 'Saved to Library' : 'Removed'); });
+  function bindSaveLinks() {}
+
   /* ---------------- helpers ---------------- */
   const keyOf = it => `${it.kind}:${it.id}`;
   const hrefOf = it => `#/${it.kind}/${it.id}`;
@@ -99,6 +130,7 @@
     $('#readProgress').style.width = '0';
   }
   const quickTiles = () => `<div class="tiles">
+      <a class="tile" href="#/radar"><b>Engineering Radar</b><span>Fresh stories from top tech blogs, auto-updated</span></a>
       <a class="tile" href="#/concepts"><b>Concepts</b><span>${D.concepts.length} primers that connect everything</span></a>
       <a class="tile" href="#/interview"><b>Interview Prep</b><span>Every interview question, plus quiz mode</span></a>
       <a class="tile" href="#/paths"><b>Reading Paths</b><span>${D.paths.length} curated tracks with progress</span></a>
@@ -136,6 +168,7 @@
         </a>
       </section>
       ${quickTiles()}
+      <div id="homeRadar"></div>
 
       ${recent.length ? `<section class="section"><div class="section-head"><h2>Continue reading</h2><a href="#/library">Library →</a></div><div class="row-scroll">${recent.map(anyCard).join('')}</div></section>` : ''}
 
@@ -158,6 +191,8 @@
         <div class="feed-list" id="homeFeed">${'<div class="skeleton"></div>'.repeat(3)}</div></section>
       ${footer()}
     </div>`;
+    Radar.load().then(d => { const el = $('#homeRadar'); if (el && (d.items || []).length) el.innerHTML = radarSection('This week on the Engineering Radar', d.items.slice(0, 6), d); });
+    bindSaveLinks();
     const box = $('#homeFeed'); let shown = 0;
     activeFeed = Feed.create({ topic: 'all', source: 'hn',
       onItems: items => { if (!shown) box.innerHTML = ''; items.slice(0, 5 - shown).forEach(i => box.insertAdjacentHTML('beforeend', Feed.itemHTML(i))); shown = box.children.length; },
@@ -178,7 +213,8 @@
     app.innerHTML = `<div class="view">
       <div class="page-head"><span class="eyebrow">Top tech blogs</span><h1>Engineering blogs worth your time</h1>
         <p>${D.companies.length} companies whose engineering writing shaped how we build backends. ${D.posts.length} landmark posts, each summarised in depth — enough that you rarely need to open the original — with the reference at the end.</p></div>
-      <div class="grid c3">${D.companies.map(companyCard).join('')}</div>
+      <div id="coRadar"><div class="skeleton" style="height:120px"></div></div>
+      <section class="section"><div class="section-head"><h2>The companies</h2></div><div class="grid c3">${D.companies.map(companyCard).join('')}</div></section>
       <section class="section"><div class="section-head"><h2>All distilled posts</h2></div>
         <div class="chips" id="tagChips"></div>
         <div class="grid c3" id="postGrid"></div></section>
@@ -191,7 +227,35 @@
       $('#postGrid').innerHTML = D.posts.filter(p => cur === 'All' || p.tags.includes(cur)).map(x => postCard(x)).join('');
     };
     app.onclick = ev => { const c = ev.target.closest('.chip'); if (c) { cur = c.dataset.t; draw(); } };
+    bindSaveLinks();
+    Radar.load().then(d => { const el = $('#coRadar'); if (el) el.innerHTML = radarSection('Engineering Radar — latest from the tech giants', (d.items || []).slice(0, 6), d).replace('<section class="section">', '<section class="section" style="margin-top:8px">'); });
     draw();
+  }
+
+  function radar(params) {
+    setNav('radar');
+    app.innerHTML = `<div class="view"><div class="page-head"><span class="eyebrow">Engineering Radar · auto-updated</span><h1>What the tech giants are building and fixing</h1>
+      <p>New engineering stories from top company blogs — migrations, outages and postmortems, new systems, scaling and database changes — collected automatically every Monday and Thursday.</p></div>
+      <div id="radarBody"><div class="skeleton" style="height:200px"></div></div>${footer()}</div>`;
+    let cat = params.get('cat') || 'All', co = params.get('co') || 'All';
+    bindSaveLinks();
+    Radar.load().then(d => {
+      const box = $('#radarBody'); if (!box) return;
+      const items = d.items || [];
+      if (!items.length) { box.innerHTML = Radar.empty(d); return; }
+      const cats = ['All', ...Object.keys(Radar.CAT).filter(k => items.some(i => i.categories.includes(k)))];
+      const cos = ['All', ...[...new Set(items.map(i => i.company))].sort()];
+      const draw = () => {
+        const list = items.filter(i => (cat === 'All' || i.categories.includes(cat)) && (co === 'All' || i.company === co));
+        const groups = {}; list.forEach(i => { const m = i.date.slice(0, 7); (groups[m] = groups[m] || []).push(i); });
+        box.innerHTML = `<p class="muted radar-updated">Last refreshed ${Radar.ago(d.generatedAt)} · ${items.length} stories tracked · ${Object.values(d.sources || {}).filter(s => s.ok).length} blogs monitored</p>
+          <div class="chips">${cats.map(k => `<button class="chip ${k === cat ? 'active' : ''}" data-cat="${e(k)}">${e(k)}</button>`).join('')}</div>
+          <div class="chips" style="margin-top:-8px">${cos.map(k => `<button class="chip ${k === co ? 'active' : ''}" data-co="${e(k)}">${e(k)}</button>`).join('')}</div>
+          ${list.length ? Object.entries(groups).map(([m, l]) => `<section class="section" style="margin-top:26px"><div class="section-head"><h2>${new Date(m + '-01T00:00:00').toLocaleString('en', { month: 'long', year: 'numeric' })}</h2><span class="muted">${l.length}</span></div><div class="grid c2">${l.map(Radar.card).join('')}</div></section>`).join('') : '<div class="empty">No stories match these filters.</div>'}`;
+      };
+      box.onclick = ev => { const a = ev.target.closest('[data-cat]'), b = ev.target.closest('[data-co]'); if (a) { cat = a.dataset.cat; draw(); } if (b) { co = b.dataset.co; draw(); } };
+      draw();
+    });
   }
 
   function company(id) {
@@ -202,8 +266,11 @@
       <a class="back" href="#/companies">← All tech blogs</a>
       <div class="co-hero">${logo(c)}<div><h1>${e(c.name)} Engineering</h1><p>${e(c.tagline)}</p></div></div>
       <div class="grid c2">${list.map(x => postCard(x, false)).join('')}</div>
+      <div id="coLatest"></div>
       <p class="muted" style="margin-top:22px;font-size:13.5px">Original blog: <a href="${c.blog}" target="_blank" rel="noopener" style="color:var(--leaf)">${e(c.blog.replace(/^https?:\/\//, ''))}</a></p>
       ${footer()}</div>`;
+    bindSaveLinks();
+    Radar.load().then(d => { const el = $('#coLatest'); const l = (d.items || []).filter(i => i.companyId === id).slice(0, 6); if (el && l.length) el.innerHTML = radarSection(`Latest from ${e(c.name)} — on the radar`, l, d, `#/radar?co=${encodeURIComponent(l[0].company)}`); });
   }
 
   function papers() {
@@ -483,6 +550,7 @@
     else if (seg[0] === 'topic') topic(seg[1] || '');
     else if (seg[0] === 'feed') feed(params);
     else if (seg[0] === 'interview') interview(params);
+    else if (seg[0] === 'radar') radar(params);
     else notFound();
     if (!/^(paper|blog|concept)$/.test(seg[0] || '')) window.scrollTo(0, 0);
     app.focus({ preventScroll: true });
