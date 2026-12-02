@@ -43,7 +43,7 @@ const SOURCES = [
   { id: 'dropbox', name: 'Dropbox', feeds: ['https://dropbox.tech/feed'] },
   { id: 'google', name: 'Google', feeds: ['https://research.google/blog/rss/', 'https://developers.googleblog.com/feeds/posts/default'] },
   { id: 'amazon', name: 'Amazon / AWS', merge: true, feeds: ['https://www.allthingsdistributed.com/atom.xml', 'https://aws.amazon.com/blogs/architecture/feed/'],
-    exclude: /\b(on|with|using) (AWS|Amazon)\b|\bAmazon (Bedrock|Q|Connect|QuickSight)\b|\bpartner|\bcustomer/i },
+    exclude: /\b(on|with|using|in) (AWS|Amazon)\b|\bAmazon (Bedrock|Q|Connect|QuickSight)\b|\bpartner|\bcustomer/i },
   { id: 'figma', name: 'Figma', feeds: ['https://www.figma.com/blog/feed/atom.xml', 'https://www.figma.com/blog/feed/'] },
   // Extra engineering-heavy companies
   { id: 'pinterest', name: 'Pinterest', feeds: ['https://medium.com/feed/pinterest-engineering'] },
@@ -74,7 +74,7 @@ const CATEGORIES = [
 const CORE = new Set(['Migration', 'Incident', 'Scaling', 'Database', 'Streaming', 'Infrastructure', 'Architecture', 'AI / ML']);
 const WEIGHTS = { 'Migration': 3, 'Incident': 3, 'New System': 2, 'Scaling': 2, 'Database': 2, 'Streaming': 2, 'Infrastructure': 1, 'Architecture': 1, 'AI / ML': 1, 'Security': 1 };
 // Non-engineering noise
-const EXCLUDE = /\b(now (generally )?available|generally available|release notes|what'?s new|changelog|new features?|price|hiring|we'?re hiring|careers? (fair|day)|intern(ship)?s? (program|spotlight)|diversity|inclusion|meet the team|team spotlight|employee|culture|recap|webinar|podcast|conference|summit|event recap|award|celebrat|holiday|year in review|product update|pricing|customer story|case study|partner(ship)?)\b/i;
+const EXCLUDE = /\b(CTO|CEO|CPO|fireside|interview with|Q&A|AMA|now (generally )?available|generally available|release notes|what'?s new|changelog|new features?|price|hiring|we'?re hiring|careers? (fair|day)|intern(ship)?s? (program|spotlight)|diversity|inclusion|meet the team|team spotlight|employee|culture|recap|webinar|podcast|conference|summit|event recap|award|celebrat|holiday|year in review|product update|pricing|customer story|case study|partner(ship)?)\b/i;
 
 /* ---------------- tiny RSS/Atom parser ---------------- */
 const decode = s => (s || '')
