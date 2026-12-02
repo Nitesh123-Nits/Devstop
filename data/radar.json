@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T03:52:01.402Z",
+ "generatedAt": "2026-12-02T03:52:55.583Z",
  "newThisRun": 17,
  "sources": {
   "netflix": {
@@ -173,6 +173,23 @@
  },
  "items": [
   {
+   "id": "ZC1hbmQteGluZnJh",
+   "company": "LinkedIn",
+   "companyId": "linkedin",
+   "title": "Introducing Northguard and Xinfra: scalable log storage at LinkedIn",
+   "url": "https://www.linkedin.com/blog/engineering/infrastructure/introducing-northguard-and-xinfra",
+   "date": "2026-12-02",
+   "excerpt": "",
+   "categories": [
+    "New System",
+    "Database"
+   ],
+   "score": 5,
+   "summary": null,
+   "addedAt": "2026-12-02",
+   "firstSeen": true
+  },
+  {
    "id": "1jb25zaXN0ZW5jeQ",
    "company": "LinkedIn",
    "companyId": "linkedin",
@@ -185,6 +202,22 @@
     "Database"
    ],
    "score": 5,
+   "summary": null,
+   "addedAt": "2026-12-02",
+   "firstSeen": true
+  },
+  {
+   "id": "ZS13aXRoLXNwYXJr",
+   "company": "LinkedIn",
+   "companyId": "linkedin",
+   "title": "Optimizing LinkedIn Sales Navigator’s search pipeline with Spark",
+   "url": "https://www.linkedin.com/blog/engineering/infrastructure/optimizing-linkedin-sales-navigators-search-pipeline-with-spark",
+   "date": "2026-12-02",
+   "excerpt": "",
+   "categories": [
+    "Scaling"
+   ],
+   "score": 2,
    "summary": null,
    "addedAt": "2026-12-02",
    "firstSeen": true
@@ -464,22 +497,6 @@
     "Architecture"
    ],
    "score": 7,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "5zLWZpcmV3YWxsLw",
-   "company": "Amazon / AWS",
-   "companyId": "amazon",
-   "title": "Block DNS threats with Infoblox rules in Amazon Route 53 Resolver DNS Firewall",
-   "url": "https://aws.amazon.com/blogs/architecture/block-dns-threats-with-infoblox-rules-in-amazon-route-53-resolver-dns-firewall/",
-   "date": "2026-11-18",
-   "excerpt": "Infoblox Threat Defense is now available in preview in Amazon Route 53 Resolver DNS Firewall, providing partner-managed DNS threat intelligence. Learn how to add an Infoblox managed rule to a rule group, test it in alert mode, monitor matches, and move to",
-   "categories": [
-    "Migration",
-    "Infrastructure"
-   ],
-   "score": 4,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1564,21 +1581,6 @@
    "categories": [
     "New System",
     "Architecture"
-   ],
-   "score": 3,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "9tcGFueS1zY2FsZQ",
-   "company": "Dropbox",
-   "companyId": "dropbox",
-   "title": "Dropbox CTO Ali Dasdan on moving from AI adoption to transformation",
-   "url": "https://dropbox.tech/culture/learnings-from-deploying-ai-at-company-scale",
-   "date": "2026-09-23",
-   "excerpt": "Meaningful AI gains depend on rethinking workflows, measuring real outcomes, and keeping human judgment at the center of how work gets",
-   "categories": [
-    "Migration"
    ],
    "score": 3,
    "summary": null,
