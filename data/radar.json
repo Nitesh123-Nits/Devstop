@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-02T03:46:02.152Z",
- "newThisRun": 128,
+ "generatedAt": "2026-12-02T03:52:01.402Z",
+ "newThisRun": 17,
  "sources": {
   "netflix": {
    "name": "Netflix",
    "feed": "https://netflixtechblog.com/feed",
    "ok": true,
    "fetched": 10,
-   "newStories": 8
+   "newStories": 2
   },
   "uber": {
    "name": "Uber",
-   "feed": null,
-   "ok": false,
-   "fetched": 0,
+   "feed": "https://www.uber.com/us/en/blog/engineering/ (listing page)",
+   "ok": true,
+   "fetched": 19,
    "newStories": 0
   },
   "discord": {
@@ -21,42 +21,42 @@
    "feed": "https://discord.com/blog/rss.xml",
    "ok": true,
    "fetched": 100,
-   "newStories": 1
+   "newStories": 0
   },
   "shopify": {
    "name": "Shopify",
    "feed": "https://shopify.engineering/blog.atom",
    "ok": true,
    "fetched": 442,
-   "newStories": 15
+   "newStories": 1
   },
   "stripe": {
    "name": "Stripe",
    "feed": "https://stripe.com/blog/feed.rss",
    "ok": true,
    "fetched": 10,
-   "newStories": 3
+   "newStories": 0
   },
   "cloudflare": {
    "name": "Cloudflare",
    "feed": "https://blog.cloudflare.com/rss/",
    "ok": true,
    "fetched": 20,
-   "newStories": 14
+   "newStories": 5
   },
   "meta": {
    "name": "Meta",
    "feed": "https://engineering.fb.com/feed/",
    "ok": true,
    "fetched": 9,
-   "newStories": 7
+   "newStories": 0
   },
   "linkedin": {
    "name": "LinkedIn",
-   "feed": null,
-   "ok": false,
-   "fetched": 0,
-   "newStories": 0
+   "feed": "https://www.linkedin.com/blog/engineering (listing page)",
+   "ok": true,
+   "fetched": 11,
+   "newStories": 2
   },
   "slack": {
    "name": "Slack",
@@ -70,56 +70,56 @@
    "feed": "https://medium.com/feed/airbnb-engineering",
    "ok": true,
    "fetched": 10,
-   "newStories": 9
+   "newStories": 0
   },
   "spotify": {
    "name": "Spotify",
    "feed": "https://engineering.atspotify.com/feed/",
    "ok": true,
    "fetched": 5,
-   "newStories": 2
+   "newStories": 0
   },
   "dropbox": {
    "name": "Dropbox",
    "feed": "https://dropbox.tech/feed",
    "ok": true,
    "fetched": 10,
-   "newStories": 4
+   "newStories": 1
   },
   "google": {
    "name": "Google",
    "feed": "https://research.google/blog/rss/",
    "ok": true,
    "fetched": 100,
-   "newStories": 3
+   "newStories": 0
   },
   "amazon": {
    "name": "Amazon / AWS",
-   "feed": "https://aws.amazon.com/blogs/architecture/feed/",
+   "feed": "https://www.allthingsdistributed.com/atom.xml + https://aws.amazon.com/blogs/architecture/feed/",
    "ok": true,
-   "fetched": 20,
-   "newStories": 13
+   "fetched": 30,
+   "newStories": 0
   },
   "figma": {
    "name": "Figma",
    "feed": "https://www.figma.com/blog/feed/atom.xml",
    "ok": true,
    "fetched": 782,
-   "newStories": 4
+   "newStories": 1
   },
   "pinterest": {
    "name": "Pinterest",
    "feed": "https://medium.com/feed/pinterest-engineering",
    "ok": true,
    "fetched": 10,
-   "newStories": 9
+   "newStories": 2
   },
   "lyft": {
    "name": "Lyft",
    "feed": "https://eng.lyft.com/feed",
    "ok": true,
    "fetched": 10,
-   "newStories": 4
+   "newStories": 0
   },
   "doordash": {
    "name": "DoorDash",
@@ -133,59 +133,77 @@
    "feed": "https://github.blog/engineering/feed/",
    "ok": true,
    "fetched": 10,
-   "newStories": 7
+   "newStories": 1
   },
   "grab": {
    "name": "Grab",
    "feed": "https://engineering.grab.com/feed.xml",
    "ok": true,
    "fetched": 10,
-   "newStories": 8
+   "newStories": 2
   },
   "zalando": {
    "name": "Zalando",
    "feed": "https://engineering.zalando.com/atom.xml",
    "ok": true,
    "fetched": 100,
-   "newStories": 7
+   "newStories": 0
   },
   "etsy": {
    "name": "Etsy",
    "feed": "https://www.etsy.com/codeascraft/rss",
    "ok": true,
    "fetched": 20,
-   "newStories": 1
+   "newStories": 0
   },
   "instacart": {
    "name": "Instacart",
    "feed": "https://tech.instacart.com/feed",
    "ok": true,
    "fetched": 10,
-   "newStories": 1
+   "newStories": 0
   },
   "datadog": {
    "name": "Datadog",
    "feed": "https://www.datadoghq.com/blog/engineering/index.xml",
    "ok": true,
    "fetched": 100,
-   "newStories": 8
+   "newStories": 0
   }
  },
  "items": [
   {
-   "id": "VyaW5nL3dlYm1jcA",
-   "company": "Shopify",
-   "companyId": "shopify",
-   "title": "Shipping WebMCP tools in storefronts and Checkout",
-   "url": "https://shopify.engineering/webmcp",
-   "date": "2026-12-01",
-   "excerpt": "What we learned deploying these tools at scale, the hurdles we hit, and the changes we propose for better agentic",
+   "id": "1jb25zaXN0ZW5jeQ",
+   "company": "LinkedIn",
+   "companyId": "linkedin",
+   "title": "The Database Pin: Zero-Downtime Database Migrations with Stron...",
+   "url": "https://www.linkedin.com/blog/engineering/infrastructure/the-database-pin-zero-downtime-database-migrations-with-strong-read-after-write-consistency",
+   "date": "2026-12-02",
+   "excerpt": "",
+   "categories": [
+    "Migration",
+    "Database"
+   ],
+   "score": 5,
+   "summary": null,
+   "addedAt": "2026-12-02",
+   "firstSeen": true
+  },
+  {
+   "id": "tZm9yLXB5dG9yY2g",
+   "company": "LinkedIn",
+   "companyId": "linkedin",
+   "title": "Composable Torch Dataloader: A High-Performance, Modular Dataloader For PyTorch",
+   "url": "https://www.linkedin.com/blog/engineering/infrastructure/composable-torch-dataloader-a-high-performance-modular-dataloader-for-pytorch",
+   "date": "2026-12-02",
+   "excerpt": "",
    "categories": [
     "Scaling"
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-02"
+   "addedAt": "2026-12-02",
+   "firstSeen": true
   },
   {
    "id": "QyZDM1ZjQzOTBhZQ",
@@ -198,6 +216,21 @@
    "categories": [
     "Infrastructure",
     "Architecture"
+   ],
+   "score": 2,
+   "summary": null,
+   "addedAt": "2026-12-02"
+  },
+  {
+   "id": "VyaW5nL3dlYm1jcA",
+   "company": "Shopify",
+   "companyId": "shopify",
+   "title": "Shipping WebMCP tools in storefronts and Checkout",
+   "url": "https://shopify.engineering/webmcp",
+   "date": "2026-12-01",
+   "excerpt": "What we learned deploying these tools at scale, the hurdles we hit, and the changes we propose for better agentic",
+   "categories": [
+    "Scaling"
    ],
    "score": 2,
    "summary": null,
@@ -221,6 +254,22 @@
    "addedAt": "2026-12-02"
   },
   {
+   "id": "jb2RlLXJldmlldy8",
+   "company": "GitHub",
+   "companyId": "github",
+   "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
+   "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+   "date": "2026-11-30",
+   "excerpt": "How Copilot code review combines independent AI reviewers to find more bugs with less noise. The post More agents, fewer blind spots: Inside GitHub Copilot code review appeared first on The GitHub Blog",
+   "categories": [
+    "New System",
+    "AI / ML"
+   ],
+   "score": 4,
+   "summary": null,
+   "addedAt": "2026-12-02"
+  },
+  {
    "id": "ljcy1xdWVyaWVzLw",
    "company": "Datadog",
    "companyId": "datadog",
@@ -238,22 +287,6 @@
    "addedAt": "2026-12-02"
   },
   {
-   "id": "jb2RlLXJldmlldy8",
-   "company": "GitHub",
-   "companyId": "github",
-   "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
-   "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
-   "date": "2026-11-30",
-   "excerpt": "How Copilot code review combines independent AI reviewers to find more bugs with less noise. The post More agents, fewer blind spots: Inside GitHub Copilot code review appeared first on The GitHub Blog",
-   "categories": [
-    "New System",
-    "AI / ML"
-   ],
-   "score": 3,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
    "id": "vZGViYXNlLmh0bWw",
    "company": "Zalando",
    "companyId": "zalando",
@@ -266,7 +299,7 @@
     "Scaling",
     "Architecture"
    ],
-   "score": 8,
+   "score": 9,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -301,6 +334,22 @@
     "AI / ML"
    ],
    "score": 6,
+   "summary": null,
+   "addedAt": "2026-12-02"
+  },
+  {
+   "id": "pb24tYmxvZ3Bvc3Q",
+   "company": "Grab",
+   "companyId": "grab",
+   "title": "Part 2: Generative bidders for ads at Grab",
+   "url": "https://engineering.grab.com/part-2-ads-simulation-blogpost",
+   "date": "2026-11-25",
+   "excerpt": "Introduction Grab runs marketplaces where many important decisions unfold over time, rather than as one-step predictions. Mobility systems need to anticipate how taxi demand and driver supply may evolve across locations and time windows. Food systems need to plan around changing order traffic, merchant capacity, and delivery demand. Ads has the same problem with merchant campaign budgets: traffic quality, user…",
+   "categories": [
+    "Architecture",
+    "AI / ML"
+   ],
+   "score": 3,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -364,7 +413,7 @@
     "Scaling",
     "Infrastructure"
    ],
-   "score": 3,
+   "score": 4,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -380,22 +429,7 @@
     "New System",
     "Architecture"
    ],
-   "score": 3,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "nLWF1dG8tY2xpcHM",
-   "company": "Discord",
-   "companyId": "discord",
-   "title": "Introducing Auto Clips: Just Play the Game, We’ll Save the Clip",
-   "url": "https://discord.com/blog/introducing-auto-clips",
-   "date": "2026-11-23",
-   "excerpt": "Today, we're thrilled to announce Auto Clips. Just hop on voice, launch a game, and play. When your call erupts, Discord captures the exact moment everyone loses it. Rolling out in early access for Nitro members over the coming",
-   "categories": [
-    "New System"
-   ],
-   "score": 2,
+   "score": 4,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -416,38 +450,6 @@
    "addedAt": "2026-12-02"
   },
   {
-   "id": "0aW9uLW9uLWF3cy8",
-   "company": "Amazon / AWS",
-   "companyId": "amazon",
-   "title": "How Country Road Group built a pattern-driven integration solution on AWS",
-   "url": "https://aws.amazon.com/blogs/architecture/how-country-road-group-built-a-pattern-driven-integration-solution-on-aws/",
-   "date": "2026-11-19",
-   "excerpt": "Country Road Group replaced Microsoft BizTalk with a pattern-driven, serverless integration platform on AWS. Learn how its Strategic Integration Platform works across four processing lanes, and get the open-source Enterprise Integration Patterns CDK library to apply the same approach to your own",
-   "categories": [
-    "Migration",
-    "New System",
-    "Architecture"
-   ],
-   "score": 6,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "sdC10b2dldGhlci8",
-   "company": "GitHub",
-   "companyId": "github",
-   "title": "The best things in open source are built together",
-   "url": "https://blog.github.com/open-source/maintainers/the-best-things-in-open-source-are-built-together/",
-   "date": "2026-11-19",
-   "excerpt": "Introducing Replica and the Open Source Accessibility Framework, new open source projects for collaboration and inclusion. The post The best things in open source are built together appeared first on The GitHub Blog",
-   "categories": [
-    "New System"
-   ],
-   "score": 2,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
    "id": "bC1lY29zeXN0ZW0v",
    "company": "Meta",
    "companyId": "meta",
@@ -458,26 +460,10 @@
    "categories": [
     "New System",
     "Scaling",
-    "AI / ML"
-   ],
-   "score": 5,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "0YS1maXJlaG9zZS8",
-   "company": "Amazon / AWS",
-   "companyId": "amazon",
-   "title": "How United Airlines streams database changes to Apache Iceberg with Amazon Data Firehose",
-   "url": "https://aws.amazon.com/blogs/architecture/how-united-airlines-streams-database-changes-to-apache-iceberg-with-amazon-data-firehose/",
-   "date": "2026-11-18",
-   "excerpt": "United Airlines built a near-real-time change data capture pipeline that replicates reference data from Amazon Aurora MySQL to open Apache Iceberg tables using AWS DMS, Amazon Kinesis Data Streams, and Amazon Data Firehose. This post shows how to reproduce the serverless, multi-engine analytics pattern with AWS",
-   "categories": [
-    "Database",
-    "Streaming",
+    "Infrastructure",
     "Architecture"
    ],
-   "score": 5,
+   "score": 7,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -498,22 +484,6 @@
    "addedAt": "2026-12-02"
   },
   {
-   "id": "hZ2VudGljLWFwcHM",
-   "company": "Shopify",
-   "companyId": "shopify",
-   "title": "Building secure mobile apps in the agentic era",
-   "url": "https://shopify.engineering/secure-agentic-apps",
-   "date": "2026-11-18",
-   "excerpt": "How we scale our security with attack surface maps, focused AI reviews, and checks that improve with every vulnerability",
-   "categories": [
-    "Scaling",
-    "Security"
-   ],
-   "score": 3,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
    "id": "wZW4tY2xhaXJpYy8",
    "company": "Cloudflare",
    "companyId": "cloudflare",
@@ -524,6 +494,22 @@
    "categories": [
     "New System",
     "AI / ML"
+   ],
+   "score": 3,
+   "summary": null,
+   "addedAt": "2026-12-02"
+  },
+  {
+   "id": "hZ2VudGljLWFwcHM",
+   "company": "Shopify",
+   "companyId": "shopify",
+   "title": "Building secure mobile apps in the agentic era",
+   "url": "https://shopify.engineering/secure-agentic-apps",
+   "date": "2026-11-18",
+   "excerpt": "How we scale our security with attack surface maps, focused AI reviews, and checks that improve with every vulnerability",
+   "categories": [
+    "Scaling",
+    "Security"
    ],
    "score": 3,
    "summary": null,
@@ -562,22 +548,6 @@
    "addedAt": "2026-12-02"
   },
   {
-   "id": "rLWFnZW50Y29yZS8",
-   "company": "Amazon / AWS",
-   "companyId": "amazon",
-   "title": "Resilience testing your agents on Amazon Bedrock AgentCore",
-   "url": "https://aws.amazon.com/blogs/architecture/resilience-testing-your-agents-on-amazon-bedrock-agentcore/",
-   "date": "2026-11-18",
-   "excerpt": "When an AI agent's tools fail or return corrupted data, does it fail safe or confidently fabricate an answer? Learn how to inject tool-level faults (cancelled calls, corrupted responses, stripped fields) into a Strands agent on Amazon Bedrock AgentCore using AWS Fault Injection Service, and build the observability to tell a safe failure from a silent",
-   "categories": [
-    "Infrastructure",
-    "AI / ML"
-   ],
-   "score": 2,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
    "id": "zMmYzZmY4ZmY3ZDA",
    "company": "Airbnb",
    "companyId": "airbnb",
@@ -592,23 +562,6 @@
     "AI / ML"
    ],
    "score": 7,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "cmNoLXNlcnZpY2Uv",
-   "company": "Amazon / AWS",
-   "companyId": "amazon",
-   "title": "How Rakbank built centralized observability at scale with Amazon OpenSearch Service",
-   "url": "https://aws.amazon.com/blogs/architecture/how-rakbank-built-centralized-observability-at-scale-with-amazon-opensearch-service/",
-   "date": "2026-11-17",
-   "excerpt": "Rakbank re-platformed logging for its retail digital banking workloads on a cross-account, Multi-AZ Amazon OpenSearch Service design that ingests ~150 GB/day through Fluent Bit, using hot/UltraWarm/cold tiering and Amazon S3 archival for 7-year compliance retention and ~55% cost savings over an all-hot",
-   "categories": [
-    "Migration",
-    "Scaling",
-    "Infrastructure"
-   ],
-   "score": 6,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -639,23 +592,7 @@
     "New System",
     "Architecture"
    ],
-   "score": 3,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "1uZWVkLWZpeGVzLw",
-   "company": "GitHub",
-   "companyId": "github",
-   "title": "Maintainers don’t need more AI bug reports. They need fixes.",
-   "url": "https://blog.github.com/open-source/maintainers/maintainers-dont-need-more-ai-bug-reports-they-need-fixes/",
-   "date": "2026-11-17",
-   "excerpt": "In the Codename MDASH pilot, GitHub and Microsoft turned thousands of raw AI findings into 99 checked, private reports with suggested fixes for six widely used open source projects. Maintainers have already fixed more than half. The post Maintainers don’t need more AI bug reports. They need fixes. appeared first on The GitHub Blog",
-   "categories": [
-    "New System",
-    "Security"
-   ],
-   "score": 3,
+   "score": 4,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -672,6 +609,22 @@
     "Infrastructure"
    ],
    "score": 3,
+   "summary": null,
+   "addedAt": "2026-12-02"
+  },
+  {
+   "id": "UyNDQ5NDRjZGMzOA",
+   "company": "Netflix",
+   "companyId": "netflix",
+   "title": "Engineering AI Discover",
+   "url": "https://netflixtechblog.com/engineering-ai-discover-e244944cdc38",
+   "date": "2026-11-17",
+   "excerpt": "The challenges and decisions behind AI Discover’s intelligence layer By Varun Khaitan , Peng Ren , Gary Tang , Itay Teller , Atif Faheem , Nipun Kumar , Donnie DeBoer , Eduardo Lundgren , Matteo Rinaldi , Raghav Bakshi We recently introduced AI Discover , a new tab in our TV app where a small group of members can try new ways to find something to watch. For years, our recommendations have worked in the background,…",
+   "categories": [
+    "Architecture",
+    "AI / ML"
+   ],
+   "score": 2,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -726,6 +679,22 @@
    "addedAt": "2026-12-02"
   },
   {
+   "id": "N0b2Jlci0yMDI2Lw",
+   "company": "GitHub",
+   "companyId": "github",
+   "title": "GitHub availability report: October 2026",
+   "url": "https://blog.github.com/news-insights/company-news/github-availability-report-october-2026/",
+   "date": "2026-11-13",
+   "excerpt": "In October, we experienced eight incidents that resulted in degraded performance across GitHub services. The post GitHub availability report: October 2026 appeared first on The GitHub Blog",
+   "categories": [
+    "Incident",
+    "Scaling"
+   ],
+   "score": 5,
+   "summary": null,
+   "addedAt": "2026-12-02"
+  },
+  {
    "id": "9wZW4tc291cmNlLw",
    "company": "Cloudflare",
    "companyId": "cloudflare",
@@ -735,9 +704,10 @@
    "excerpt": "Kitesurf, our experimental browser engine for AI agents, is now open source. Inspect the code, run it locally, or deploy your own instance on Cloudflare",
    "categories": [
     "New System",
+    "Infrastructure",
     "AI / ML"
    ],
-   "score": 3,
+   "score": 4,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -774,39 +744,6 @@
    "addedAt": "2026-12-02"
   },
   {
-   "id": "N0b2Jlci0yMDI2Lw",
-   "company": "GitHub",
-   "companyId": "github",
-   "title": "GitHub availability report: October 2026",
-   "url": "https://blog.github.com/news-insights/company-news/github-availability-report-october-2026/",
-   "date": "2026-11-13",
-   "excerpt": "In October, we experienced eight incidents that resulted in degraded performance across GitHub services. The post GitHub availability report: October 2026 appeared first on The GitHub Blog",
-   "categories": [
-    "Scaling"
-   ],
-   "score": 2,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "1hbWF6b24tZWMyLw",
-   "company": "Amazon / AWS",
-   "companyId": "amazon",
-   "title": "Scale distributed AI workloads with Ray and Anyscale on Amazon EC2",
-   "url": "https://aws.amazon.com/blogs/architecture/scale-distributed-ai-workloads-with-ray-and-anyscale-on-amazon-ec2/",
-   "date": "2026-11-12",
-   "excerpt": "Building multimodal AI/ML pipelines on Amazon EC2 means scaling distributed compute, controlling costs across stages, and keeping up with new models and hardware. This post shows how the Ray-powered Anyscale application on AWS helps you deploy Ray across three compute options and scale from prototype to production without code",
-   "categories": [
-    "Scaling",
-    "Infrastructure",
-    "Architecture",
-    "AI / ML"
-   ],
-   "score": 5,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
    "id": "JjaGl0ZWN0dXJlLw",
    "company": "Amazon / AWS",
    "companyId": "amazon",
@@ -820,22 +757,6 @@
     "AI / ML"
    ],
    "score": 4,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "hbGUtc3lzdGVtcy8",
-   "company": "Amazon / AWS",
-   "companyId": "amazon",
-   "title": "Modular regression testing framework built on AWS for large-scale systems",
-   "url": "https://aws.amazon.com/blogs/architecture/modular-regression-testing-framework-built-on-aws-for-large-scale-systems/",
-   "date": "2026-11-12",
-   "excerpt": "Regression testing must catch behavior changes before they reach production, yet synthetic tests miss real-world edge cases. This post walks through a modular framework, built on AWS, that replays a sample of production traffic against new code and automatically gates deployments on the fraction of results that match",
-   "categories": [
-    "Scaling",
-    "Infrastructure"
-   ],
-   "score": 3,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -890,18 +811,17 @@
    "addedAt": "2026-12-02"
   },
   {
-   "id": "AtZnVuY3Rpb25zLw",
-   "company": "Amazon / AWS",
-   "companyId": "amazon",
-   "title": "How Zillow runs 100 million daily notifications on AWS Step Functions",
-   "url": "https://aws.amazon.com/blogs/architecture/how-zillow-runs-100-million-daily-notifications-on-aws-step-functions/",
+   "id": "dmUtZGlzY292ZXJ5",
+   "company": "Shopify",
+   "companyId": "shopify",
+   "title": "Shopify’s generative discovery model",
+   "url": "https://shopify.engineering/generative-discovery",
    "date": "2026-11-11",
-   "excerpt": "Zillow sends more than 100 million personalized notifications a day, each as a short-lived AWS Step Functions Express workflow. See how the Comms Experience team replaced more than 10 campaign generators with one configuration-driven orchestration platform and a library of reusable content",
+   "excerpt": "How we train and serve a shared generative model for personalized search and recommendation at Shopify",
    "categories": [
-    "Migration",
-    "Architecture"
+    "Scaling"
    ],
-   "score": 4,
+   "score": 3,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -922,17 +842,20 @@
    "addedAt": "2026-12-02"
   },
   {
-   "id": "dmUtZGlzY292ZXJ5",
-   "company": "Shopify",
-   "companyId": "shopify",
-   "title": "Shopify’s generative discovery model",
-   "url": "https://shopify.engineering/generative-discovery",
-   "date": "2026-11-11",
-   "excerpt": "How we train and serve a shared generative model for personalized search and recommendation at Shopify",
+   "id": "YzY5ZGRkYWRiMTE1",
+   "company": "Lyft",
+   "companyId": "lyft",
+   "title": "Beyond Test Cards: A Fake Payment Provider for Testing at Scale",
+   "url": "https://eng.lyft.com/beyond-test-cards-a-fake-payment-provider-for-testing-at-scale-c69dddadb115",
+   "date": "2026-11-10",
+   "excerpt": "Image generated with Google Gemini, 2026 Written by Savelii Kolesnikov , Jay Patel , and Ivanna Sivak Background Lyft processes billions in payments annually, and that volume continues to grow. Agentic coding has drastically accelerated feature development, but it raises the stakes for the one phase that cannot be rushed: ensuring the highest standards of reliability and correctness in critical payment systems.…",
    "categories": [
-    "Scaling"
+    "New System",
+    "Scaling",
+    "Streaming",
+    "Infrastructure"
    ],
-   "score": 2,
+   "score": 9,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -955,20 +878,20 @@
    "addedAt": "2026-12-02"
   },
   {
-   "id": "YzY5ZGRkYWRiMTE1",
-   "company": "Lyft",
-   "companyId": "lyft",
-   "title": "Beyond Test Cards: A Fake Payment Provider for Testing at Scale",
-   "url": "https://eng.lyft.com/beyond-test-cards-a-fake-payment-provider-for-testing-at-scale-c69dddadb115",
+   "id": "3OGRkMzU0ZjQ3MmI",
+   "company": "Airbnb",
+   "companyId": "airbnb",
+   "title": "Skipper, Airbnb’s embedded workflow engine, is now open source",
+   "url": "https://medium.com/airbnb-engineering/skipper-airbnbs-embedded-workflow-engine-is-now-open-source-78dd354f472b",
    "date": "2026-11-10",
-   "excerpt": "Image generated with Google Gemini, 2026 Written by Savelii Kolesnikov , Jay Patel , and Ivanna Sivak Background Lyft processes billions in payments annually, and that volume continues to grow. Agentic coding has drastically accelerated feature development, but it raises the stakes for the one phase that cannot be rushed: ensuring the highest standards of reliability and correctness in critical payment systems.…",
+   "excerpt": "Durable workflows, running inside your service with no separate orchestration cluster. By : Ricardo Gamba , Andriy Sergiyenko Skipper , an embedded workflow engine used in production by teams all across Airbnb, is now available to the open source community. Skipper lets you express multi-step business processes as Java or Kotlin classes, persist their progress, and recover from crashes and transient failures. It…",
    "categories": [
     "New System",
-    "Scaling",
-    "Streaming",
+    "Database",
+    "Infrastructure",
     "Architecture"
    ],
-   "score": 8,
+   "score": 7,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -985,39 +908,6 @@
     "Architecture"
    ],
    "score": 5,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "3OGRkMzU0ZjQ3MmI",
-   "company": "Airbnb",
-   "companyId": "airbnb",
-   "title": "Skipper, Airbnb’s embedded workflow engine, is now open source",
-   "url": "https://medium.com/airbnb-engineering/skipper-airbnbs-embedded-workflow-engine-is-now-open-source-78dd354f472b",
-   "date": "2026-11-10",
-   "excerpt": "Durable workflows, running inside your service with no separate orchestration cluster. By : Ricardo Gamba , Andriy Sergiyenko Skipper , an embedded workflow engine used in production by teams all across Airbnb, is now available to the open source community. Skipper lets you express multi-step business processes as Java or Kotlin classes, persist their progress, and recover from crashes and transient failures. It…",
-   "categories": [
-    "New System",
-    "Database",
-    "Architecture"
-   ],
-   "score": 5,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "zcy1jb250cm9scy8",
-   "company": "Amazon / AWS",
-   "companyId": "amazon",
-   "title": "Self-service regional failover with Amazon Application Recovery Controller Region Switch and centralized ingress controls",
-   "url": "https://aws.amazon.com/blogs/architecture/self-service-regional-failover-with-amazon-application-recovery-controller-region-switch-and-centralized-ingress-controls/",
-   "date": "2026-11-10",
-   "excerpt": "Application teams in regulated enterprises can execute self-service regional failover with Amazon Application Recovery Controller (ARC) Region Switch, even behind centrally managed ingress proxy fleets. Learn how Transit Gateway peering, Route 53 Private Hosted Zones, and VPC Lattice preserve security controls while removing cross-team coordination during",
-   "categories": [
-    "Infrastructure",
-    "Security"
-   ],
-   "score": 2,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1051,36 +941,6 @@
     "AI / ML"
    ],
    "score": 4,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "N5c3RlbS1mdW5kLw",
-   "company": "Cloudflare",
-   "companyId": "cloudflare",
-   "title": "Launching the Vite Ecosystem Fund",
-   "url": "https://blog.cloudflare.com/launching-vite-ecosystem-fund/",
-   "date": "2026-11-09",
-   "excerpt": "Cloudflare is distributing the first $301,300 of the Vite Ecosystem Fund to open source projects and maintainers. The recipients were chosen by a panel of Vite stack core team members, including maintainers not employed by",
-   "categories": [
-    "New System"
-   ],
-   "score": 2,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "nZS1leHBsb3Jlci8",
-   "company": "Google",
-   "companyId": "google",
-   "title": "Exploring the world's languages with Language Explorer",
-   "url": "https://research.google/blog/exploring-the-worlds-languages-with-language-explorer/",
-   "date": "2026-11-09",
-   "excerpt": "Natural Language",
-   "categories": [
-    "New System"
-   ],
-   "score": 2,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1120,6 +980,22 @@
    "addedAt": "2026-12-02"
   },
   {
+   "id": "c2lkZS1kcm9wYm94",
+   "company": "Dropbox",
+   "companyId": "dropbox",
+   "title": "How two engineer side projects became the agent taking action inside Dropbox",
+   "url": "https://dropbox.tech/machine-learning/how-two-engineer-side-projects-became-the-agent-taking-action-inside-dropbox",
+   "date": "2026-11-05",
+   "excerpt": "Two side projects explored a new way to get work done with files already in Dropbox. Here’s how engineers brought them together and turned those experiments into a new customer",
+   "categories": [
+    "New System",
+    "AI / ML"
+   ],
+   "score": 4,
+   "summary": null,
+   "addedAt": "2026-12-02"
+  },
+  {
    "id": "tZGVsZWdhdGlvbi8",
    "company": "Cloudflare",
    "companyId": "cloudflare",
@@ -1137,38 +1013,6 @@
    "addedAt": "2026-12-02"
   },
   {
-   "id": "c2lkZS1kcm9wYm94",
-   "company": "Dropbox",
-   "companyId": "dropbox",
-   "title": "How two engineer side projects became the agent taking action inside Dropbox",
-   "url": "https://dropbox.tech/machine-learning/how-two-engineer-side-projects-became-the-agent-taking-action-inside-dropbox",
-   "date": "2026-11-05",
-   "excerpt": "Two side projects explored a new way to get work done with files already in Dropbox. Here’s how engineers brought them together and turned those experiments into a new customer",
-   "categories": [
-    "New System",
-    "AI / ML"
-   ],
-   "score": 3,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "6b24tYmVkcm9jay8",
-   "company": "Amazon / AWS",
-   "companyId": "amazon",
-   "title": "How TUI scales threat modeling for 100+ teams with Amazon Bedrock",
-   "url": "https://aws.amazon.com/blogs/architecture/how-tui-scales-threat-modeling-for-100-teams-with-amazon-bedrock/",
-   "date": "2026-11-05",
-   "excerpt": "Learn how TUI, the world's leading tourism group, built an AI-powered threat modeling system on Amazon Bedrock and Amazon Bedrock AgentCore to scale security assessments across more than 100 product teams, cutting threat modeling time by up to 70% while applying security standards",
-   "categories": [
-    "Scaling",
-    "Security"
-   ],
-   "score": 3,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
    "id": "0YTk2Y2QxMmNjMTE",
    "company": "Pinterest",
    "companyId": "pinterest",
@@ -1182,7 +1026,7 @@
     "Infrastructure",
     "Architecture"
    ],
-   "score": 7,
+   "score": 8,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1266,7 +1110,7 @@
     "Streaming",
     "Infrastructure"
    ],
-   "score": 9,
+   "score": 10,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1443,9 +1287,10 @@
    "date": "2026-10-21",
    "excerpt": "Introduction Artificial intelligence (AI) coding assistants have changed how fast we can ship. They have not changed how mobile users experience a crash. That gap is the pressure every mobile stability program now operates under. The Grab superapp, which millions of users across Southeast Asia use to book rides, order food, and more, operates at a large scale. On Android alone, it spans millions of lines of code ,…",
    "categories": [
-    "Scaling"
+    "Scaling",
+    "Architecture"
    ],
-   "score": 2,
+   "score": 3,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1460,7 +1305,7 @@
    "categories": [
     "Infrastructure"
    ],
-   "score": 3,
+   "score": 4,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1524,25 +1369,9 @@
    "categories": [
     "New System",
     "Scaling",
-    "Infrastructure",
-    "AI / ML"
+    "Infrastructure"
    ],
    "score": 6,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "FuZC1nbG9iYWxseQ",
-   "company": "Stripe",
-   "companyId": "stripe",
-   "title": "New ways for fintechs to move money and expand globally",
-   "url": "https://stripe.com/blog/new-ways-for-fintechs-to-move-money-and-expand-globally",
-   "date": "2026-10-16",
-   "excerpt": "We’re introducing three updates to help fintechs launch products and grow internationally more easily: simpler payout management with Stripe Global Payouts, support for stablecoin cards in more countries, and unified APIs for building global financial",
-   "categories": [
-    "New System"
-   ],
-   "score": 2,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1579,22 +1408,6 @@
    "addedAt": "2026-12-02"
   },
   {
-   "id": "NmMTc2YjU4NjBlYg",
-   "company": "Netflix",
-   "companyId": "netflix",
-   "title": "Integrating Netflix’s Foundation Model into Personalization applications",
-   "url": "https://netflixtechblog.com/integrating-netflixs-foundation-model-into-personalization-applications-cf176b5860eb",
-   "date": "2026-10-14",
-   "excerpt": "Authors: Divya Gadde , Ko-Jen Hsiao , Dhaval Patel and Moumita Bhattacharya The motivation for building the Netflix Foundation Model for personalization was laid out in this previous blog post. The Netflix homepage is powered by several specialized models and it requires significant time and resources to maintain and continue innovating on these individual models. Therefore, we decided to centralize member…",
-   "categories": [
-    "Scaling",
-    "AI / ML"
-   ],
-   "score": 3,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
    "id": "kyYWY5MjZiNDBhNQ",
    "company": "Netflix",
    "companyId": "netflix",
@@ -1606,7 +1419,7 @@
     "New System",
     "Architecture"
    ],
-   "score": 3,
+   "score": 4,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1619,55 +1432,7 @@
    "date": "2026-10-13",
    "excerpt": "Abstract Retail purchases can supplement clinical surveillance because changes in demand for some over-the-counter (OTC) products may appear before confirmed case reports. This article describes an early-stage concept for analysing aggregated GrabMart transaction data to identify unusual changes in product demand. The concept is not a deployed system, and it would require validation by public health experts, privacy…",
    "categories": [
-    "Migration",
     "Scaling"
-   ],
-   "score": 5,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "M4MThlZjhiNDgyOA",
-   "company": "Airbnb",
-   "companyId": "airbnb",
-   "title": "CASTLE: training natural language search before the first real query",
-   "url": "https://medium.com/airbnb-engineering/castle-training-natural-language-search-before-the-first-real-query-3818ef8b4828",
-   "date": "2026-10-13",
-   "excerpt": "How we addressed the cold-start problem for Airbnb’s natural language search by jointly generating synthetic training data — queries and relevance labels — from de-identified booking and search signals. By : Wendy Ran Wei , Hao Li , Weiwei Guo , Xiaowei Liu , Xueyin Chen , Chun How Tan , Malay Haldar , Soumyadip Banerjee , Kedar Bellare , Huiji Gao , Sanjeev Katariya , and Stephanie Moyerman Introduction Natural…",
-   "categories": [
-    "New System",
-    "AI / ML"
-   ],
-   "score": 3,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "x5d2hlZWwuaHRtbA",
-   "company": "Zalando",
-   "companyId": "zalando",
-   "title": "Automating Data Ingestion with a RAG Flywheel",
-   "url": "https://engineering.zalando.com/posts/2026/10/structure-automating-data-ingestion-with-a-rag-flywheel.html",
-   "date": "2026-10-11",
-   "excerpt": "Automating schema mapping for diverse supplier data using a RAG Flywheel and",
-   "categories": [
-    "Database",
-    "AI / ML"
-   ],
-   "score": 3,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "5LW5vdy15b3Vycy8",
-   "company": "Spotify",
-   "companyId": "spotify",
-   "title": "Introducing: Spotify Technology. Proven at Spotify, now yours.",
-   "url": "https://engineering.atspotify.com/2026/10/introducing-spotify-technology-proven-at-spotify-now-yours/",
-   "date": "2026-10-08",
-   "excerpt": "Introducing Spotify Technology. The post Introducing: Spotify Technology. Proven at Spotify, now yours. appeared first on Spotify Engineering",
-   "categories": [
-    "New System"
    ],
    "score": 2,
    "summary": null,
@@ -1682,10 +1447,10 @@
    "date": "2026-10-07",
    "excerpt": "A client-side circuit breaker stays open for hours, blocking 95% of traffic, and won't close. Our service shows no sign of being unhealthy. To understand the anomaly, we build a custom span visualizer on top of OpenTelemetry trace data and find a circuit breaker trap that our existing dashboards don't",
    "categories": [
-    "Infrastructure",
+    "Incident",
     "Architecture"
    ],
-   "score": 2,
+   "score": 4,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1698,12 +1463,10 @@
    "date": "2026-10-06",
    "excerpt": "How we capture real production database traffic at Airbnb and replay it offline to load-test, plan capacity, and de-risk upgrades. By: Zuofei Wang , Erluo Li Introduction At Airbnb, MySQL-compatible databases are a critical backbone of our online database infrastructure: a fleet of hundreds of clusters supporting thousands of use cases at millions of queries per second (QPS). Operating databases at scale brings hard…",
    "categories": [
-    "Migration",
-    "New System",
     "Scaling",
     "Database"
    ],
-   "score": 13,
+   "score": 5,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1718,43 +1481,9 @@
    "categories": [
     "New System",
     "Scaling",
-    "Database",
     "Architecture"
    ],
-   "score": 7,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "aC1zaW11bGF0aW9u",
-   "company": "Grab",
-   "companyId": "grab",
-   "title": "Powering AI-led research through simulation",
-   "url": "https://engineering.grab.com/powering-ai-led-research-through-simulation",
-   "date": "2026-10-05",
-   "excerpt": "The short story Consider a Friday evening. A food order arrives from a mall in the city center. One driver is nearby; another is finishing a drop-off and will be available shortly; a second order from the same mall may or may not appear in the next two minutes. Dispatch the nearby driver now, or hold briefly for a batching opportunity? The decision window is short. A fulfillment marketplace makes these decisions…",
-   "categories": [
-    "New System",
-    "Infrastructure",
-    "AI / ML"
-   ],
-   "score": 4,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "4dHVhbC1hbmdsZS8",
-   "company": "Google",
-   "companyId": "google",
-   "title": "Open and Emergent Problems in Agentic Privacy and Security: A Contextual Angle",
-   "url": "https://research.google/blog/open-and-emergent-problems-in-agentic-privacy-and-security-a-contextual-angle/",
-   "date": "2026-10-05",
-   "excerpt": "Generative",
-   "categories": [
-    "AI / ML",
-    "Security"
-   ],
-   "score": 2,
+   "score": 5,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1783,9 +1512,10 @@
    "date": "2026-09-30",
    "excerpt": "Learn how we made Python profiling async-aware while reducing profiler overhead and preserving context across asyncio",
    "categories": [
-    "New System"
+    "New System",
+    "Infrastructure"
    ],
-   "score": 4,
+   "score": 5,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1799,10 +1529,9 @@
    "excerpt": "As computing use grows, so does its environmental footprint. While hardware and software have become significantly more efficient, AI demand is growing even faster, outpacing those efficiency gains and increasing the overall environmental impact of computing. What’s more, measurement standards are still playing catch up, making it difficult for companies to measure and reduce their environmental impact. We’ve…",
    "categories": [
     "Scaling",
-    "Infrastructure",
-    "AI / ML"
+    "Infrastructure"
    ],
-   "score": 4,
+   "score": 3,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1815,28 +1544,12 @@
    "date": "2026-09-25",
    "excerpt": "Qianrui Zhang | Sr Software Engineer, Logging Platform Kanchi Masalia | Software Engineer II, Stream Processing Platform Liang Mou | Sr Staff Software Engineer, Logging Platform Yi Pan | Principal Engineer, Agent Platform Introduction This is the third post in our series on Pinterest’s next-generation database ingestion framework. Part 1 introduced the DB ingestion framework built on Kafka, Flink, Spark, and…",
    "categories": [
-    "Migration",
     "New System",
     "Database",
-    "Streaming"
+    "Streaming",
+    "Architecture"
    ],
-   "score": 10,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "RlZC1mZWVkYmFjaw",
-   "company": "Grab",
-   "companyId": "grab",
-   "title": "Automated merchant review summary system with integrated feedback",
-   "url": "https://engineering.grab.com/automated-merchant-review-summary-system-with-integrated-feedback",
-   "date": "2026-09-25",
-   "excerpt": "Introduction Merchant reviews contain useful details about food quality, portion size, packaging, and value. Finding these details often requires reading many comments. Aggregate ratings simplify comparisons, but they do not explain what shaped each score. We built the Automated Merchant Review Summary System to turn written reviews into concise summaries. Consumers can scan an overall summary or focus on a specific…",
-   "categories": [
-    "New System",
-    "AI / ML"
-   ],
-   "score": 3,
+   "score": 8,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1850,11 +1563,9 @@
    "excerpt": "As part of our agentic platform initiative, we are open-sourcing the Agentic Identity Broker, a central component for user-to-agent delegation, consent, and token exchange that lets agents act on behalf of users without ever holding provider",
    "categories": [
     "New System",
-    "Architecture",
-    "AI / ML",
-    "Security"
+    "Architecture"
    ],
-   "score": 5,
+   "score": 3,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1922,56 +1633,6 @@
    "addedAt": "2026-12-02"
   },
   {
-   "id": "MGI5NjE2N2QyYzE0",
-   "company": "Pinterest",
-   "companyId": "pinterest",
-   "title": "Beyond Two Towers: Launching the 3-Tower Engagement Co-Train Model (Part 2)",
-   "url": "https://medium.com/pinterest-engineering/beyond-two-towers-launching-the-3-tower-engagement-co-train-model-part-2-0b96167d2c14",
-   "date": "2026-09-17",
-   "excerpt": "Authors: Longyu Zhao (Staff Machine Learning Engineer), Gwendolyn Zhao (Staff Machine Learning Engineer), Peng Yan (Senior Machine Learning Engineer), Yuanlu Bai (Senior Machine Learning Engineer), Yuan Wang (Senior Machine Learning Engineer), Yao Cheng (Staff Machine Learning Engineer), Ang Xu (Principal Machine Learning Engineer), Zhaohong Han (Manager II, Ads Lightweight Ranking) Introduction Previously¹, we…",
-   "categories": [
-    "New System",
-    "Scaling",
-    "Architecture",
-    "AI / ML"
-   ],
-   "score": 6,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "OGYxNTgyNTc4NTUz",
-   "company": "Airbnb",
-   "companyId": "airbnb",
-   "title": "The guest journey, updated in real time: extending Airbnb’s sequence recommender with Chronon",
-   "url": "https://medium.com/airbnb-engineering/the-guest-journey-updated-in-real-time-extending-airbnbs-sequence-recommender-with-chronon-8f1582578553",
-   "date": "2026-09-17",
-   "excerpt": "How two new Chronon capabilities, Push Mode and NRT Model Transform, allows us to provide more relevant search results instantly as a guest explores, rather than waiting for the next batch run. By : Pengyu Hou , Yuli Han , Daochen Zha , Haozhen Ding , Xin Liu , Sophie Wang , Pallavi Adusumilli , Sherry Li , Henry Saputra , Chun How Tan , Huiji Gao , Yan Zhang , Stephanie Moyerman , Yi Li , and Sanjeev Katariya A…",
-   "categories": [
-    "New System",
-    "AI / ML"
-   ],
-   "score": 5,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "MzcxMzE2ZDQzMjYx",
-   "company": "Airbnb",
-   "companyId": "airbnb",
-   "title": "Beyond the model: Engineering AI infra with scientific judgement",
-   "url": "https://medium.com/airbnb-engineering/beyond-the-model-engineering-ai-infra-with-scientific-judgement-371316d43261",
-   "date": "2026-09-15",
-   "excerpt": "How Airbnb’s agent harness transforms unstructured data exploration by encoding scientific methodology into scalable, reproducible, and audit-ready infrastructure. By : Wren Dougherty Ask a coding agent to analyze 100,000 customer support conversations and within minutes you’ll have a polished taxonomy, precise prevalence numbers, and an executive-ready summary. What you can’t see is the investigation that produced…",
-   "categories": [
-    "New System",
-    "AI / ML"
-   ],
-   "score": 3,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
    "id": "BwLW1pZ3JhdGlvbg",
    "company": "Shopify",
    "companyId": "shopify",
@@ -1988,22 +1649,6 @@
    "addedAt": "2026-12-02"
   },
   {
-   "id": "NWJlM2VmYmM4MmVh",
-   "company": "Lyft",
-   "companyId": "lyft",
-   "title": "Refreshing the Travel-Time Map Behind Lyft’s Marketplace: Rebuilding Neighborhood Reachability…",
-   "url": "https://eng.lyft.com/refreshing-the-travel-time-map-behind-lyfts-marketplace-rebuilding-neighborhood-reachability-5be3efbc82ea",
-   "date": "2026-09-10",
-   "excerpt": "Refreshing the Travel-Time Map Behind Lyft’s Marketplace: Rebuilding Neighborhood Reachability Signals Every time Lyft calculates pricing to balance a market, nudges a driver toward an under-served pocket of a city, or paints a heatmap of where demand is building, there is a quiet lookup table doing work in the background. It answers a deceptively simple question: how long does it take to get from here to there? ,…",
-   "categories": [
-    "New System",
-    "Scaling"
-   ],
-   "score": 4,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
    "id": "Y2stdG8tbmF0aXZl",
    "company": "Shopify",
    "companyId": "shopify",
@@ -2014,22 +1659,7 @@
    "categories": [
     "Migration"
    ],
-   "score": 3,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "dC1mbHktYnJhaW4v",
-   "company": "Google",
-   "companyId": "google",
-   "title": "A connectomics milestone: Mapping the complete male fruit fly brain",
-   "url": "https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/",
-   "date": "2026-09-03",
-   "excerpt": "General",
-   "categories": [
-    "New System"
-   ],
-   "score": 2,
+   "score": 4,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -2042,7 +1672,6 @@
    "date": "2026-09-03",
    "excerpt": "Tilman Drerup, Moe Moazzami, Shih-Ting Lin, Greg Reda (and many more) Introduction At Instacart, artificial intelligence is fundamentally changing the way our machine learning engineers operate. In a prior blog post , we used one of our teams as a case study to illustrate how the emergence of agents has reshaped what machine learning engineers spend their time on. The post below goes a few levels deeper and zooms in…",
    "categories": [
-    "Architecture",
     "AI / ML"
    ],
    "score": 2,
@@ -2111,24 +1740,9 @@
    "excerpt": "Budget Split and Orthogonal Concurrency reduce budget cannibalization bias and enable reliable concurrent experiments in two-sided AdTech",
    "categories": [
     "Scaling",
-    "AI / ML"
+    "Architecture"
    ],
    "score": 3,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "NzRmOGIyNjY1M2Zi",
-   "company": "Airbnb",
-   "companyId": "airbnb",
-   "title": "Project Lighthouse — Part 3: Introducing project-lighthouse-anonymize",
-   "url": "https://medium.com/airbnb-engineering/project-lighthouse-part-3-introducing-project-lighthouse-anonymize-74f8b26653fb",
-   "date": "2026-08-25",
-   "excerpt": "Project Lighthouse — Part 3: Introducing project-lighthouse-anonymize The data in Project Lighthouse is powered by privacy-preserving anonymization code. We’ve put this code into open source, and published two new technical papers detailing the scalable algorithms and data quality frameworks behind it. By: Adam Bloomston Introduction In 2020, we launched Project Lighthouse, which we developed in partnership with…",
-   "categories": [
-    "New System"
-   ],
-   "score": 2,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -2144,22 +1758,7 @@
     "New System",
     "Scaling"
    ],
-   "score": 6,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "M2MDZiOWJkYjBhYg",
-   "company": "Airbnb",
-   "companyId": "airbnb",
-   "title": "How we knew COVID was over (and what our models had to unlearn)",
-   "url": "https://medium.com/airbnb-engineering/how-we-knew-covid-was-over-and-what-our-models-had-to-unlearn-c606b9bdb0ab",
-   "date": "2026-08-19",
-   "excerpt": "When we retrain, when we rebuild, and when we leave a model alone. By: Harrison Katz A forecast that carries weight The Forecasting Data Science team at Airbnb produces many of the forecasts the rest of the company plans around: demand, bookings, cancellations, and a range of finer cuts by market and segment, refreshed continuously across thousands of markets. The targets differ, and the models differ, but they have…",
-   "categories": [
-    "New System"
-   ],
-   "score": 4,
+   "score": 7,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -2180,37 +1779,6 @@
    "addedAt": "2026-12-02"
   },
   {
-   "id": "oZS1hZ2Utb2YtYWk",
-   "company": "Dropbox",
-   "companyId": "dropbox",
-   "title": "Improving infrastructure efficiency for growing demand in the age of AI",
-   "url": "https://dropbox.tech/infrastructure/improving-infrastructure-efficiency-for-growing-demand-in-the-age-of-ai",
-   "date": "2026-08-18",
-   "excerpt": "As demand for AI continues to grow, so does the infrastructure needed to support",
-   "categories": [
-    "Scaling"
-   ],
-   "score": 2,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "uYXBzaG90Lmh0bWw",
-   "company": "Zalando",
-   "companyId": "zalando",
-   "title": "Agentic Engineering at Zalando: a snapshot",
-   "url": "https://engineering.zalando.com/posts/2026/08/agentic-engineering-at-zalando-a-snapshot.html",
-   "date": "2026-08-13",
-   "excerpt": "We look back at our journey of agentic engineering at Zalando, sharing our learnings and approaches that worked well for us in the past 2.5",
-   "categories": [
-    "New System",
-    "AI / ML"
-   ],
-   "score": 3,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
    "id": "NhOGE0YzkxNzEzNw",
    "company": "Airbnb",
    "companyId": "airbnb",
@@ -2221,8 +1789,8 @@
    "categories": [
     "New System",
     "Scaling",
-    "Infrastructure",
-    "Architecture"
+    "Architecture",
+    "Security"
    ],
    "score": 7,
    "summary": null,
@@ -2238,9 +1806,10 @@
    "excerpt": "We rebuilt our mobile end-to-end testing framework with a strict API and computer vision, raising test stability",
    "categories": [
     "New System",
+    "Infrastructure",
     "Architecture"
    ],
-   "score": 5,
+   "score": 6,
    "summary": null,
    "addedAt": "2026-12-02"
   },
