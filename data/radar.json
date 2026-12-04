@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-02T03:52:55.583Z",
- "newThisRun": 17,
+ "generatedAt": "2026-12-04T01:18:01.517Z",
+ "newThisRun": 24,
  "sources": {
   "netflix": {
    "name": "Netflix",
@@ -27,36 +27,36 @@
    "name": "Shopify",
    "feed": "https://shopify.engineering/blog.atom",
    "ok": true,
-   "fetched": 442,
-   "newStories": 1
+   "fetched": 444,
+   "newStories": 2
   },
   "stripe": {
    "name": "Stripe",
    "feed": "https://stripe.com/blog/feed.rss",
    "ok": true,
    "fetched": 10,
-   "newStories": 0
+   "newStories": 1
   },
   "cloudflare": {
    "name": "Cloudflare",
    "feed": "https://blog.cloudflare.com/rss/",
    "ok": true,
    "fetched": 20,
-   "newStories": 5
+   "newStories": 7
   },
   "meta": {
    "name": "Meta",
    "feed": "https://engineering.fb.com/feed/",
    "ok": true,
    "fetched": 9,
-   "newStories": 0
+   "newStories": 1
   },
   "linkedin": {
    "name": "LinkedIn",
    "feed": "https://www.linkedin.com/blog/engineering (listing page)",
    "ok": true,
    "fetched": 11,
-   "newStories": 2
+   "newStories": 0
   },
   "slack": {
    "name": "Slack",
@@ -91,7 +91,7 @@
    "feed": "https://research.google/blog/rss/",
    "ok": true,
    "fetched": 100,
-   "newStories": 0
+   "newStories": 1
   },
   "amazon": {
    "name": "Amazon / AWS",
@@ -104,8 +104,8 @@
    "name": "Figma",
    "feed": "https://www.figma.com/blog/feed/atom.xml",
    "ok": true,
-   "fetched": 782,
-   "newStories": 1
+   "fetched": 784,
+   "newStories": 2
   },
   "pinterest": {
    "name": "Pinterest",
@@ -133,7 +133,7 @@
    "feed": "https://github.blog/engineering/feed/",
    "ok": true,
    "fetched": 10,
-   "newStories": 1
+   "newStories": 2
   },
   "grab": {
    "name": "Grab",
@@ -147,7 +147,7 @@
    "feed": "https://engineering.zalando.com/atom.xml",
    "ok": true,
    "fetched": 100,
-   "newStories": 0
+   "newStories": 1
   },
   "etsy": {
    "name": "Etsy",
@@ -172,6 +172,71 @@
   }
  },
  "items": [
+  {
+   "id": "Y29tL2Jsb2cvcHFj",
+   "company": "Stripe",
+   "companyId": "stripe",
+   "title": "Securing internet commerce with post-quantum cryptography (PQC)",
+   "url": "https://stripe.com/blog/pqc",
+   "date": "2026-12-03",
+   "excerpt": "To balance the urgency of PQC migration with the reliability Stripe users expect, we’re accelerating our rollout of PQC support over the coming weeks. Stripe expects to support post-quantum key exchange algorithms for compatible clients across our customer-facing dashboard and API by December 31,",
+   "categories": [
+    "Migration",
+    "Architecture"
+   ],
+   "score": 4,
+   "summary": null,
+   "addedAt": "2026-12-04"
+  },
+  {
+   "id": "VhbnR1bS1sZWFwLw",
+   "company": "Cloudflare",
+   "companyId": "cloudflare",
+   "title": "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027",
+   "url": "https://blog.cloudflare.com/project-quantum-leap/",
+   "date": "2026-12-03",
+   "excerpt": "Cloudflare spent almost a decade helping push the industry to post-quantum cryptography. Now that AI-accelerated research has made the move to post-quantum even more urgent we’ve moved our deadline to be fully post-quantum from 2029 to",
+   "categories": [
+    "Migration",
+    "Security"
+   ],
+   "score": 4,
+   "summary": null,
+   "addedAt": "2026-12-04"
+  },
+  {
+   "id": "LWRldmVsb3BlcnMv",
+   "company": "Google",
+   "companyId": "google",
+   "title": "Introducing MedGemma 2: Our most capable open model for health AI developers",
+   "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+   "date": "2026-12-03",
+   "excerpt": "Generative",
+   "categories": [
+    "New System",
+    "AI / ML"
+   ],
+   "score": 3,
+   "summary": null,
+   "addedAt": "2026-12-04"
+  },
+  {
+   "id": "nL3RyZWV3YWxrZXI",
+   "company": "Shopify",
+   "companyId": "shopify",
+   "title": "TreeWalker: Avoiding redundant work across rows and trees",
+   "url": "https://shopify.engineering/treewalker",
+   "date": "2026-12-02",
+   "excerpt": "Our open-source Rust inference engine scored Shopify's delivery model nearly 4x faster than our current",
+   "categories": [
+    "New System",
+    "Scaling",
+    "AI / ML"
+   ],
+   "score": 5,
+   "summary": null,
+   "addedAt": "2026-12-04"
+  },
   {
    "id": "ZC1hbmQteGluZnJh",
    "company": "LinkedIn",
@@ -207,6 +272,70 @@
    "firstSeen": true
   },
   {
+   "id": "bnQtcGxhdGZvcm0v",
+   "company": "Figma",
+   "companyId": "figma",
+   "title": "How we secure Figma’s multiplayer agent platform",
+   "url": "https://www.figma.com/blog/how-we-secure-figmas-multiplayer-agent-platform/",
+   "date": "2026-12-02",
+   "excerpt": "Sandboxing untrusted code is familiar, but giving it authority to act on behalf of a user in a shared file isn’t. Here’s how we isolate and limit agents in Figma Make and the Figma",
+   "categories": [
+    "Architecture"
+   ],
+   "score": 4,
+   "summary": null,
+   "addedAt": "2026-12-04"
+  },
+  {
+   "id": "LWFlZ2lzLTEyOGwv",
+   "company": "Meta",
+   "companyId": "meta",
+   "title": "Using AI to Expand the Cryptanalytic Frontiers of AEGIS-128L",
+   "url": "https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/",
+   "date": "2026-12-02",
+   "excerpt": "We used AI to take a sharper measure of the safety margin of AEGIS-128L, a fast industry-standard cipher. We beat the best published cryptanalysis results on two distinct fronts: Our attacks went further into the cipher than earlier published work, and they needed only a tiny fraction of the data. The key insight was surprisingly [...] Read More... The post Using AI to Expand the Cryptanalytic Frontiers of…",
+   "categories": [
+    "Infrastructure",
+    "AI / ML",
+    "Security"
+   ],
+   "score": 3,
+   "summary": null,
+   "addedAt": "2026-12-04"
+  },
+  {
+   "id": "vZi10aGUtY29kZS8",
+   "company": "GitHub",
+   "companyId": "github",
+   "title": "How do you build securely when AI is writing more of the code?",
+   "url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
+   "date": "2026-12-02",
+   "excerpt": "AI writes more code, faster, but security still needs your judgment. See how GitHub combines static and AI-powered security analysis, right where you work. The post How do you build securely when AI is writing more of the code? appeared first on The GitHub Blog",
+   "categories": [
+    "Scaling",
+    "Security"
+   ],
+   "score": 3,
+   "summary": null,
+   "addedAt": "2026-12-04"
+  },
+  {
+   "id": "tY2xvdWRmbGFyZS8",
+   "company": "Cloudflare",
+   "companyId": "cloudflare",
+   "title": "Varlock is joining Cloudflare",
+   "url": "https://blog.cloudflare.com/varlock-joins-cloudflare/",
+   "date": "2026-12-02",
+   "excerpt": "Varlock is joining Cloudflare to bring structured schema validation and security guardrails to environment variables. Together, we are building open standards to protect secrets across local development, production, and AI",
+   "categories": [
+    "Architecture",
+    "Security"
+   ],
+   "score": 2,
+   "summary": null,
+   "addedAt": "2026-12-04"
+  },
+  {
    "id": "ZS13aXRoLXNwYXJr",
    "company": "LinkedIn",
    "companyId": "linkedin",
@@ -239,6 +368,24 @@
    "firstSeen": true
   },
   {
+   "id": "zdHJlYW1zLmh0bWw",
+   "company": "Zalando",
+   "companyId": "zalando",
+   "title": "Declarative Event Streaming on Kubernetes at a Billion Events a Day",
+   "url": "https://engineering.zalando.com/posts/2026/12/fabric-event-streams.html",
+   "date": "2026-12-01",
+   "excerpt": "Eight years of Fabric Event Streams at Zalando: how a Kubernetes-native declarative streaming platform externalised state to the source, why every connector pod is disposable, and the operational realities of scaling to over a billion events a",
+   "categories": [
+    "New System",
+    "Scaling",
+    "Database",
+    "Streaming"
+   ],
+   "score": 10,
+   "summary": null,
+   "addedAt": "2026-12-04"
+  },
+  {
    "id": "QyZDM1ZjQzOTBhZQ",
    "company": "Pinterest",
    "companyId": "pinterest",
@@ -252,7 +399,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-02"
+   "addedAt": "2026-12-04"
   },
   {
    "id": "VyaW5nL3dlYm1jcA",
@@ -300,7 +447,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-02"
+   "addedAt": "2026-12-04"
   },
   {
    "id": "ljcy1xdWVyaWVzLw",
@@ -384,7 +531,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-02"
+   "addedAt": "2026-12-04"
   },
   {
    "id": "lLWFnZS1vZi1haS8",
@@ -432,7 +579,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-02"
+   "addedAt": "2026-12-04"
   },
   {
    "id": "LWNsb3VkZmxhcmUv",
@@ -514,7 +661,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-02"
+   "addedAt": "2026-12-04"
   },
   {
    "id": "hZ2VudGljLWFwcHM",
@@ -643,7 +790,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-02"
+   "addedAt": "2026-12-04"
   },
   {
    "id": "ZnJvbS1mcmFuY2Uv",
@@ -659,7 +806,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-02"
+   "addedAt": "2026-12-04"
   },
   {
    "id": "NTZlNDVlZThmNDcx",
@@ -742,7 +889,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-02"
+   "addedAt": "2026-12-04"
   },
   {
    "id": "jaGVzdHJhdG9ycy8",
@@ -758,7 +905,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-02"
+   "addedAt": "2026-12-04"
   },
   {
    "id": "JjaGl0ZWN0dXJlLw",
@@ -840,7 +987,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-02"
+   "addedAt": "2026-12-04"
   },
   {
    "id": "aW5nLXF1ZXBheGEv",
@@ -994,7 +1141,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-02"
+   "addedAt": "2026-12-04"
   },
   {
    "id": "c2lkZS1kcm9wYm94",
@@ -1010,7 +1157,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-02"
+   "addedAt": "2026-12-04"
   },
   {
    "id": "tZGVsZWdhdGlvbi8",
@@ -1078,7 +1225,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-02"
+   "addedAt": "2026-12-04"
   },
   {
    "id": "tL3plcm8td2lyZS8",
@@ -1124,10 +1271,9 @@
    "categories": [
     "New System",
     "Scaling",
-    "Streaming",
     "Infrastructure"
    ],
-   "score": 10,
+   "score": 7,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1157,11 +1303,9 @@
    "date": "2026-10-29",
    "excerpt": "Over the last year we've been sharing our work leveraging large language models to catch bugs on the fly — a novel approach we call Catching Just-in-Time Tests (JiTTests). Now, we're sharing the results and positive impact we've seen with Catching JiTTests deployed into production. Our paper, “Just-in-Time Catching Test Generation at Meta,” fully details [...] Read More... The post Catching Bugs Before They Land:…",
    "categories": [
-    "Scaling",
-    "AI / ML",
-    "Security"
+    "Scaling"
    ],
-   "score": 4,
+   "score": 2,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1212,7 +1356,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-02"
+   "addedAt": "2026-12-04"
   },
   {
    "id": "5NDc0ZjJmZDRmOTA",
@@ -1244,7 +1388,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-02"
+   "addedAt": "2026-12-04"
   },
   {
    "id": "2ZDhiMTkwOWQxNjM",
@@ -1353,9 +1497,9 @@
     "New System",
     "Scaling",
     "Database",
-    "Infrastructure"
+    "Architecture"
    ],
-   "score": 9,
+   "score": 8,
    "summary": null,
    "addedAt": "2026-12-02"
   },
