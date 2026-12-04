@@ -1,0 +1,13 @@
+{
+  "name": "devstop-android",
+  "private": true,
+  "description": "Devstop Android app (Capacitor wrapper of the live PWA)",
+  "dependencies": {
+    "@capacitor/android": "^7.4.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/core": "^7.4.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.0"
+  }
+}

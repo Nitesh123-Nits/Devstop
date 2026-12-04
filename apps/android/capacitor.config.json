@@ -1,0 +1,14 @@
+{
+  "appId": "io.github.nitesh123nits.devstop",
+  "appName": "Devstop",
+  "webDir": "www",
+  "backgroundColor": "#F5F0E6",
+  "server": {
+    "url": "https://nitesh123-nits.github.io/Devstop/",
+    "errorPath": "offline.html",
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
