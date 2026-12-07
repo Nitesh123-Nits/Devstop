@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-04T01:18:01.517Z",
- "newThisRun": 24,
+ "generatedAt": "2026-12-07T08:49:50.963Z",
+ "newThisRun": 20,
  "sources": {
   "netflix": {
    "name": "Netflix",
-   "feed": "https://netflixtechblog.com/feed",
+   "feed": "https://medium.com/feed/netflix-techblog",
    "ok": true,
    "fetched": 10,
    "newStories": 2
@@ -27,29 +27,29 @@
    "name": "Shopify",
    "feed": "https://shopify.engineering/blog.atom",
    "ok": true,
-   "fetched": 444,
-   "newStories": 2
+   "fetched": 446,
+   "newStories": 1
   },
   "stripe": {
    "name": "Stripe",
    "feed": "https://stripe.com/blog/feed.rss",
    "ok": true,
    "fetched": 10,
-   "newStories": 1
+   "newStories": 0
   },
   "cloudflare": {
    "name": "Cloudflare",
    "feed": "https://blog.cloudflare.com/rss/",
    "ok": true,
    "fetched": 20,
-   "newStories": 7
+   "newStories": 6
   },
   "meta": {
    "name": "Meta",
    "feed": "https://engineering.fb.com/feed/",
    "ok": true,
    "fetched": 9,
-   "newStories": 1
+   "newStories": 2
   },
   "linkedin": {
    "name": "LinkedIn",
@@ -67,10 +67,10 @@
   },
   "airbnb": {
    "name": "Airbnb",
-   "feed": "https://medium.com/feed/airbnb-engineering",
+   "feed": "https://airbnb.tech/feed/",
    "ok": true,
-   "fetched": 10,
-   "newStories": 0
+   "fetched": 87,
+   "newStories": 2
   },
   "spotify": {
    "name": "Spotify",
@@ -105,20 +105,20 @@
    "feed": "https://www.figma.com/blog/feed/atom.xml",
    "ok": true,
    "fetched": 784,
-   "newStories": 2
+   "newStories": 1
   },
   "pinterest": {
    "name": "Pinterest",
-   "feed": "https://medium.com/feed/pinterest-engineering",
-   "ok": true,
-   "fetched": 10,
-   "newStories": 2
+   "feed": null,
+   "ok": false,
+   "fetched": 0,
+   "newStories": 0
   },
   "lyft": {
    "name": "Lyft",
-   "feed": "https://eng.lyft.com/feed",
-   "ok": true,
-   "fetched": 10,
+   "feed": null,
+   "ok": false,
+   "fetched": 0,
    "newStories": 0
   },
   "doordash": {
@@ -133,21 +133,21 @@
    "feed": "https://github.blog/engineering/feed/",
    "ok": true,
    "fetched": 10,
-   "newStories": 2
+   "newStories": 1
   },
   "grab": {
    "name": "Grab",
    "feed": "https://engineering.grab.com/feed.xml",
    "ok": true,
    "fetched": 10,
-   "newStories": 2
+   "newStories": 3
   },
   "zalando": {
    "name": "Zalando",
    "feed": "https://engineering.zalando.com/atom.xml",
    "ok": true,
    "fetched": 100,
-   "newStories": 1
+   "newStories": 0
   },
   "etsy": {
    "name": "Etsy",
@@ -158,9 +158,9 @@
   },
   "instacart": {
    "name": "Instacart",
-   "feed": "https://tech.instacart.com/feed",
-   "ok": true,
-   "fetched": 10,
+   "feed": null,
+   "ok": false,
+   "fetched": 0,
    "newStories": 0
   },
   "datadog": {
@@ -172,6 +172,39 @@
   }
  },
  "items": [
+  {
+   "id": "c2VuZGluZy1sZXNz",
+   "company": "Grab",
+   "companyId": "grab",
+   "title": "The art of sending less: reducing mobile API payloads without breaking clients",
+   "url": "https://engineering.grab.com/art-of-sending-less",
+   "date": "2026-12-05",
+   "excerpt": "Introduction We handle a lot of traffic, so we keep looking for ways to make our systems more efficient. One question led us to look closer at our application programming interface (API) responses: how much data were we sending more than once? In some merchant-menu responses, multiple items shared the same size choices and add-ons, but we repeated those options under each item. Gzip reduced the bytes sent over the…",
+   "categories": [
+    "Scaling",
+    "Infrastructure",
+    "Architecture"
+   ],
+   "score": 4,
+   "summary": null,
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "bW9yeS1zZWFyY2gv",
+   "company": "Meta",
+   "companyId": "meta",
+   "title": "Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling",
+   "url": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/",
+   "date": "2026-12-04",
+   "excerpt": "Meta Long Memory Search Modeling is Meta’s machine learning (ML) technology that leverages longer user engagement history to improve ads recommendations and deliver value to people and our advertisers. This modeling approach adapts retrieval-augmented generation (RAG) techniques from large language models (LLMs) for use in ads recommendations. By treating engagement history as an indexed set [...] Read More... The…",
+   "categories": [
+    "Scaling",
+    "AI / ML"
+   ],
+   "score": 3,
+   "summary": null,
+   "addedAt": "2026-12-07"
+  },
   {
    "id": "Y29tL2Jsb2cvcHFj",
    "company": "Stripe",
@@ -218,7 +251,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-04"
+   "addedAt": "2026-12-07"
   },
   {
    "id": "nL3RyZWV3YWxrZXI",
@@ -301,7 +334,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-04"
+   "addedAt": "2026-12-07"
   },
   {
    "id": "vZi10aGUtY29kZS8",
@@ -333,7 +366,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-04"
+   "addedAt": "2026-12-07"
   },
   {
    "id": "ZS13aXRoLXNwYXJr",
@@ -386,22 +419,6 @@
    "addedAt": "2026-12-04"
   },
   {
-   "id": "QyZDM1ZjQzOTBhZQ",
-   "company": "Pinterest",
-   "companyId": "pinterest",
-   "title": "Shared Pools, Individual Limits: How Pinterest Budgets AI Tools",
-   "url": "https://medium.com/pinterest-engineering/shared-pools-individual-limits-how-pinterest-budgets-ai-tools-d2d35f4390ae",
-   "date": "2026-12-01",
-   "excerpt": "Author: Tan Wang | Staff Software Engineer, Agent Platform Introduction At Pinterest, we want engineers to leverage AI and have the flexible funding to do so. Builders need budget to develop, test, and iterate on our products, without needing to wait for one of their managers to assign them more when needs arise. Managers and leaders need to see their team’s spend and shape its budget without spending their week on…",
-   "categories": [
-    "Infrastructure",
-    "Architecture"
-   ],
-   "score": 2,
-   "summary": null,
-   "addedAt": "2026-12-04"
-  },
-  {
    "id": "VyaW5nL3dlYm1jcA",
    "company": "Shopify",
    "companyId": "shopify",
@@ -447,7 +464,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-04"
+   "addedAt": "2026-12-07"
   },
   {
    "id": "ljcy1xdWVyaWVzLw",
@@ -531,7 +548,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-04"
+   "addedAt": "2026-12-07"
   },
   {
    "id": "lLWFnZS1vZi1haS8",
@@ -579,7 +596,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-04"
+   "addedAt": "2026-12-07"
   },
   {
    "id": "LWNsb3VkZmxhcmUv",
@@ -661,7 +678,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-04"
+   "addedAt": "2026-12-07"
   },
   {
    "id": "hZ2VudGljLWFwcHM",
@@ -712,24 +729,6 @@
    "addedAt": "2026-12-02"
   },
   {
-   "id": "zMmYzZmY4ZmY3ZDA",
-   "company": "Airbnb",
-   "companyId": "airbnb",
-   "title": "De-identifying text at scale: How Airbnb protects personal data in AI training",
-   "url": "https://medium.com/airbnb-engineering/de-identifying-text-at-scale-how-airbnb-protects-personal-data-in-ai-training-32f3ff8ff7d0",
-   "date": "2026-11-17",
-   "excerpt": "Here’s how Airbnb detects and replaces personal data in messages, reviews, and support chats before it reaches a model. By: Emelin Flores , Alex Klimov , Lee Formyduval , Bahador Nooraei Introduction Airbnb is built on trust. Every night that a guest books a stay, or a host welcomes someone into their home, that trust is backed by information they’ve shared with us, which includes personally identifiable information…",
-   "categories": [
-    "Migration",
-    "Scaling",
-    "Architecture",
-    "AI / ML"
-   ],
-   "score": 7,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
    "id": "hZ2dyZWdhdGlvbi8",
    "company": "Datadog",
    "companyId": "datadog",
@@ -745,20 +744,20 @@
    "addedAt": "2026-12-02"
   },
   {
-   "id": "YjZhNDYxZTE2ZjJh",
-   "company": "Lyft",
-   "companyId": "lyft",
-   "title": "Smooth Cruiser at Lyft: Built for Safety and Transparency",
-   "url": "https://eng.lyft.com/smooth-cruiser-at-lyft-built-for-safety-and-transparency-b6a461e16f2a",
+   "id": "haS10cmFpbmluZy8",
+   "company": "Airbnb",
+   "companyId": "airbnb",
+   "title": "De-identifying text at scale: how Airbnb protects personal data in AI training",
+   "url": "https://airbnb.tech/ai-ml/de-identifying-text-at-scale-how-airbnb-protects-personal-data-in-ai-training/",
    "date": "2026-11-17",
-   "excerpt": "At Lyft, we want to ensure everyone on the Lyft platform is supported by smart, fair tools to improve their experience. This is the guiding principle behind Smooth Cruiser, our feature that provides Drivers with insights into their driving behavior. For a tool like this to truly help Drivers make informed decisions for themselves, it must excel in two areas: real-world scoring and increased transparency into how…",
+   "excerpt": "Here’s how Airbnb detects and replaces personal data in messages, reviews, and support chats before it reaches a",
    "categories": [
-    "New System",
-    "Architecture"
+    "Scaling",
+    "AI / ML"
    ],
-   "score": 4,
+   "score": 3,
    "summary": null,
-   "addedAt": "2026-12-02"
+   "addedAt": "2026-12-07"
   },
   {
    "id": "vc3MtZGV2aWNlcy8",
@@ -790,7 +789,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-04"
+   "addedAt": "2026-12-07"
   },
   {
    "id": "ZnJvbS1mcmFuY2Uv",
@@ -806,7 +805,37 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-04"
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "zMmYzZmY4ZmY3ZDA",
+   "company": "Airbnb",
+   "companyId": "airbnb",
+   "title": "De-identifying text at scale: How Airbnb protects personal data in AI training",
+   "url": "https://medium.com/airbnb-engineering/de-identifying-text-at-scale-how-airbnb-protects-personal-data-in-ai-training-32f3ff8ff7d0",
+   "date": "2026-11-17",
+   "excerpt": "Here’s how Airbnb detects and replaces personal data in messages, reviews, and support chats before it reaches a model. By: Emelin Flores , Alex Klimov , Lee Formyduval , Bahador Nooraei Introduction Airbnb is built on trust. Every night that a guest books a stay, or a host welcomes someone into their home, that trust is backed by information they’ve shared with us, which includes personally identifiable information…",
+   "categories": [
+    "Scaling"
+   ],
+   "score": 2,
+   "summary": null,
+   "addedAt": "2026-12-02"
+  },
+  {
+   "id": "YjZhNDYxZTE2ZjJh",
+   "company": "Lyft",
+   "companyId": "lyft",
+   "title": "Smooth Cruiser at Lyft: Built for Safety and Transparency",
+   "url": "https://eng.lyft.com/smooth-cruiser-at-lyft-built-for-safety-and-transparency-b6a461e16f2a",
+   "date": "2026-11-17",
+   "excerpt": "At Lyft, we want to ensure everyone on the Lyft platform is supported by smart, fair tools to improve their experience. This is the guiding principle behind Smooth Cruiser, our feature that provides Drivers with insights into their driving behavior. For a tool like this to truly help Drivers make informed decisions for themselves, it must excel in two areas: real-world scoring and increased transparency into how…",
+   "categories": [
+    "Architecture"
+   ],
+   "score": 2,
+   "summary": null,
+   "addedAt": "2026-12-02"
   },
   {
    "id": "NTZlNDVlZThmNDcx",
@@ -819,10 +848,9 @@
    "categories": [
     "New System",
     "Scaling",
-    "Streaming",
-    "Infrastructure"
+    "Architecture"
    ],
-   "score": 8,
+   "score": 5,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -889,7 +917,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-04"
+   "addedAt": "2026-12-07"
   },
   {
    "id": "jaGVzdHJhdG9ycy8",
@@ -905,7 +933,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-04"
+   "addedAt": "2026-12-07"
   },
   {
    "id": "JjaGl0ZWN0dXJlLw",
@@ -933,10 +961,9 @@
    "date": "2026-11-12",
    "excerpt": "Skyler Zheng | Software Engineer II; Chris Moradi | Staff Data Scientist; Lu Liu | Staff Software Engineer; Aman Gairola | Manager II; Michael Chau | Manager II The Compliance Problem Compliance means following the right steps at the right time Pinterest’s Analytics Agent helps teams answer questions such as “How did query latency for the ads reporting pipeline change last week?” It searches the company’s data…",
    "categories": [
-    "Scaling",
-    "Architecture"
+    "Scaling"
    ],
-   "score": 3,
+   "score": 2,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -987,7 +1014,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-04"
+   "addedAt": "2026-12-07"
   },
   {
    "id": "aW5nLXF1ZXBheGEv",
@@ -1002,24 +1029,6 @@
     "Architecture"
    ],
    "score": 3,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "YzY5ZGRkYWRiMTE1",
-   "company": "Lyft",
-   "companyId": "lyft",
-   "title": "Beyond Test Cards: A Fake Payment Provider for Testing at Scale",
-   "url": "https://eng.lyft.com/beyond-test-cards-a-fake-payment-provider-for-testing-at-scale-c69dddadb115",
-   "date": "2026-11-10",
-   "excerpt": "Image generated with Google Gemini, 2026 Written by Savelii Kolesnikov , Jay Patel , and Ivanna Sivak Background Lyft processes billions in payments annually, and that volume continues to grow. Agentic coding has drastically accelerated feature development, but it raises the stakes for the one phase that cannot be rushed: ensuring the highest standards of reliability and correctness in critical payment systems.…",
-   "categories": [
-    "New System",
-    "Scaling",
-    "Streaming",
-    "Infrastructure"
-   ],
-   "score": 9,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1042,24 +1051,6 @@
    "addedAt": "2026-12-02"
   },
   {
-   "id": "3OGRkMzU0ZjQ3MmI",
-   "company": "Airbnb",
-   "companyId": "airbnb",
-   "title": "Skipper, Airbnb’s embedded workflow engine, is now open source",
-   "url": "https://medium.com/airbnb-engineering/skipper-airbnbs-embedded-workflow-engine-is-now-open-source-78dd354f472b",
-   "date": "2026-11-10",
-   "excerpt": "Durable workflows, running inside your service with no separate orchestration cluster. By : Ricardo Gamba , Andriy Sergiyenko Skipper , an embedded workflow engine used in production by teams all across Airbnb, is now available to the open source community. Skipper lets you express multi-step business processes as Java or Kotlin classes, persist their progress, and recover from crashes and transient failures. It…",
-   "categories": [
-    "New System",
-    "Database",
-    "Infrastructure",
-    "Architecture"
-   ],
-   "score": 7,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
    "id": "tYXBwLXJlYnVpbGQ",
    "company": "Shopify",
    "companyId": "shopify",
@@ -1072,6 +1063,55 @@
     "Architecture"
    ],
    "score": 5,
+   "summary": null,
+   "addedAt": "2026-12-02"
+  },
+  {
+   "id": "vcGVuLXNvdXJjZS8",
+   "company": "Airbnb",
+   "companyId": "airbnb",
+   "title": "Skipper, Airbnb’s embedded workflow engine, is now open source",
+   "url": "https://airbnb.tech/open-source/skipper-airbnbs-embedded-workflow-engine-is-now-open-source/",
+   "date": "2026-11-10",
+   "excerpt": "Durable workflows, running inside your service with no separate orchestration",
+   "categories": [
+    "New System",
+    "Infrastructure"
+   ],
+   "score": 4,
+   "summary": null,
+   "addedAt": "2026-12-07"
+  },
+  {
+   "id": "YzY5ZGRkYWRiMTE1",
+   "company": "Lyft",
+   "companyId": "lyft",
+   "title": "Beyond Test Cards: A Fake Payment Provider for Testing at Scale",
+   "url": "https://eng.lyft.com/beyond-test-cards-a-fake-payment-provider-for-testing-at-scale-c69dddadb115",
+   "date": "2026-11-10",
+   "excerpt": "Image generated with Google Gemini, 2026 Written by Savelii Kolesnikov , Jay Patel , and Ivanna Sivak Background Lyft processes billions in payments annually, and that volume continues to grow. Agentic coding has drastically accelerated feature development, but it raises the stakes for the one phase that cannot be rushed: ensuring the highest standards of reliability and correctness in critical payment systems.…",
+   "categories": [
+    "Scaling",
+    "Infrastructure",
+    "Architecture"
+   ],
+   "score": 4,
+   "summary": null,
+   "addedAt": "2026-12-02"
+  },
+  {
+   "id": "3OGRkMzU0ZjQ3MmI",
+   "company": "Airbnb",
+   "companyId": "airbnb",
+   "title": "Skipper, Airbnb’s embedded workflow engine, is now open source",
+   "url": "https://medium.com/airbnb-engineering/skipper-airbnbs-embedded-workflow-engine-is-now-open-source-78dd354f472b",
+   "date": "2026-11-10",
+   "excerpt": "Durable workflows, running inside your service with no separate orchestration cluster. By : Ricardo Gamba , Andriy Sergiyenko Skipper , an embedded workflow engine used in production by teams all across Airbnb, is now available to the open source community. Skipper lets you express multi-step business processes as Java or Kotlin classes, persist their progress, and recover from crashes and transient failures. It…",
+   "categories": [
+    "New System",
+    "Infrastructure"
+   ],
+   "score": 4,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1127,23 +1167,6 @@
    "addedAt": "2026-12-02"
   },
   {
-   "id": "EwM2JlYzJhYmM4Mw",
-   "company": "Pinterest",
-   "companyId": "pinterest",
-   "title": "Safe and Efficient Multi-Epoch Embedding Training",
-   "url": "https://medium.com/pinterest-engineering/safe-and-efficient-multi-epoch-embedding-training-103bec2abc83",
-   "date": "2026-11-06",
-   "excerpt": "Authors: Shruthi Hariharan | Machine Learning Engineer II; Konish Dutta | Machine Learning Engineer II; Abhinav Naikawadi | Sr. Machine Learning Engineer; Zhihua Zhang | Machine Learning Engineer II; Rakshita Nagalla | Sr. Machine Learning Engineer; Kousik Rajesh* | Machine Learning Engineer II; Matt Lawhon | Staff Machine Learning Engineer Tags: Machine Learning, Infrastructure, Recommendation Systems Content…",
-   "categories": [
-    "Scaling",
-    "Architecture",
-    "AI / ML"
-   ],
-   "score": 4,
-   "summary": null,
-   "addedAt": "2026-12-04"
-  },
-  {
    "id": "c2lkZS1kcm9wYm94",
    "company": "Dropbox",
    "companyId": "dropbox",
@@ -1157,7 +1180,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-04"
+   "addedAt": "2026-12-07"
   },
   {
    "id": "tZGVsZWdhdGlvbi8",
@@ -1185,12 +1208,11 @@
    "date": "2026-11-04",
    "excerpt": "Vishnu Arun | Tech Lead, Feature Importance Platform; Anderson Lam | Sr Software Engineer; Andrew Qiu | Machine Learning Engineer I; Helena Xu | Data Scientist I; Tianyou Wang | Data Scientist II Introduction In our multi-part blog series, we have discussed why we chose Ray as a last mile data processing framework, how we integrated Ray into our existing ML Training Infrastructure, and how we enabled efficient Batch…",
    "categories": [
-    "New System",
     "Scaling",
-    "Infrastructure",
-    "Architecture"
+    "Architecture",
+    "AI / ML"
    ],
-   "score": 8,
+   "score": 5,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1225,7 +1247,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-04"
+   "addedAt": "2026-12-07"
   },
   {
    "id": "tL3plcm8td2lyZS8",
@@ -1356,7 +1378,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-04"
+   "addedAt": "2026-12-07"
   },
   {
    "id": "5NDc0ZjJmZDRmOTA",
@@ -1388,24 +1410,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-04"
-  },
-  {
-   "id": "2ZDhiMTkwOWQxNjM",
-   "company": "Netflix",
-   "companyId": "netflix",
-   "title": "Single-tenant Titus: VM-level isolation on a multi-tenant container platform",
-   "url": "https://netflixtechblog.com/single-tenant-titus-vm-level-isolation-on-a-multi-tenant-container-platform-6d8b1909d163",
-   "date": "2026-10-22",
-   "excerpt": "Samartha Chandrashekar & Nick Parker You click play on a Friday night, and in the second that follows, dozens of services answer in milliseconds. Most of them run on Titus, our internal container platform. Titus is, in essence, a Kubernetes-based container hosting platform: we keep both the control plane and the data plane (the container hosts that actually run containers) patched and up to date, so application…",
-   "categories": [
-    "Scaling",
-    "Infrastructure",
-    "Architecture"
-   ],
-   "score": 4,
-   "summary": null,
-   "addedAt": "2026-12-02"
+   "addedAt": "2026-12-07"
   },
   {
    "id": "nL3JlbW90ZS1kZXY",
@@ -1420,6 +1425,22 @@
     "AI / ML"
    ],
    "score": 3,
+   "summary": null,
+   "addedAt": "2026-12-02"
+  },
+  {
+   "id": "2ZDhiMTkwOWQxNjM",
+   "company": "Netflix",
+   "companyId": "netflix",
+   "title": "Single-tenant Titus: VM-level isolation on a multi-tenant container platform",
+   "url": "https://netflixtechblog.com/single-tenant-titus-vm-level-isolation-on-a-multi-tenant-container-platform-6d8b1909d163",
+   "date": "2026-10-22",
+   "excerpt": "Samartha Chandrashekar & Nick Parker You click play on a Friday night, and in the second that follows, dozens of services answer in milliseconds. Most of them run on Titus, our internal container platform. Titus is, in essence, a Kubernetes-based container hosting platform: we keep both the control plane and the data plane (the container hosts that actually run containers) patched and up to date, so application…",
+   "categories": [
+    "Infrastructure",
+    "Architecture"
+   ],
+   "score": 2,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1448,10 +1469,9 @@
    "date": "2026-10-21",
    "excerpt": "Introduction Artificial intelligence (AI) coding assistants have changed how fast we can ship. They have not changed how mobile users experience a crash. That gap is the pressure every mobile stability program now operates under. The Grab superapp, which millions of users across Southeast Asia use to book rides, order food, and more, operates at a large scale. On Android alone, it spans millions of lines of code ,…",
    "categories": [
-    "Scaling",
-    "Architecture"
+    "Scaling"
    ],
-   "score": 3,
+   "score": 2,
    "summary": null,
    "addedAt": "2026-12-02"
   },
