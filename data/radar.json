@@ -1,13 +1,13 @@
 {
- "generatedAt": "2026-12-07T08:49:50.963Z",
- "newThisRun": 20,
+ "generatedAt": "2026-12-10T14:41:03.690Z",
+ "newThisRun": 29,
  "sources": {
   "netflix": {
    "name": "Netflix",
-   "feed": "https://medium.com/feed/netflix-techblog",
+   "feed": "https://netflixtechblog.com/feed",
    "ok": true,
    "fetched": 10,
-   "newStories": 2
+   "newStories": 3
   },
   "uber": {
    "name": "Uber",
@@ -27,8 +27,8 @@
    "name": "Shopify",
    "feed": "https://shopify.engineering/blog.atom",
    "ok": true,
-   "fetched": 446,
-   "newStories": 1
+   "fetched": 447,
+   "newStories": 2
   },
   "stripe": {
    "name": "Stripe",
@@ -42,7 +42,7 @@
    "feed": "https://blog.cloudflare.com/rss/",
    "ok": true,
    "fetched": 20,
-   "newStories": 6
+   "newStories": 9
   },
   "meta": {
    "name": "Meta",
@@ -67,10 +67,10 @@
   },
   "airbnb": {
    "name": "Airbnb",
-   "feed": "https://airbnb.tech/feed/",
+   "feed": "https://medium.com/feed/airbnb-engineering",
    "ok": true,
-   "fetched": 87,
-   "newStories": 2
+   "fetched": 10,
+   "newStories": 0
   },
   "spotify": {
    "name": "Spotify",
@@ -84,7 +84,7 @@
    "feed": "https://dropbox.tech/feed",
    "ok": true,
    "fetched": 10,
-   "newStories": 1
+   "newStories": 2
   },
   "google": {
    "name": "Google",
@@ -104,21 +104,21 @@
    "name": "Figma",
    "feed": "https://www.figma.com/blog/feed/atom.xml",
    "ok": true,
-   "fetched": 784,
-   "newStories": 1
+   "fetched": 786,
+   "newStories": 0
   },
   "pinterest": {
    "name": "Pinterest",
-   "feed": null,
-   "ok": false,
-   "fetched": 0,
-   "newStories": 0
+   "feed": "https://medium.com/feed/pinterest-engineering",
+   "ok": true,
+   "fetched": 10,
+   "newStories": 3
   },
   "lyft": {
    "name": "Lyft",
-   "feed": null,
-   "ok": false,
-   "fetched": 0,
+   "feed": "https://eng.lyft.com/feed",
+   "ok": true,
+   "fetched": 10,
    "newStories": 0
   },
   "doordash": {
@@ -133,14 +133,14 @@
    "feed": "https://github.blog/engineering/feed/",
    "ok": true,
    "fetched": 10,
-   "newStories": 1
+   "newStories": 3
   },
   "grab": {
    "name": "Grab",
    "feed": "https://engineering.grab.com/feed.xml",
    "ok": true,
    "fetched": 10,
-   "newStories": 3
+   "newStories": 4
   },
   "zalando": {
    "name": "Zalando",
@@ -158,9 +158,9 @@
   },
   "instacart": {
    "name": "Instacart",
-   "feed": null,
-   "ok": false,
-   "fetched": 0,
+   "feed": "https://tech.instacart.com/feed",
+   "ok": true,
+   "fetched": 10,
    "newStories": 0
   },
   "datadog": {
@@ -172,6 +172,241 @@
   }
  },
  "items": [
+  {
+   "id": "FkLXNlY3VyaXR5Lw",
+   "company": "Cloudflare",
+   "companyId": "cloudflare",
+   "title": "Introducing Cloud Workload Security: A policy check before cloud changes",
+   "url": "https://blog.cloudflare.com/introducing-cloud-workload-security/",
+   "date": "2026-12-10",
+   "excerpt": "Most tools find cloud misconfigurations after they're live. Cloud Workload Security prevents them, blocking risky AWS, Google Cloud, and Cloudflare API calls before they take",
+   "categories": [
+    "New System",
+    "Infrastructure",
+    "Architecture",
+    "Security"
+   ],
+   "score": 5,
+   "summary": null,
+   "addedAt": "2026-12-10"
+  },
+  {
+   "id": "2ZW1iZXItMjAyNi8",
+   "company": "GitHub",
+   "companyId": "github",
+   "title": "GitHub availability report: November 2026",
+   "url": "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/",
+   "date": "2026-12-10",
+   "excerpt": "In November, we experienced five incidents that resulted in degraded performance across GitHub services. The post GitHub availability report: November 2026 appeared first on The GitHub Blog",
+   "categories": [
+    "Incident",
+    "Scaling"
+   ],
+   "score": 5,
+   "summary": null,
+   "addedAt": "2026-12-10"
+  },
+  {
+   "id": "bGxpb24tcmVwb3Mv",
+   "company": "Cloudflare",
+   "companyId": "cloudflare",
+   "title": "What we learned from scaling Git to 40 million repos in 3 months",
+   "url": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
+   "date": "2026-12-10",
+   "excerpt": "Cloudflare Artifacts is now Generally Available (GA) and on the free tier. Here's what we learned from scaling it to more than 40 million",
+   "categories": [
+    "Scaling",
+    "Architecture"
+   ],
+   "score": 3,
+   "summary": null,
+   "addedAt": "2026-12-10"
+  },
+  {
+   "id": "cm9tLWJlbGdpdW0v",
+   "company": "Cloudflare",
+   "companyId": "cloudflare",
+   "title": "Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium",
+   "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+   "date": "2026-12-10",
+   "excerpt": "On January 2, 2027, as a result of a recent court order, Cloudflare will stop offering its public DNS resolver 1.1.1.1 to users in Belgium. We have serious concerns about the impact this will have on Internet users in Belgium, and about the broader implications for the open Internet. We are making this announcement now to try to raise awareness of the issue and minimize",
+   "categories": [
+    "Infrastructure",
+    "Security"
+   ],
+   "score": 3,
+   "summary": null,
+   "addedAt": "2026-12-10"
+  },
+  {
+   "id": "hdWRpdC1za2lsbC8",
+   "company": "Cloudflare",
+   "companyId": "cloudflare",
+   "title": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
+   "url": "https://blog.cloudflare.com/new-security-audit-skill/",
+   "date": "2026-12-09",
+   "excerpt": "Our open source security-audit skill has a new version. It finds bugs that other open source tools miss, runs on any modern frontier model, and is built from everything we’ve learned finding bugs at",
+   "categories": [
+    "New System",
+    "Scaling",
+    "Security"
+   ],
+   "score": 5,
+   "summary": null,
+   "addedAt": "2026-12-10"
+  },
+  {
+   "id": "seXRpY3MtYWdlbnQ",
+   "company": "Grab",
+   "companyId": "grab",
+   "title": "Part 1: Grading an analytics agent like an exam",
+   "url": "https://engineering.grab.com/part-1-grading-an-analytics-agent",
+   "date": "2026-12-09",
+   "excerpt": "Teams across Grab ask an artificial intelligence (AI) agent about fulfilment metrics, and its answers read confidently whether or not they are right. We measure that reliability with an exam written by the analysts who own each topic, a triage rule that routes each failure to the person who can fix it, and a human review that stops the agent from fitting its own exam. The short version The first time we graded the…",
+   "categories": [
+    "New System",
+    "Scaling",
+    "Architecture"
+   ],
+   "score": 5,
+   "summary": null,
+   "addedAt": "2026-12-10"
+  },
+  {
+   "id": "UtcnVtLXphcmF6Lw",
+   "company": "Cloudflare",
+   "companyId": "cloudflare",
+   "title": "Bringing consent-aware real user monitoring to Cloudflare Zaraz",
+   "url": "https://blog.cloudflare.com/consent-aware-rum-zaraz/",
+   "date": "2026-12-09",
+   "excerpt": "Cloudflare RUM now integrates with our tag manager Zaraz, letting you collect performance data with visitor consent, including in the European Economic Area, the UK, and Switzerland. RUM excludes these regions by default on Free",
+   "categories": [
+    "Scaling",
+    "Infrastructure",
+    "Architecture"
+   ],
+   "score": 4,
+   "summary": null,
+   "addedAt": "2026-12-10"
+  },
+  {
+   "id": "luZWVyaW5nLXJvaQ",
+   "company": "Dropbox",
+   "companyId": "dropbox",
+   "title": "How Nova helps Dropbox connect AI token spend to measurable engineering ROI",
+   "url": "https://dropbox.tech/machine-learning/nova-helps-dropbox-connect-ai-token-spend-to-measurable-engineering-roi",
+   "date": "2026-12-09",
+   "excerpt": "Nova gives teams a standardized way to automate defined, repeatable software delivery tasks like testing, debugging, and code review inside our",
+   "categories": [
+    "New System",
+    "AI / ML"
+   ],
+   "score": 3,
+   "summary": null,
+   "addedAt": "2026-12-10"
+  },
+  {
+   "id": "uZWVyaW5nL3J1c3Q",
+   "company": "Shopify",
+   "companyId": "shopify",
+   "title": "Making the internet faster: Shopify’s 90-day Storefront Renderer rewrite in Rust",
+   "url": "https://shopify.engineering/rust",
+   "date": "2026-12-08",
+   "excerpt": "How we took a fleet of AI agents from 20 passing specs to 80 billion requests a",
+   "categories": [
+    "New System",
+    "Scaling",
+    "AI / ML"
+   ],
+   "score": 6,
+   "summary": null,
+   "addedAt": "2026-12-10"
+  },
+  {
+   "id": "pLWRpc2NvdmVyeS8",
+   "company": "Cloudflare",
+   "companyId": "cloudflare",
+   "title": "Making sites using Cloudflare easier to find",
+   "url": "https://blog.cloudflare.com/ai-discovery/",
+   "date": "2026-12-08",
+   "excerpt": "Our pilot helped discover hundreds of millions of new pages using just 1% of our network. Now we're bringing the same benefit to every site using",
+   "categories": [
+    "Scaling",
+    "Infrastructure"
+   ],
+   "score": 3,
+   "summary": null,
+   "addedAt": "2026-12-10"
+  },
+  {
+   "id": "aW9uLWF0LW1ldGEv",
+   "company": "Meta",
+   "companyId": "meta",
+   "title": "From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta",
+   "url": "https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/",
+   "date": "2026-12-07",
+   "excerpt": "We’re introducing the Ads Serving Efficiency Agent (ASEA), a top-level orchestration agent that coordinates capacity optimization in Meta’s ads inference fleet. ASEA empowers engineers to scale inference optimization faster and more efficiently. In its first four months, ASEA contributed to about two-thirds of the capacity efficiency target for our ads inference service and helped one [...] Read More... The post…",
+   "categories": [
+    "New System",
+    "Scaling",
+    "Infrastructure",
+    "AI / ML"
+   ],
+   "score": 7,
+   "summary": null,
+   "addedAt": "2026-12-10"
+  },
+  {
+   "id": "cmQtdGhlLWNvc3Qv",
+   "company": "GitHub",
+   "companyId": "github",
+   "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+   "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+   "date": "2026-12-07",
+   "excerpt": "Copilot Fusion chooses the models, workflow, and reasoning effort for every turn of an agentic coding task. Here's how we built it, and how it ranked first on the Artificial Analysis Coding Agent Index. The post Copilot Fusion: #1 among coding agents, at one-third the cost appeared first on The GitHub Blog",
+   "categories": [
+    "New System",
+    "Database",
+    "AI / ML"
+   ],
+   "score": 5,
+   "summary": null,
+   "addedAt": "2026-12-10"
+  },
+  {
+   "id": "iNWYzZTgzOGI1NmQ",
+   "company": "Netflix",
+   "companyId": "netflix",
+   "title": "To Catch an Uplift: Measuring the Impact of Ads on Netflix",
+   "url": "https://netflixtechblog.com/to-catch-an-uplift-measuring-the-impact-of-ads-on-netflix-b5f3e838b56d",
+   "date": "2026-12-07",
+   "excerpt": "By Colin Gray , Qianwei Shen , Yan Yang Opening Scene The Netflix ads tier is a large and growing platform for advertisers, reaching over 250 million monthly active viewers worldwide as of mid-2026. Advertisers know that Netflix provides a unique opportunity to reach a diverse and engaged member base, but reach is not enough: they also want to accurately quantify the incremental impact of ads on key outcomes like…",
+   "categories": [
+    "Scaling",
+    "Architecture",
+    "AI / ML"
+   ],
+   "score": 4,
+   "summary": null,
+   "addedAt": "2026-12-10"
+  },
+  {
+   "id": "MWQ1ODhiNzcyZjFl",
+   "company": "Pinterest",
+   "companyId": "pinterest",
+   "title": "How Pinterest Scales Safety Measurement Across Thousands of A/B Experiments",
+   "url": "https://medium.com/pinterest-engineering/how-pinterest-scales-safety-measurement-across-thousands-of-a-b-experiments-1d588b772f1e",
+   "date": "2026-12-07",
+   "excerpt": "Zehao Xu | Sr Data Scientist; Kevin O’Sullivan | Staff Data Scientist; Attila Dobi | Sr. Staff Data Scientist; Aravindh Manickavasagam | Staff Technical Program Manager; Tony Paek | Manager II; Data Scientist By calibrating once with labels we already produce and reusing that calibration across experiments, Pinterest can measure content prevalence daily across hundreds of experiment arms and global segments without…",
+   "categories": [
+    "Scaling",
+    "Architecture",
+    "AI / ML"
+   ],
+   "score": 4,
+   "summary": null,
+   "addedAt": "2026-12-10"
+  },
   {
    "id": "c2VuZGluZy1sZXNz",
    "company": "Grab",
@@ -187,7 +422,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-07"
+   "addedAt": "2026-12-10"
   },
   {
    "id": "bW9yeS1zZWFyY2gv",
@@ -251,7 +486,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-07"
+   "addedAt": "2026-12-10"
   },
   {
    "id": "nL3RyZWV3YWxrZXI",
@@ -334,7 +569,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-07"
+   "addedAt": "2026-12-10"
   },
   {
    "id": "vZi10aGUtY29kZS8",
@@ -366,7 +601,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-07"
+   "addedAt": "2026-12-10"
   },
   {
    "id": "ZS13aXRoLXNwYXJr",
@@ -419,6 +654,22 @@
    "addedAt": "2026-12-04"
   },
   {
+   "id": "QyZDM1ZjQzOTBhZQ",
+   "company": "Pinterest",
+   "companyId": "pinterest",
+   "title": "Shared Pools, Individual Limits: How Pinterest Budgets AI Tools",
+   "url": "https://medium.com/pinterest-engineering/shared-pools-individual-limits-how-pinterest-budgets-ai-tools-d2d35f4390ae",
+   "date": "2026-12-01",
+   "excerpt": "Author: Tan Wang | Staff Software Engineer, Agent Platform Introduction At Pinterest, we want engineers to leverage AI and have the flexible funding to do so. Builders need budget to develop, test, and iterate on our products, without needing to wait for one of their managers to assign them more when needs arise. Managers and leaders need to see their team’s spend and shape its budget without spending their week on…",
+   "categories": [
+    "Infrastructure",
+    "Architecture"
+   ],
+   "score": 2,
+   "summary": null,
+   "addedAt": "2026-12-10"
+  },
+  {
    "id": "VyaW5nL3dlYm1jcA",
    "company": "Shopify",
    "companyId": "shopify",
@@ -464,7 +715,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-07"
+   "addedAt": "2026-12-10"
   },
   {
    "id": "ljcy1xdWVyaWVzLw",
@@ -548,7 +799,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-07"
+   "addedAt": "2026-12-10"
   },
   {
    "id": "lLWFnZS1vZi1haS8",
@@ -596,7 +847,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-07"
+   "addedAt": "2026-12-10"
   },
   {
    "id": "LWNsb3VkZmxhcmUv",
@@ -678,7 +929,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-07"
+   "addedAt": "2026-12-10"
   },
   {
    "id": "hZ2VudGljLWFwcHM",
@@ -729,6 +980,24 @@
    "addedAt": "2026-12-02"
   },
   {
+   "id": "zMmYzZmY4ZmY3ZDA",
+   "company": "Airbnb",
+   "companyId": "airbnb",
+   "title": "De-identifying text at scale: How Airbnb protects personal data in AI training",
+   "url": "https://medium.com/airbnb-engineering/de-identifying-text-at-scale-how-airbnb-protects-personal-data-in-ai-training-32f3ff8ff7d0",
+   "date": "2026-11-17",
+   "excerpt": "Here’s how Airbnb detects and replaces personal data in messages, reviews, and support chats before it reaches a model. By: Emelin Flores , Alex Klimov , Lee Formyduval , Bahador Nooraei Introduction Airbnb is built on trust. Every night that a guest books a stay, or a host welcomes someone into their home, that trust is backed by information they’ve shared with us, which includes personally identifiable information…",
+   "categories": [
+    "Migration",
+    "Scaling",
+    "Architecture",
+    "AI / ML"
+   ],
+   "score": 7,
+   "summary": null,
+   "addedAt": "2026-12-02"
+  },
+  {
    "id": "hZ2dyZWdhdGlvbi8",
    "company": "Datadog",
    "companyId": "datadog",
@@ -744,20 +1013,20 @@
    "addedAt": "2026-12-02"
   },
   {
-   "id": "haS10cmFpbmluZy8",
-   "company": "Airbnb",
-   "companyId": "airbnb",
-   "title": "De-identifying text at scale: how Airbnb protects personal data in AI training",
-   "url": "https://airbnb.tech/ai-ml/de-identifying-text-at-scale-how-airbnb-protects-personal-data-in-ai-training/",
+   "id": "YjZhNDYxZTE2ZjJh",
+   "company": "Lyft",
+   "companyId": "lyft",
+   "title": "Smooth Cruiser at Lyft: Built for Safety and Transparency",
+   "url": "https://eng.lyft.com/smooth-cruiser-at-lyft-built-for-safety-and-transparency-b6a461e16f2a",
    "date": "2026-11-17",
-   "excerpt": "Here’s how Airbnb detects and replaces personal data in messages, reviews, and support chats before it reaches a",
+   "excerpt": "At Lyft, we want to ensure everyone on the Lyft platform is supported by smart, fair tools to improve their experience. This is the guiding principle behind Smooth Cruiser, our feature that provides Drivers with insights into their driving behavior. For a tool like this to truly help Drivers make informed decisions for themselves, it must excel in two areas: real-world scoring and increased transparency into how…",
    "categories": [
-    "Scaling",
-    "AI / ML"
+    "New System",
+    "Architecture"
    ],
-   "score": 3,
+   "score": 4,
    "summary": null,
-   "addedAt": "2026-12-07"
+   "addedAt": "2026-12-02"
   },
   {
    "id": "vc3MtZGV2aWNlcy8",
@@ -789,7 +1058,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-07"
+   "addedAt": "2026-12-10"
   },
   {
    "id": "ZnJvbS1mcmFuY2Uv",
@@ -805,37 +1074,22 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-07"
+   "addedAt": "2026-12-10"
   },
   {
-   "id": "zMmYzZmY4ZmY3ZDA",
+   "id": "haS10cmFpbmluZy8",
    "company": "Airbnb",
    "companyId": "airbnb",
-   "title": "De-identifying text at scale: How Airbnb protects personal data in AI training",
-   "url": "https://medium.com/airbnb-engineering/de-identifying-text-at-scale-how-airbnb-protects-personal-data-in-ai-training-32f3ff8ff7d0",
+   "title": "De-identifying text at scale: how Airbnb protects personal data in AI training",
+   "url": "https://airbnb.tech/ai-ml/de-identifying-text-at-scale-how-airbnb-protects-personal-data-in-ai-training/",
    "date": "2026-11-17",
-   "excerpt": "Here’s how Airbnb detects and replaces personal data in messages, reviews, and support chats before it reaches a model. By: Emelin Flores , Alex Klimov , Lee Formyduval , Bahador Nooraei Introduction Airbnb is built on trust. Every night that a guest books a stay, or a host welcomes someone into their home, that trust is backed by information they’ve shared with us, which includes personally identifiable information…",
+   "excerpt": "Here’s how Airbnb detects and replaces personal data in messages, reviews, and support chats before it reaches a",
    "categories": [
     "Scaling"
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "YjZhNDYxZTE2ZjJh",
-   "company": "Lyft",
-   "companyId": "lyft",
-   "title": "Smooth Cruiser at Lyft: Built for Safety and Transparency",
-   "url": "https://eng.lyft.com/smooth-cruiser-at-lyft-built-for-safety-and-transparency-b6a461e16f2a",
-   "date": "2026-11-17",
-   "excerpt": "At Lyft, we want to ensure everyone on the Lyft platform is supported by smart, fair tools to improve their experience. This is the guiding principle behind Smooth Cruiser, our feature that provides Drivers with insights into their driving behavior. For a tool like this to truly help Drivers make informed decisions for themselves, it must excel in two areas: real-world scoring and increased transparency into how…",
-   "categories": [
-    "Architecture"
-   ],
-   "score": 2,
-   "summary": null,
-   "addedAt": "2026-12-02"
+   "addedAt": "2026-12-07"
   },
   {
    "id": "NTZlNDVlZThmNDcx",
@@ -848,9 +1102,10 @@
    "categories": [
     "New System",
     "Scaling",
-    "Architecture"
+    "Streaming",
+    "Infrastructure"
    ],
-   "score": 5,
+   "score": 8,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -904,38 +1159,6 @@
    "addedAt": "2026-12-02"
   },
   {
-   "id": "LW1hbmFnZW1lbnQv",
-   "company": "Cloudflare",
-   "companyId": "cloudflare",
-   "title": "Introducing Spend Management: Spending limits and alerts for Cloudflare",
-   "url": "https://blog.cloudflare.com/spend-management/",
-   "date": "2026-11-13",
-   "excerpt": "Spend Management adds opt-in spending caps for Cloudflare Workers and Durable Objects, and more products soon. Here is how we built the metering pipeline that turns usage into runtime",
-   "categories": [
-    "New System",
-    "Architecture"
-   ],
-   "score": 3,
-   "summary": null,
-   "addedAt": "2026-12-07"
-  },
-  {
-   "id": "jaGVzdHJhdG9ycy8",
-   "company": "Cloudflare",
-   "companyId": "cloudflare",
-   "title": "Adapting to AI penetration testing orchestrators: The Modern Security Model",
-   "url": "https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/",
-   "date": "2026-11-13",
-   "excerpt": "AI-orchestrated penetration testing platforms like ARTEX have become increasingly powerful tools enabling effective attacks on exposed infrastructure. Here we share Cloudflare’s observations and recommended",
-   "categories": [
-    "AI / ML",
-    "Security"
-   ],
-   "score": 2,
-   "summary": null,
-   "addedAt": "2026-12-07"
-  },
-  {
    "id": "JjaGl0ZWN0dXJlLw",
    "company": "Amazon / AWS",
    "companyId": "amazon",
@@ -961,9 +1184,10 @@
    "date": "2026-11-12",
    "excerpt": "Skyler Zheng | Software Engineer II; Chris Moradi | Staff Data Scientist; Lu Liu | Staff Software Engineer; Aman Gairola | Manager II; Michael Chau | Manager II The Compliance Problem Compliance means following the right steps at the right time Pinterest’s Analytics Agent helps teams answer questions such as “How did query latency for the ads reporting pipeline change last week?” It searches the company’s data…",
    "categories": [
-    "Scaling"
+    "Scaling",
+    "Architecture"
    ],
-   "score": 2,
+   "score": 3,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1014,7 +1238,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-07"
+   "addedAt": "2026-12-10"
   },
   {
    "id": "aW5nLXF1ZXBheGEv",
@@ -1033,6 +1257,24 @@
    "addedAt": "2026-12-02"
   },
   {
+   "id": "YzY5ZGRkYWRiMTE1",
+   "company": "Lyft",
+   "companyId": "lyft",
+   "title": "Beyond Test Cards: A Fake Payment Provider for Testing at Scale",
+   "url": "https://eng.lyft.com/beyond-test-cards-a-fake-payment-provider-for-testing-at-scale-c69dddadb115",
+   "date": "2026-11-10",
+   "excerpt": "Image generated with Google Gemini, 2026 Written by Savelii Kolesnikov , Jay Patel , and Ivanna Sivak Background Lyft processes billions in payments annually, and that volume continues to grow. Agentic coding has drastically accelerated feature development, but it raises the stakes for the one phase that cannot be rushed: ensuring the highest standards of reliability and correctness in critical payment systems.…",
+   "categories": [
+    "New System",
+    "Scaling",
+    "Streaming",
+    "Infrastructure"
+   ],
+   "score": 9,
+   "summary": null,
+   "addedAt": "2026-12-02"
+  },
+  {
    "id": "9kdWN0aW9uLW1sLw",
    "company": "Meta",
    "companyId": "meta",
@@ -1043,10 +1285,27 @@
    "categories": [
     "New System",
     "Scaling",
-    "Architecture",
     "AI / ML"
    ],
-   "score": 8,
+   "score": 7,
+   "summary": null,
+   "addedAt": "2026-12-02"
+  },
+  {
+   "id": "3OGRkMzU0ZjQ3MmI",
+   "company": "Airbnb",
+   "companyId": "airbnb",
+   "title": "Skipper, Airbnb’s embedded workflow engine, is now open source",
+   "url": "https://medium.com/airbnb-engineering/skipper-airbnbs-embedded-workflow-engine-is-now-open-source-78dd354f472b",
+   "date": "2026-11-10",
+   "excerpt": "Durable workflows, running inside your service with no separate orchestration cluster. By : Ricardo Gamba , Andriy Sergiyenko Skipper , an embedded workflow engine used in production by teams all across Airbnb, is now available to the open source community. Skipper lets you express multi-step business processes as Java or Kotlin classes, persist their progress, and recover from crashes and transient failures. It…",
+   "categories": [
+    "New System",
+    "Database",
+    "Infrastructure",
+    "Architecture"
+   ],
+   "score": 7,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1081,39 +1340,6 @@
    "score": 4,
    "summary": null,
    "addedAt": "2026-12-07"
-  },
-  {
-   "id": "YzY5ZGRkYWRiMTE1",
-   "company": "Lyft",
-   "companyId": "lyft",
-   "title": "Beyond Test Cards: A Fake Payment Provider for Testing at Scale",
-   "url": "https://eng.lyft.com/beyond-test-cards-a-fake-payment-provider-for-testing-at-scale-c69dddadb115",
-   "date": "2026-11-10",
-   "excerpt": "Image generated with Google Gemini, 2026 Written by Savelii Kolesnikov , Jay Patel , and Ivanna Sivak Background Lyft processes billions in payments annually, and that volume continues to grow. Agentic coding has drastically accelerated feature development, but it raises the stakes for the one phase that cannot be rushed: ensuring the highest standards of reliability and correctness in critical payment systems.…",
-   "categories": [
-    "Scaling",
-    "Infrastructure",
-    "Architecture"
-   ],
-   "score": 4,
-   "summary": null,
-   "addedAt": "2026-12-02"
-  },
-  {
-   "id": "3OGRkMzU0ZjQ3MmI",
-   "company": "Airbnb",
-   "companyId": "airbnb",
-   "title": "Skipper, Airbnb’s embedded workflow engine, is now open source",
-   "url": "https://medium.com/airbnb-engineering/skipper-airbnbs-embedded-workflow-engine-is-now-open-source-78dd354f472b",
-   "date": "2026-11-10",
-   "excerpt": "Durable workflows, running inside your service with no separate orchestration cluster. By : Ricardo Gamba , Andriy Sergiyenko Skipper , an embedded workflow engine used in production by teams all across Airbnb, is now available to the open source community. Skipper lets you express multi-step business processes as Java or Kotlin classes, persist their progress, and recover from crashes and transient failures. It…",
-   "categories": [
-    "New System",
-    "Infrastructure"
-   ],
-   "score": 4,
-   "summary": null,
-   "addedAt": "2026-12-02"
   },
   {
    "id": "ZDdkODU4NTlkODA4",
@@ -1167,6 +1393,23 @@
    "addedAt": "2026-12-02"
   },
   {
+   "id": "EwM2JlYzJhYmM4Mw",
+   "company": "Pinterest",
+   "companyId": "pinterest",
+   "title": "Safe and Efficient Multi-Epoch Embedding Training",
+   "url": "https://medium.com/pinterest-engineering/safe-and-efficient-multi-epoch-embedding-training-103bec2abc83",
+   "date": "2026-11-06",
+   "excerpt": "Authors: Shruthi Hariharan | Machine Learning Engineer II; Konish Dutta | Machine Learning Engineer II; Abhinav Naikawadi | Sr. Machine Learning Engineer; Zhihua Zhang | Machine Learning Engineer II; Rakshita Nagalla | Sr. Machine Learning Engineer; Kousik Rajesh* | Machine Learning Engineer II; Matt Lawhon | Staff Machine Learning Engineer Tags: Machine Learning, Infrastructure, Recommendation Systems Content…",
+   "categories": [
+    "Scaling",
+    "Architecture",
+    "AI / ML"
+   ],
+   "score": 4,
+   "summary": null,
+   "addedAt": "2026-12-10"
+  },
+  {
    "id": "c2lkZS1kcm9wYm94",
    "company": "Dropbox",
    "companyId": "dropbox",
@@ -1180,7 +1423,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-07"
+   "addedAt": "2026-12-10"
   },
   {
    "id": "tZGVsZWdhdGlvbi8",
@@ -1192,10 +1435,9 @@
    "excerpt": "AI agents act for millions, but servers see intermediaries that strip user visibility. This post defines the problem space and introduces a collaborative approach to safely identifying, allowing, and managing this automated",
    "categories": [
     "Scaling",
-    "AI / ML",
-    "Security"
+    "AI / ML"
    ],
-   "score": 4,
+   "score": 3,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1208,11 +1450,12 @@
    "date": "2026-11-04",
    "excerpt": "Vishnu Arun | Tech Lead, Feature Importance Platform; Anderson Lam | Sr Software Engineer; Andrew Qiu | Machine Learning Engineer I; Helena Xu | Data Scientist I; Tianyou Wang | Data Scientist II Introduction In our multi-part blog series, we have discussed why we chose Ray as a last mile data processing framework, how we integrated Ray into our existing ML Training Infrastructure, and how we enabled efficient Batch…",
    "categories": [
+    "New System",
     "Scaling",
-    "Architecture",
-    "AI / ML"
+    "Infrastructure",
+    "Architecture"
    ],
-   "score": 5,
+   "score": 8,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1232,22 +1475,6 @@
    "score": 5,
    "summary": null,
    "addedAt": "2026-12-02"
-  },
-  {
-   "id": "aXR5LWNvbnRyb2wv",
-   "company": "Cloudflare",
-   "companyId": "cloudflare",
-   "title": "See the agents, set the terms: New visibility and control for personal agents",
-   "url": "https://blog.cloudflare.com/personal-agents-visibility-control/",
-   "date": "2026-11-04",
-   "excerpt": "Personal AI agents have changed how users interact with the web, blurring the lines between automated and human traffic. Learn how Cloudflare gives site owners visibility and control to manage personal agent",
-   "categories": [
-    "AI / ML",
-    "Security"
-   ],
-   "score": 2,
-   "summary": null,
-   "addedAt": "2026-12-07"
   },
   {
    "id": "tL3plcm8td2lyZS8",
@@ -1378,7 +1605,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-07"
+   "addedAt": "2026-12-10"
   },
   {
    "id": "5NDc0ZjJmZDRmOTA",
@@ -1389,28 +1616,12 @@
    "date": "2026-10-23",
    "excerpt": "By Roberto Perez Alcolea , Java Platform Team Quasar connects a proposed API change with observed references in consumer repositories, giving the producer evidence for a release decision At Netflix, shared Java libraries support applications developed across a large, independently evolving repository ecosystem. A library change begins in one repository, but its impact can reach many others. Producers can see the API…",
    "categories": [
-    "Migration",
     "New System",
     "Architecture"
    ],
-   "score": 6,
+   "score": 3,
    "summary": null,
    "addedAt": "2026-12-02"
-  },
-  {
-   "id": "Y29kZS1sYXllcnMv",
-   "company": "Figma",
-   "companyId": "figma",
-   "title": "6 ways teams are experimenting with code layers",
-   "url": "https://www.figma.com/blog/6-ways-teams-are-experimenting-with-code-layers/",
-   "date": "2026-10-23",
-   "excerpt": "Now that code layers is in open beta, you can bring code to the canvas. Here’s how six teams are using it to experiment, get stakeholders aligned, and move",
-   "categories": [
-    "Scaling"
-   ],
-   "score": 2,
-   "summary": null,
-   "addedAt": "2026-12-07"
   },
   {
    "id": "nL3JlbW90ZS1kZXY",
