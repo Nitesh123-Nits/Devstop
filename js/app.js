@@ -580,6 +580,17 @@
   }
   addEventListener('hashchange', route);
 
+  /* ---------------- listen: read articles aloud, playlists ---------------- */
+  const audioGroups = { guide: 'Playbooks', concept: 'Concept primers', paper: 'Papers', blog: 'Tech blogs' };
+  const audioId = () => { const m = location.hash.match(/^#\/(paper|blog|concept|guide)\/([^?#/]+)/); return m ? `${m[1]}/${m[2]}` : null; };
+  setTimeout(() => window.Listen.init({
+    app: 'devstop',
+    items: () => D.all().map(x => ({ id: `${x.kind}/${x.id}`, title: x.title, group: x.kind === 'blog' ? `${D.company(x.company).name} blog` : audioGroups[x.kind] })),
+    currentId: audioId,
+    open: id => { location.hash = '#/' + id; },
+    root: () => (audioId() && $('#prose') ? $('.reader-main') : null)
+  }));
+
   /* ---------------- theme + search ---------------- */
   $('#themeBtn').onclick = () => {
     const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';

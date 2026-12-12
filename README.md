@@ -10,6 +10,7 @@ A premium reading room for backend engineers, built as a static PWA (no build st
 - **Topics** — every tag is a hub page across primers, papers and posts.
 - **Must-Read** — an endless, live feed from engineering-blog RSS, Hacker News and DEV, filtered by topic.
 - **Paths** — curated reading orders with progress. **Library** — saved items, finished reads, daily streak (stored locally).
+- **Listen** — read any playbook, primer, paper or post aloud, with playlists, resume, sleep timer and a female/male/Indian voice picker (uses your device's voices).
 - Full-text search with snippets (`/` or `Ctrl/Cmd+K`), related reads, path context, resume-where-you-left, private notes, share, light/dark mode, adjustable text size, offline caching.
 
 ## Deploy on GitHub Pages

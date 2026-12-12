@@ -1,0 +1,47 @@
+/* Listen player. Colours come from --lx-* variables that each app sets. */
+.lx-fab { position: fixed; right: 14px; bottom: calc(var(--lx-bottom, 0px) + 14px + env(safe-area-inset-bottom)); z-index: 25; display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 17px; border: 0; border-radius: 99px; background: var(--lx-accent); color: var(--lx-on); font: 700 14px/1 system-ui, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.3); cursor: pointer; }
+.lx-fab[hidden], .lx-bar[hidden], .lx-sheet[hidden] { display: none; }
+.lx-fab svg, .lx-bar svg, .lx-sheet svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.lx-bar { position: fixed; left: 8px; right: 8px; bottom: calc(var(--lx-bottom, 0px) + 8px + env(safe-area-inset-bottom)); z-index: 26; max-width: 640px; margin: 0 auto; padding: 10px 12px 8px; border-radius: 18px; background: var(--lx-card); color: var(--lx-ink); border: 1px solid var(--lx-line); box-shadow: 0 10px 32px rgba(0,0,0,.35); font: 14px/1.35 system-ui, sans-serif; }
+.lx-bar button, .lx-panel button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.lx-info { display: flex; gap: 10px; align-items: center; }
+.lx-title { flex: 1; min-width: 0; text-align: left; font-weight: 700 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0; }
+.lx-voice { flex: none; max-width: 45%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--lx-accent) !important; font-size: 13px !important; padding: 0; }
+.lx-meta { font-size: 11.5px; color: var(--lx-mute); }
+.lx-ctrl { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+.lx-ctrl button { min-width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; font-weight: 700; }
+.lx-ctrl .lx-main { width: 48px; height: 48px; border-radius: 50%; background: var(--lx-accent); color: var(--lx-on); }
+body.lx-on { padding-bottom: calc(var(--lx-bottom, 0px) + 150px); }
+.lx-speaking { background: color-mix(in srgb, var(--lx-accent) 18%, transparent) !important; outline: 2px solid color-mix(in srgb, var(--lx-accent) 45%, transparent); outline-offset: 2px; border-radius: 6px; }
+.lx-sheet { position: fixed; inset: 0; z-index: 60; }
+.lx-scrim { position: absolute; inset: 0; background: rgba(0,0,0,.55); }
+.lx-panel { position: absolute; left: 0; right: 0; bottom: 0; max-width: 640px; margin: 0 auto; height: 82vh; display: flex; flex-direction: column; background: var(--lx-card); color: var(--lx-ink); border-radius: 22px 22px 0 0; font: 14px/1.4 system-ui, sans-serif; }
+.lx-tabs { display: flex; gap: 6px; padding: 12px 12px 8px; border-bottom: 1px solid var(--lx-line); }
+.lx-tabs button { padding: 8px 14px; border-radius: 99px; font-weight: 700; }
+.lx-tabs button.on { background: var(--lx-accent); color: var(--lx-on); }
+.lx-tabs [data-close] { margin-left: auto; padding: 8px; }
+.lx-body { overflow-y: auto; padding: 10px 14px calc(24px + env(safe-area-inset-bottom)); overscroll-behavior: contain; }
+.lx-body h4 { margin: 16px 0 6px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--lx-mute); }
+.lx-body h4 small { text-transform: none; letter-spacing: 0; font-weight: 500; }
+.lx-body h5 { margin: 12px 0 2px; font-size: 13px; color: var(--lx-accent); }
+.lx-row { display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--lx-line); }
+.lx-pick { flex: 1; min-width: 0; display: flex; gap: 12px; align-items: center; text-align: left; padding: 10px 0 !important; }
+.lx-pick b { display: block; } .lx-pick small { display: block; color: var(--lx-mute); }
+.lx-ic { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: var(--lx-accent); background: color-mix(in srgb, var(--lx-accent) 14%, transparent); }
+.lx-ic svg { width: 15px; height: 15px; }
+.lx-name { flex: 1; min-width: 0; padding: 10px 0; }
+.lx-panel .lx-mini { flex: none; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--lx-line); }
+.lx-radio { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--lx-mute); }
+.lx-row.on .lx-radio { border: 6px solid var(--lx-accent); }
+.lx-opts { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.lx-panel .lx-opts button { padding: 8px 13px; border-radius: 99px; border: 1px solid var(--lx-line); }
+.lx-panel .lx-opts button.on { border-color: var(--lx-accent); color: var(--lx-accent); font-weight: 700; }
+.lx-panel .lx-track { display: block; width: 100%; text-align: left; padding: 8px 10px; border-radius: 10px; }
+.lx-panel .lx-track.on { color: var(--lx-accent); font-weight: 700; }
+.lx-pitch { width: 100%; accent-color: var(--lx-accent); }
+.lx-check { display: flex; gap: 10px; padding: 8px 4px; }
+.lx-body summary { padding: 9px 0; font-weight: 700; cursor: pointer; }
+.lx-note { font-size: 12.5px; color: var(--lx-mute); }
+.lx-panel .lx-link { color: var(--lx-accent); padding: 0; text-decoration: underline; }
+.lx-toast { position: fixed; left: 50%; top: 70px; transform: translateX(-50%); z-index: 80; max-width: 88vw; padding: 10px 16px; border-radius: 12px; background: var(--lx-ink); color: var(--lx-card); font: 600 13px/1.4 system-ui, sans-serif; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.lx-toast.on { opacity: 1; }

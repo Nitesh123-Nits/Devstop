@@ -1,8 +1,8 @@
 /* Offline-first service worker: precaches the shell and every article. Live feed APIs pass through. */
 self.window = self;
 importScripts('js/data.js');
-const VERSION = 'devstop-v5';
-const SHELL = ['./', 'index.html', 'css/style.css', 'js/md.js', 'js/data.js', 'js/store.js', 'js/feed.js', 'js/app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'vendor/mermaid.min.js'];
+const VERSION = 'devstop-v6';
+const SHELL = ['./', 'index.html', 'css/style.css', 'js/md.js', 'js/data.js', 'js/store.js', 'js/feed.js', 'js/app.js', 'js/listen.js', 'css/listen.css', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'vendor/mermaid.min.js'];
 const CONTENT = [...self.DATA.papers.map(p => `content/papers/${p.id}.md`), ...self.DATA.posts.map(p => `content/blogs/${p.id}.md`), ...self.DATA.concepts.map(p => `content/concepts/${p.id}.md`), ...self.DATA.guides.map(p => `content/guides/${p.id}.md`)];
 const STATIC_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net'];
 
