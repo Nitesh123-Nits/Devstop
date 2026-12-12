@@ -67,47 +67,58 @@
     return vs.find(v => v.id === (id || S.voice)) || vs.find(v => v.lang === "en-IN") || vs[0] || null;
   }
 
-  // Chrome cuts off long utterances after ~15 s: split them.
-  function pieces(text, max = 200) {
-    if (text.length <= max) return [text];
-    const out = []; let cur = "";
-    for (const s of text.match(/[^.!?;:,]+[.!?;:,]*\s*/g) || [text]) {
-      if ((cur + s).length > max && cur) { out.push(cur.trim()); cur = ""; }
-      cur += s;
+  // Sentence-sized chunks: nothing is ever queued in the engine, so pause takes effect at once.
+  function chunks(text, max = 180) {
+    const out = [];
+    for (const sentence of text.match(/.+?(?:[.!?;](?=\s|$)|$)\s*/g) || [text]) {
+      let rest = sentence.trim();
+      while (rest.length > max) {
+        let cut = rest.lastIndexOf(", ", max);
+        if (cut < max / 3) cut = rest.lastIndexOf(" ", max);
+        if (cut < 1) cut = max;
+        out.push(rest.slice(0, cut + 1).trim()); rest = rest.slice(cut + 1).trim();
+      }
+      if (rest) out.push(rest);
     }
-    if (cur.trim()) out.push(cur.trim());
     return out;
   }
 
-  let gen = 0, keep = [];
+  let gen = 0, keep = null, dog = 0, onRange = null, rangeHooked = false, busy = false;
   function cancel() {
-    gen++; keep = [];
+    const my = ++gen; busy = false; keep = null; onRange = null; clearTimeout(dog);
     const n = nativeTTS();
-    if (n) n.stop().catch(() => {}); else if ("speechSynthesis" in window) speechSynthesis.cancel();
+    if (n) return void n.stop().catch(() => {});
+    if (!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    // Some Android browsers ignore the first cancel: repeat it if nothing new has started since.
+    setTimeout(() => { if (my === gen && !busy) speechSynthesis.cancel(); }, 150);
   }
-  // Queue every text; onEach(i) fires when text i has been spoken. A generation counter drops stale callbacks.
-  async function speakAll(texts, onEach, onError, voiceId) {
+  // Speak exactly one chunk. on.boundary(charIndex) reports the word being spoken, for exact resume.
+  async function speak(text, on = {}, voiceId) {
     cancel();
     const my = gen, v = await voice(voiceId);
     if (my !== gen) return;
     const n = nativeTTS(), rate = S.rate, pitch = S.pitch;
+    let finished = false;
+    const end = () => { if (my === gen && !finished) { finished = true; clearTimeout(dog); on.end?.(); } };
+    const fail = e => { if (my === gen && !finished) { finished = true; clearTimeout(dog); on.error?.(e); } };
+    const watch = () => { clearTimeout(dog); dog = setTimeout(end, 8000 + (text.length / (9 * rate)) * 1000); }; // some engines never report the end
     if (n) {
-      texts.forEach((text, i) => n.speak({ text, lang: v?.lang || "en-IN", voice: v?.idx, rate, pitch, queueStrategy: i ? 1 : 0 })
-        .then(() => my === gen && onEach(i)).catch(e => my === gen && onError(e)));
+      if (!rangeHooked) { rangeHooked = true; Promise.resolve(n.addListener?.("onRangeStart", r => onRange?.(r.start))).catch(() => {}); }
+      onRange = i => my === gen && on.boundary?.(i);
+      watch();
+      n.speak({ text, lang: v?.lang || "en-IN", voice: v?.idx, rate, pitch, queueStrategy: 0 }).then(end).catch(fail);
       return;
     }
-    if (!("speechSynthesis" in window)) return onError(new Error("This browser cannot read aloud"));
-    texts.forEach((text, i) => {
-      const ps = pieces(text);
-      ps.forEach((p, j) => {
-        const u = new SpeechSynthesisUtterance(p);
-        if (v?.web) u.voice = v.web;
-        u.lang = v?.lang || "en-IN"; u.rate = rate; u.pitch = pitch;
-        if (j === ps.length - 1) u.onend = () => my === gen && onEach(i);
-        u.onerror = e => { if (my === gen && !["interrupted", "canceled"].includes(e.error)) onError(new Error(e.error)); };
-        keep.push(u); speechSynthesis.speak(u);
-      });
-    });
+    if (!("speechSynthesis" in window)) return fail(new Error("This browser cannot read aloud"));
+    const u = new SpeechSynthesisUtterance(text);
+    if (v?.web) u.voice = v.web;
+    u.lang = v?.lang || "en-IN"; u.rate = rate; u.pitch = pitch;
+    u.onend = end;
+    u.onboundary = e => { if (my === gen) on.boundary?.(e.charIndex); };
+    u.onerror = e => { if (!["interrupted", "canceled"].includes(e.error)) fail(new Error(e.error)); };
+    keep = u; busy = true; watch();
+    speechSynthesis.resume?.(); speechSynthesis.speak(u);
   }
 
   // ---------- turning a page into speakable text ----------
@@ -134,12 +145,19 @@
   }
 
   // ---------- player ----------
-  const P = { queue: [], at: 0, segs: [], idx: 0, base: 0, playing: false, open: false, name: "", sleepAt: 0, sleepEnd: false, lock: null, follow: 0, token: 0 };
+  // Only one thing ever speaks: the reader (below) or an external source such as a video.
+  const P = { queue: [], at: 0, segs: [], idx: 0, part: 0, pos: 0, playing: false, open: false, name: "", sleepAt: 0, sleepEnd: false, lock: null, follow: 0, token: 0 };
+  let X = null; // external source shown in the dock: { title, sub, playing, progress, hidden, toggle, pause, prev, next, restart, goto, close }
   const item = id => cfg.items().find(x => x.id === id);
   const curItem = () => item(P.queue[P.at]);
 
-  async function loadTrack(id) {
-    const token = ++P.token;
+  // Other tabs and sibling apps on the same site pause when this one starts.
+  const channel = "BroadcastChannel" in window ? new BroadcastChannel("nk-audio") : null;
+  const me = Math.random().toString(36).slice(2);
+  if (channel) channel.onmessage = e => { if (e.data !== me) pauseAll(); };
+  const announce = () => channel?.postMessage(me);
+
+  async function loadTrack(id, token) {
     if (cfg.currentId() !== id) { cfg.open(id); await new Promise(r => setTimeout(r, 80)); } // let the router replace the old page
     for (let i = 0; i < 80; i++) { // wait (max ~12 s) for the page to render
       if (token !== P.token) return null;
@@ -150,37 +168,53 @@
     return null;
   }
 
+  // The reader takes the speaker from whatever had it.
+  function claim() { if (X) { X.pause(); X = null; } hooks.onTakeover?.(); announce(); }
+
   async function playQueue(ids, at = 0, name = "", seg = 0) {
     if (!supported()) return toast("This browser cannot read aloud. Try Chrome, Edge or Safari.");
     ids = ids.filter(item);
     if (!ids.length) return toast("This playlist is empty");
-    cancel(); hooks.onTakeover?.();
+    cancel(); claim();
     P.queue = ids; P.at = Math.max(0, Math.min(at, ids.length - 1)); P.name = name; P.open = true;
     await playTrack(seg);
   }
 
   async function playTrack(seg = 0) {
-    cancel(); P.playing = true; P.segs = []; P.idx = 0; bar();
-    const id = P.queue[P.at];
-    const s = await loadTrack(id);
-    if (!P.playing || P.queue[P.at] !== id) return;
+    cancel();
+    const token = ++P.token, id = P.queue[P.at];
+    P.playing = true; P.segs = []; P.idx = 0; P.part = 0; P.pos = 0; bar();
+    const s = await loadTrack(id, token);
+    if (token !== P.token) return; // paused or replaced while the page was loading
     if (!s) { pause(); return toast("Could not load this page"); }
     P.segs = s; start(seg === "here" ? Math.max(0, s.findIndex(x => x.el.getBoundingClientRect().bottom > 90)) : seg);
   }
 
   function start(i) {
     if (!P.segs.length) return playTrack(0);
-    P.idx = P.base = Math.max(0, Math.min(i, P.segs.length - 1));
-    hooks.onTakeover?.(); P.playing = true; mark(); bar(); lock();
-    speakAll(P.segs.slice(P.idx).map(s => s.text), done, e => { pause(); toast("Voice not available (" + e.message + "). Pick another voice."); });
+    P.idx = Math.max(0, Math.min(i, P.segs.length - 1)); P.part = 0; P.pos = 0;
+    claim(); P.playing = true; lock(); mark(); bar(); say();
   }
 
-  function done(j) {
-    P.idx = P.base + j + 1;
+  // Speak the current chunk from the current character.
+  function say() {
+    const token = ++P.token, list = chunks(P.segs[P.idx].text), text = list[P.part];
+    if (text === undefined) return nextSegment();
+    const from = P.pos < text.length ? P.pos : 0;
+    const live = () => token === P.token && P.playing;
+    speak(text.slice(from), {
+      boundary: i => { if (live()) P.pos = from + i; },
+      end: () => { if (!live()) return; P.part++; P.pos = 0; P.part < list.length ? say() : nextSegment(); },
+      error: e => { if (live()) { pause(); toast("Voice not available (" + e.message + "). Pick another voice."); } }
+    });
+  }
+
+  function nextSegment() {
+    P.idx++; P.part = 0; P.pos = 0;
     S.last = { id: P.queue[P.at], idx: P.idx, queue: P.queue, name: P.name }; save();
     if (P.sleepAt && Date.now() >= P.sleepAt) { P.sleepAt = 0; pause(); return toast("Sleep timer: paused"); }
     if (P.idx >= P.segs.length) return trackEnd();
-    mark(); bar();
+    mark(); bar(); say();
   }
 
   function trackEnd() {
@@ -191,15 +225,32 @@
 
   function step(d, auto) {
     let n = P.at + d;
+    if (!auto && n >= P.queue.length) { // skipping past the end of the list carries on with the app's next page
+      const all = cfg.items(), next = all[all.findIndex(x => x.id === P.queue[P.at]) + 1];
+      if (next) P.queue = [...P.queue, next.id];
+    }
     if (auto && S.shuffle && P.queue.length > 1) { do n = Math.floor(Math.random() * P.queue.length); while (n === P.at); }
     if (n >= P.queue.length) { if (S.repeat === "all") n = 0; else { pause(); return toast("Playlist finished"); } }
     if (n < 0) n = 0;
-    P.at = n; playTrack(0);
+    P.at = n; claim(); playTrack(0);
   }
 
-  function pause() { cancel(); P.token++; P.playing = false; unlock(); bar(); }
+  // Keeps idx / part / pos, so resume continues from the same word.
+  function pause() { P.token++; P.playing = false; cancel(); unlock(); bar(); }
   function stop() { pause(); P.open = false; P.segs = []; unmark(); bar(); }
-  const resume = () => (P.segs.length ? start(P.idx >= P.segs.length ? 0 : P.idx) : playTrack(0));
+  function resume() {
+    if (!P.segs.length) return playTrack(0);
+    if (P.idx >= P.segs.length) return start(0);
+    claim(); P.playing = true; lock(); mark(); bar(); say();
+  }
+
+  function pauseAll() { X?.pause(); if (P.playing) pause(); }
+
+  // Minimised, screen off or tab hidden.
+  function leave() {
+    if (X?.playing) X.pause();
+    if (P.playing && !S.background) pause();
+  }
 
   const unmark = () => $$(".lx-speaking").forEach(e => e.classList.remove("lx-speaking"));
   function mark() {
@@ -211,10 +262,18 @@
     if (document.visibilityState === "visible" && Date.now() > P.follow) s.el.scrollIntoView({ block: "center", behavior: "smooth" });
   }
   ["touchmove", "wheel"].forEach(ev => addEventListener(ev, () => { if (P.playing) P.follow = Date.now() + 8000; }, { passive: true }));
+  // Tap any paragraph of the page being read to continue from there.
+  function onTapText(e) {
+    if (!P.open || !P.segs.length || e.target.closest("a, button, input, label, summary, textarea, .lx-bar, .lx-sheet, .vx")) return;
+    if (String(getSelection())) return;
+    const i = P.segs.findIndex(s => s.el.isConnected && s.el.contains(e.target));
+    if (i >= 0) { P.follow = 0; start(i); }
+  }
 
-  async function lock() { if (!P.lock) try { P.lock = await navigator.wakeLock?.request("screen"); P.lock?.addEventListener("release", () => (P.lock = null)); } catch {} }
+  async function lock() { if (!P.lock) try { P.lock = await navigator.wakeLock?.request("screen"); P.lock?.addEventListener("release", () => (P.lock = null)); if (!P.playing) unlock(); } catch {} }
   function unlock() { try { P.lock?.release(); } catch {} P.lock = null; }
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && P.playing) lock(); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") leave(); else if (P.playing) lock(); });
+  addEventListener("pagehide", () => { pauseAll(); cancel(); });
 
   // ---------- UI ----------
   const I = {
@@ -230,43 +289,79 @@
     t.textContent = msg; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2600);
   }
 
+  // ---------- dock ----------
   let barEl, fab, sheetEl;
+  const EQ = '<span class="lx-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+  function build() {
+    barEl.innerHTML = `<div class="lx-prog"><i></i></div>
+      <div class="lx-now"><button class="lx-art" data-a="goto" aria-label="Open the page being played">${EQ}</button>
+        <button class="lx-info" data-a="goto"><b class="lx-title"></b><small class="lx-meta"></small></button>
+        <button class="lx-main" data-a="toggle"></button>
+        <button class="lx-x" data-a="close" aria-label="Stop and close">${icon("x")}</button></div>
+      <div class="lx-ctrl"><button class="lx-chip" data-a="rate" aria-label="Speed"></button>
+        <button data-a="prev" aria-label="Previous">${icon("prev")}</button>
+        <button data-a="next" aria-label="Next">${icon("next")}</button>
+        <button data-a="skip" aria-label="Next page">${icon("skip")}</button>
+        <button class="lx-chip lx-voice" data-a="voice"></button>
+        <button data-a="list" aria-label="Playlists">${icon("list")}</button></div>`;
+  }
+
+  // Updates the dock in place (no re-render), so buttons never vanish under a finger.
   function bar() {
     if (!barEl) return;
-    const onPage = !!cfg.currentId();
-    fab.hidden = P.open || hooks.hideFab?.();
+    const onPage = !!cfg.currentId(), show = X ? !X.hidden : P.open;
+    fab.hidden = !!(X || P.open);
     fab.innerHTML = icon("head") + `<span>${onPage ? "Listen" : "Audio"}</span>`;
-    barEl.hidden = !P.open;
-    document.body.classList.toggle("lx-on", P.open);
-    if (!P.open) return;
-    const it = curItem(), v = voiceCache?.find(x => x.id === S.voice) || voiceCache?.find(x => x.lang === "en-IN") || voiceCache?.[0];
-    barEl.innerHTML = `<div class="lx-info"><button class="lx-title" data-a="goto">${esc(it?.title || "")}</button>
-      <button class="lx-voice" data-a="voice">${esc(v ? v.label : "Default voice")} ▾</button></div>
-      <div class="lx-meta">${P.segs.length ? `Paragraph ${Math.min(P.idx + 1, P.segs.length)} of ${P.segs.length}` : "Loading…"}${P.queue.length > 1 ? ` · Track ${P.at + 1} of ${P.queue.length}` : ""}${P.sleepEnd ? " · stops after this page" : P.sleepAt ? ` · stops in ${Math.max(1, Math.round((P.sleepAt - Date.now()) / 60000))} min` : ""}</div>
-      <div class="lx-ctrl">
-        <button data-a="rate" aria-label="Speed">${S.rate}×</button>
-        <button data-a="prev" aria-label="Previous paragraph">${icon("prev")}</button>
-        <button class="lx-main" data-a="toggle" aria-label="${P.playing ? "Pause" : "Play"}">${icon(P.playing ? "pause" : "play")}</button>
-        <button data-a="next" aria-label="Next paragraph">${icon("next")}</button>
-        <button data-a="skip" aria-label="Next track">${icon("skip")}</button>
-        <button data-a="list" aria-label="Playlists">${icon("list")}</button>
-        <button data-a="close" aria-label="Close player">${icon("x")}</button>
-      </div>`;
+    barEl.hidden = !show;
+    document.body.classList.toggle("lx-on", show);
+    if (!show) return;
+    if (!barEl.firstChild) build();
+    const playing = X ? X.playing : P.playing;
+    const v = voiceCache?.find(x => x.id === S.voice) || voiceCache?.find(x => x.lang === "en-IN") || voiceCache?.[0];
+    let title, meta, progress;
+    if (X) { title = X.title; meta = `${playing ? "Playing" : "Paused"} · ${X.sub}`; progress = X.progress; }
+    else {
+      title = curItem()?.title || "";
+      meta = !P.segs.length ? (P.playing ? "Loading…" : "Paused") : `${P.playing ? "Reading" : "Paused"} · ${Math.min(P.idx + 1, P.segs.length)} of ${P.segs.length}`
+        + (P.queue.length > 1 ? ` · track ${P.at + 1}/${P.queue.length}` : "")
+        + (P.sleepEnd ? " · stops after page" : P.sleepAt ? ` · ${Math.max(1, Math.round((P.sleepAt - Date.now()) / 60000))} min left` : "");
+      progress = P.segs.length ? Math.min(1, P.idx / P.segs.length) : 0;
+    }
+    barEl.classList.toggle("playing", playing);
+    barEl.classList.toggle("video", !!X);
+    $(".lx-title", barEl).textContent = title;
+    $(".lx-meta", barEl).textContent = meta;
+    $(".lx-prog i", barEl).style.width = progress * 100 + "%";
+    const main = $(".lx-main", barEl);
+    if (main.dataset.on !== String(playing)) { main.dataset.on = String(playing); main.innerHTML = icon(playing ? "pause" : "play"); main.setAttribute("aria-label", playing ? "Pause" : "Play"); }
+    $('[data-a="rate"]', barEl).textContent = S.rate + "×";
+    $(".lx-voice", barEl).textContent = v ? v.label : "Voice";
+    $('[data-a="skip"]', barEl).hidden = $('[data-a="list"]', barEl).hidden = !!X;
   }
 
   function onBar(e) {
     const a = e.target.closest("[data-a]")?.dataset.a; if (!a) return;
+    if (a === "voice") return hub("voice");
+    if (a === "rate") return setRate(RATES[(RATES.indexOf(S.rate) + 1) % RATES.length] || 1);
+    if (X) {
+      if (a === "toggle") X.toggle();
+      if (a === "prev") X.prev();
+      if (a === "next") X.next();
+      if (a === "goto") X.goto();
+      if (a === "close") { const x = X; X = null; x.close(); bar(); }
+      return;
+    }
     if (a === "toggle") P.playing ? pause() : resume();
     if (a === "prev") P.idx > 0 ? start(P.idx - 1) : step(-1);
     if (a === "next") P.idx + 1 < P.segs.length ? start(P.idx + 1) : trackEnd();
     if (a === "skip") step(1);
     if (a === "close") stop();
-    if (a === "goto") cfg.open(P.queue[P.at]);
-    if (a === "voice") hub("voice");
+    if (a === "goto") { P.follow = 0; if (cfg.currentId() === P.queue[P.at]) mark(); else cfg.open(P.queue[P.at]); }
     if (a === "list") hub("lists");
-    if (a === "rate") { setRate(RATES[(RATES.indexOf(S.rate) + 1) % RATES.length] || 1); }
   }
-  function setRate(r) { S.rate = r; save(); if (P.playing) start(P.idx); else bar(); hooks.onVoiceChange?.(); }
+  // Apply a new voice or speed to whatever is playing right now.
+  function restart() { if (X) { if (X.playing) X.restart(); } else if (P.playing) { P.pos = 0; say(); } bar(); }
+  function setRate(r) { S.rate = r; save(); restart(); }
 
   // ---------- hub sheet: playlists and voices ----------
   let tab = "lists", editing = null, gf = "";
@@ -356,6 +451,7 @@
       <h4>Speed</h4><div class="lx-opts">${RATES.map(r => `<button data-r="${r}" class="${S.rate === r ? "on" : ""}">${r}×</button>`).join("")}</div>
       <h4>Tone <small>(${S.pitch.toFixed(2)}: left is deeper, right is lighter)</small></h4><input type="range" class="lx-pitch" min="0.7" max="1.4" step="0.05" value="${S.pitch}" aria-label="Tone">
       <h4>Sleep timer</h4><div class="lx-opts">${[[0, "Off"], [15, "15 min"], [30, "30 min"], [60, "60 min"], [-1, "End of page"]].map(([m, l]) => `<button data-sleep="${m}">${l}</button>`).join("")}</div>
+      <h4>When you leave the app</h4><div class="lx-opts"><button data-bg="0" class="${S.background ? "" : "on"}">Pause</button><button data-bg="1" class="${S.background ? "on" : ""}">Keep reading</button></div>
       <h4>Voice</h4><div class="lx-opts">${[["", "All"], ["f", "Female"], ["m", "Male"], ["in", "Indian"]].map(([k, l]) => `<button data-g="${k}" class="${gf === k ? "on" : ""}">${l}</button>`).join("")}</div>
       ${groups.map(g => `<h5>${esc(g)}</h5>${shown.filter(v => v.region === g).map(v => `<div class="lx-row ${cur?.id === v.id ? "on" : ""}"><button class="lx-pick" data-voice="${esc(v.id)}"><span class="lx-radio"></span><span><b>${esc(v.label)}</b><small>${v.gender === "f" ? "Female" : v.gender === "m" ? "Male" : "Voice"} · ${v.offline ? "works offline" : "needs internet"}</small></span></button><button class="lx-mini" data-try="${esc(v.id)}">Hear</button></div>`).join("")}`).join("")
         || `<p class="lx-note">${vs.length ? "No voice matches this filter on this device." : "No English or Hindi voice was found on this device."}</p>`}
@@ -369,9 +465,10 @@
       if (d.style) { const [, r, p] = STYLES[+d.style]; S.pitch = p; setRate(r); return draw(); }
       if (d.r) { setRate(+d.r); return draw(); }
       if (d.g !== undefined) { gf = d.g; return draw(); }
+      if (d.bg !== undefined) { S.background = d.bg === "1"; save(); return draw(); }
       if (d.sleep !== undefined) { const m = +d.sleep; P.sleepEnd = m === -1; P.sleepAt = m > 0 ? Date.now() + m * 60000 : 0; bar(); return toast(m ? "Sleep timer set" : "Sleep timer off"); }
-      if (d.try) { if (P.playing) pause(); hooks.onTakeover?.(); return speakAll([SAMPLE], () => {}, () => toast("This voice is not available"), d.try); }
-      if (d.voice) { S.voice = d.voice; save(); if (P.playing) start(P.idx); else bar(); hooks.onVoiceChange?.(); toast("Voice selected"); return draw(); }
+      if (d.try) { pauseAll(); return speak(SAMPLE, { error: () => toast("This voice is not available") }, d.try); }
+      if (d.voice) { S.voice = d.voice; save(); restart(); toast("Voice selected"); return draw(); }
       if (d.install !== undefined) n.openInstall().catch(() => toast("Open Android Settings, then Text-to-speech"));
     };
   }
@@ -392,16 +489,19 @@
       const t = e.target.closest("[data-t]"); if (t) { tab = t.dataset.t; editing = null; draw(); }
     });
     document.body.append(fab, barEl, sheetEl);
-    addEventListener("hashchange", () => { closeHub(); setTimeout(() => { bar(); if (P.open) mark(); }, 60); });
+    document.addEventListener("click", onTapText);
+    addEventListener("hashchange", () => { closeHub(); setTimeout(() => { bar(); if (P.open && !X) mark(); }, 60); });
+    window.Capacitor?.Plugins?.App?.addListener("appStateChange", state => { if (!state.isActive) leave(); });
+    cancel(); // silence anything left over from before a reload
     voices().then(bar);
     bar();
   }
 
   window.Listen = {
     init, back, hooks, supported, pause, stop, refresh: () => bar(), open: hub,
-    get playing() { return P.playing; }, get rate() { return S.rate; }, setRate,
-    // One-off narration (used by the video walkthroughs). Pauses the reader first.
-    say(text, onEnd, onError) { if (P.playing) pause(); speakAll([text], () => onEnd?.(), e => onError?.(e)); },
-    hush: cancel
+    get playing() { return P.playing; }, get rate() { return S?.rate || 1; }, setRate,
+    // External sources (the video walkthroughs): source(obj) takes over the speaker and the dock.
+    source(x) { if (x) { if (P.open) stop(); if (X && X !== x) X.pause(); X = x; announce(); } else X = null; bar(); },
+    speak, hush: cancel, owns: x => !!x && X === x
   };
 })();
