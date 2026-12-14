@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-10T14:41:03.690Z",
- "newThisRun": 29,
+ "generatedAt": "2026-12-14T14:47:24.699Z",
+ "newThisRun": 23,
  "sources": {
   "netflix": {
    "name": "Netflix",
@@ -14,7 +14,7 @@
    "feed": "https://www.uber.com/us/en/blog/engineering/ (listing page)",
    "ok": true,
    "fetched": 19,
-   "newStories": 0
+   "newStories": 1
   },
   "discord": {
    "name": "Discord",
@@ -28,7 +28,7 @@
    "feed": "https://shopify.engineering/blog.atom",
    "ok": true,
    "fetched": 447,
-   "newStories": 2
+   "newStories": 1
   },
   "stripe": {
    "name": "Stripe",
@@ -42,14 +42,14 @@
    "feed": "https://blog.cloudflare.com/rss/",
    "ok": true,
    "fetched": 20,
-   "newStories": 9
+   "newStories": 5
   },
   "meta": {
    "name": "Meta",
    "feed": "https://engineering.fb.com/feed/",
    "ok": true,
    "fetched": 9,
-   "newStories": 2
+   "newStories": 1
   },
   "linkedin": {
    "name": "LinkedIn",
@@ -133,7 +133,7 @@
    "feed": "https://github.blog/engineering/feed/",
    "ok": true,
    "fetched": 10,
-   "newStories": 3
+   "newStories": 2
   },
   "grab": {
    "name": "Grab",
@@ -173,6 +173,75 @@
  },
  "items": [
   {
+   "id": "2aWJlLWNvZGluZy8",
+   "company": "Uber",
+   "companyId": "uber",
+   "title": "From Prompt to Solution: The Platform Behind 30,000 AI-Built Apps at Uber",
+   "url": "https://www.uber.com/us/en/blog/ai-vibe-coding/",
+   "date": "2026-12-14",
+   "excerpt": "",
+   "categories": [
+    "Architecture"
+   ],
+   "score": 2,
+   "summary": null,
+   "addedAt": "2026-12-14",
+   "firstSeen": true
+  },
+  {
+   "id": "MjhiYTZiOWIwOGYx",
+   "company": "Netflix",
+   "companyId": "netflix",
+   "title": "Inference in Netflix’s Model Serving: From Classical ML to LLMs",
+   "url": "https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1",
+   "date": "2026-12-11",
+   "excerpt": "How inference evolved from in-process execution to a unified service built on Triton and the Open Inference Protocol By Rajat Shah , Fan Yang , Daneo Zhang Historically, running a model at Netflix looked like a function call. The inference step, which executes the trained model, ran in the same JVM environment as the rest of the model serving workflow, and for a long time, that kept things simple. As models became…",
+   "categories": [
+    "New System",
+    "Scaling",
+    "Infrastructure",
+    "Architecture"
+   ],
+   "score": 8,
+   "summary": null,
+   "addedAt": "2026-12-14"
+  },
+  {
+   "id": "NpbmctaW5maXJlLw",
+   "company": "Cloudflare",
+   "companyId": "cloudflare",
+   "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+   "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+   "date": "2026-12-11",
+   "excerpt": "We built Infire in Rust with disaggregated prefill over RDMA to push GPU efficiency, achieving up to 44% faster prefill than SGLang on Kimi K2.7 Code. Now, we’re open-sourcing it as a reference implementation and sharing what we",
+   "categories": [
+    "New System",
+    "Scaling",
+    "Infrastructure",
+    "AI / ML"
+   ],
+   "score": 8,
+   "summary": null,
+   "addedAt": "2026-12-14"
+  },
+  {
+   "id": "lvdXItZG9tYWluLw",
+   "company": "Cloudflare",
+   "companyId": "cloudflare",
+   "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
+   "url": "https://blog.cloudflare.com/pq-your-domain/",
+   "date": "2026-12-11",
+   "excerpt": "Newly disclosed cryptographic weaknesses are driving an urgent migration to post-quantum cryptography, and browsers will start rejecting P-256 CA keys starting in March 2027. Here is how Cloudflare is protecting your domains today and steps you can take for better",
+   "categories": [
+    "Migration",
+    "Infrastructure",
+    "Security"
+   ],
+   "score": 5,
+   "summary": null,
+   "addedAt": "2026-12-14"
+  },
+  {
    "id": "FkLXNlY3VyaXR5Lw",
    "company": "Cloudflare",
    "companyId": "cloudflare",
@@ -205,6 +274,22 @@
    "score": 5,
    "summary": null,
    "addedAt": "2026-12-10"
+  },
+  {
+   "id": "dHktaW5jaWRlbnQv",
+   "company": "GitHub",
+   "companyId": "github",
+   "title": "Update on the May 2026 GitHub security incident",
+   "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
+   "date": "2026-12-10",
+   "excerpt": "We have completed our review of this incident. In this post, we’re sharing the root cause, impact, and what we’re changing. The post Update on the May 2026 GitHub security incident appeared first on The GitHub Blog",
+   "categories": [
+    "Incident",
+    "Security"
+   ],
+   "score": 4,
+   "summary": null,
+   "addedAt": "2026-12-14"
   },
   {
    "id": "bGxpb24tcmVwb3Mv",
@@ -253,7 +338,7 @@
    ],
    "score": 5,
    "summary": null,
-   "addedAt": "2026-12-10"
+   "addedAt": "2026-12-14"
   },
   {
    "id": "seXRpY3MtYWdlbnQ",
@@ -270,7 +355,7 @@
    ],
    "score": 5,
    "summary": null,
-   "addedAt": "2026-12-10"
+   "addedAt": "2026-12-14"
   },
   {
    "id": "UtcnVtLXphcmF6Lw",
@@ -303,7 +388,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-10"
+   "addedAt": "2026-12-14"
   },
   {
    "id": "uZWVyaW5nL3J1c3Q",
@@ -388,7 +473,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-10"
+   "addedAt": "2026-12-14"
   },
   {
    "id": "MWQ1ODhiNzcyZjFl",
@@ -405,7 +490,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-10"
+   "addedAt": "2026-12-14"
   },
   {
    "id": "c2VuZGluZy1sZXNz",
@@ -422,7 +507,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-10"
+   "addedAt": "2026-12-14"
   },
   {
    "id": "bW9yeS1zZWFyY2gv",
@@ -486,7 +571,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-10"
+   "addedAt": "2026-12-14"
   },
   {
    "id": "nL3RyZWV3YWxrZXI",
@@ -569,7 +654,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-10"
+   "addedAt": "2026-12-14"
   },
   {
    "id": "vZi10aGUtY29kZS8",
@@ -601,7 +686,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-10"
+   "addedAt": "2026-12-14"
   },
   {
    "id": "ZS13aXRoLXNwYXJr",
@@ -667,7 +752,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-10"
+   "addedAt": "2026-12-14"
   },
   {
    "id": "VyaW5nL3dlYm1jcA",
@@ -715,7 +800,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-10"
+   "addedAt": "2026-12-14"
   },
   {
    "id": "ljcy1xdWVyaWVzLw",
@@ -799,7 +884,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-10"
+   "addedAt": "2026-12-14"
   },
   {
    "id": "lLWFnZS1vZi1haS8",
@@ -847,7 +932,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-10"
+   "addedAt": "2026-12-14"
   },
   {
    "id": "LWNsb3VkZmxhcmUv",
@@ -929,7 +1014,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-10"
+   "addedAt": "2026-12-14"
   },
   {
    "id": "hZ2VudGljLWFwcHM",
@@ -1058,23 +1143,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-10"
-  },
-  {
-   "id": "ZnJvbS1mcmFuY2Uv",
-   "company": "Cloudflare",
-   "companyId": "cloudflare",
-   "title": "Quad9’s withdrawal from France: A canary in the coal mine",
-   "url": "https://blog.cloudflare.com/quad9-withdrawal-from-france/",
-   "date": "2026-11-17",
-   "excerpt": "Quad9's forced withdrawal from France highlights the dangers of mandating DNS-level blocking. We explore why forcing public resolvers to act as content filters is technically flawed and threatens the open",
-   "categories": [
-    "Infrastructure",
-    "Security"
-   ],
-   "score": 2,
-   "summary": null,
-   "addedAt": "2026-12-10"
+   "addedAt": "2026-12-14"
   },
   {
    "id": "haS10cmFpbmluZy8",
@@ -1238,7 +1307,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-10"
+   "addedAt": "2026-12-14"
   },
   {
    "id": "aW5nLXF1ZXBheGEv",
@@ -1407,7 +1476,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-10"
+   "addedAt": "2026-12-14"
   },
   {
    "id": "c2lkZS1kcm9wYm94",
@@ -1423,7 +1492,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-10"
+   "addedAt": "2026-12-14"
   },
   {
    "id": "tZGVsZWdhdGlvbi8",
@@ -1536,10 +1605,9 @@
    "excerpt": "How we migrated production MLflow models from Python 3.10 to 3.12 without retraining, using a \"Load and Repack\" strategy to recover cloudpickle-serialized artifacts and future-proof our ML",
    "categories": [
     "Migration",
-    "Architecture",
     "AI / ML"
    ],
-   "score": 5,
+   "score": 4,
    "summary": null,
    "addedAt": "2026-12-02"
   },
@@ -1590,22 +1658,6 @@
    "score": 5,
    "summary": null,
    "addedAt": "2026-12-02"
-  },
-  {
-   "id": "JlNmI0MjgxMGY0OQ",
-   "company": "Netflix",
-   "companyId": "netflix",
-   "title": "Multi‑Ratio Video Resizing for Mobile Feed and Marketing",
-   "url": "https://netflixtechblog.com/multi-ratio-video-resizing-for-mobile-feed-and-marketing-2e6b42810f49",
-   "date": "2026-10-26",
-   "excerpt": "Serdar Cellat , Yuchen Xie , Bernadette Marcu , Blaid Burgess , Cody Jarrett , Carlos Pereira , Qing Shi , Samuel Carvajal , Manuel Pamplona , Dorothy Jung , Feiko Ritsema , Benjamin Klein , Alex Woo , Eugene Lok , Anna Pulido , Rebecka Swe , Sanford Holsapple , Ranjith Kumar Shetty Introduction Clips in the Netflix mobile app. At Netflix, a crucial part of our mission is ensuring our content looks stunning on any…",
-   "categories": [
-    "New System",
-    "Scaling"
-   ],
-   "score": 4,
-   "summary": null,
-   "addedAt": "2026-12-10"
   },
   {
    "id": "5NDc0ZjJmZDRmOTA",
