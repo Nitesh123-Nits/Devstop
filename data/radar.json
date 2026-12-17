@@ -1,20 +1,20 @@
 {
- "generatedAt": "2026-12-14T14:47:24.699Z",
- "newThisRun": 23,
+ "generatedAt": "2026-12-17T06:18:08.623Z",
+ "newThisRun": 32,
  "sources": {
   "netflix": {
    "name": "Netflix",
    "feed": "https://netflixtechblog.com/feed",
    "ok": true,
    "fetched": 10,
-   "newStories": 3
+   "newStories": 4
   },
   "uber": {
    "name": "Uber",
    "feed": "https://www.uber.com/us/en/blog/engineering/ (listing page)",
    "ok": true,
    "fetched": 19,
-   "newStories": 1
+   "newStories": 6
   },
   "discord": {
    "name": "Discord",
@@ -42,14 +42,14 @@
    "feed": "https://blog.cloudflare.com/rss/",
    "ok": true,
    "fetched": 20,
-   "newStories": 5
+   "newStories": 3
   },
   "meta": {
    "name": "Meta",
    "feed": "https://engineering.fb.com/feed/",
    "ok": true,
    "fetched": 9,
-   "newStories": 1
+   "newStories": 3
   },
   "linkedin": {
    "name": "LinkedIn",
@@ -104,8 +104,8 @@
    "name": "Figma",
    "feed": "https://www.figma.com/blog/feed/atom.xml",
    "ok": true,
-   "fetched": 786,
-   "newStories": 0
+   "fetched": 790,
+   "newStories": 1
   },
   "pinterest": {
    "name": "Pinterest",
@@ -119,7 +119,7 @@
    "feed": "https://eng.lyft.com/feed",
    "ok": true,
    "fetched": 10,
-   "newStories": 0
+   "newStories": 2
   },
   "doordash": {
    "name": "DoorDash",
@@ -133,7 +133,7 @@
    "feed": "https://github.blog/engineering/feed/",
    "ok": true,
    "fetched": 10,
-   "newStories": 2
+   "newStories": 1
   },
   "grab": {
    "name": "Grab",
@@ -168,10 +168,263 @@
    "feed": "https://www.datadoghq.com/blog/engineering/index.xml",
    "ok": true,
    "fetched": 100,
-   "newStories": 0
+   "newStories": 1
   }
  },
  "items": [
+  {
+   "id": "yLWRhdGEtbGFrZS8",
+   "company": "Uber",
+   "companyId": "uber",
+   "title": "How Uber Migrated 1.5 Million cores and 750 Petabytes of Datalake to the Cloud",
+   "url": "https://www.uber.com/us/en/blog/uber-data-lake/",
+   "date": "2026-12-17",
+   "excerpt": "",
+   "categories": [
+    "Migration",
+    "Database",
+    "Infrastructure"
+   ],
+   "score": 6,
+   "summary": null,
+   "addedAt": "2026-12-17",
+   "firstSeen": true
+  },
+  {
+   "id": "xveC1hdC11YmVyLw",
+   "company": "Uber",
+   "companyId": "uber",
+   "title": "Velox at Uber: Rebuilding Presto&#x27;s® Execution Engine for Speed and Scale",
+   "url": "https://www.uber.com/us/en/blog/velox-at-uber/",
+   "date": "2026-12-17",
+   "excerpt": "",
+   "categories": [
+    "New System",
+    "Scaling"
+   ],
+   "score": 5,
+   "summary": null,
+   "addedAt": "2026-12-17",
+   "firstSeen": true
+  },
+  {
+   "id": "FyZC1tYW5hZ2VyLw",
+   "company": "Uber",
+   "companyId": "uber",
+   "title": "Introducing Shard Manager",
+   "url": "https://www.uber.com/us/en/blog/introducing-shard-manager/",
+   "date": "2026-12-17",
+   "excerpt": "",
+   "categories": [
+    "New System",
+    "Database"
+   ],
+   "score": 4,
+   "summary": null,
+   "addedAt": "2026-12-17",
+   "firstSeen": true
+  },
+  {
+   "id": "Zy1haS1hZ2VudHMv",
+   "company": "Uber",
+   "companyId": "uber",
+   "title": "Securing AI Agents: Lessons From Real-World Deployment",
+   "url": "https://www.uber.com/us/en/blog/securing-ai-agents/",
+   "date": "2026-12-17",
+   "excerpt": "",
+   "categories": [
+    "Infrastructure",
+    "AI / ML"
+   ],
+   "score": 4,
+   "summary": null,
+   "addedAt": "2026-12-17",
+   "firstSeen": true
+  },
+  {
+   "id": "luZy1xdWFudG9uLw",
+   "company": "Uber",
+   "companyId": "uber",
+   "title": "Making Every Core Count: In Pursuit Of Faster Apache Spark Jobs at Uber",
+   "url": "https://www.uber.com/us/en/blog/uber-benchmarking-quanton/",
+   "date": "2026-12-17",
+   "excerpt": "",
+   "categories": [
+    "Scaling"
+   ],
+   "score": 3,
+   "summary": null,
+   "addedAt": "2026-12-17",
+   "firstSeen": true
+  },
+  {
+   "id": "jaC1wbGF0Zm9ybS8",
+   "company": "Uber",
+   "companyId": "uber",
+   "title": "Freight Search: Composing a Shared Search Index from Independently Owned Fragments",
+   "url": "https://www.uber.com/us/en/blog/high-performance-search-platform/",
+   "date": "2026-12-17",
+   "excerpt": "",
+   "categories": [
+    "Database"
+   ],
+   "score": 2,
+   "summary": null,
+   "addedAt": "2026-12-17",
+   "firstSeen": true
+  },
+  {
+   "id": "ycy1iaW5kaW5ncy8",
+   "company": "Cloudflare",
+   "companyId": "cloudflare",
+   "title": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
+   "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
+   "date": "2026-12-16",
+   "excerpt": "Authenticate Workers to AWS, Google Cloud, Anthropic, and OpenAI with zero static keys, and without exposing OIDC JWTs or short-lived access tokens to your code, logs, or",
+   "categories": [
+    "Infrastructure",
+    "Architecture",
+    "Security"
+   ],
+   "score": 3,
+   "summary": null,
+   "addedAt": "2026-12-17"
+  },
+  {
+   "id": "YWM2YTFhYTIyMWI3",
+   "company": "Lyft",
+   "companyId": "lyft",
+   "title": "The Long Way Back to Industry",
+   "url": "https://eng.lyft.com/the-long-way-back-to-industry-ac6a1aa221b7",
+   "date": "2026-12-16",
+   "excerpt": "Most career stories move in one direction. Someone finishes school, enters the workforce, and discovers what the “real world” is like. Mine took a longer route, following Joseph Campbell’s hero’s journey : leaving the ordinary world, crossing into the unknown, enduring six years of trials disguised as graduate education, and eventually returning to where I began, older and wiser. My ordinary world was industry. I…",
+   "categories": [
+    "Scaling"
+   ],
+   "score": 2,
+   "summary": null,
+   "addedAt": "2026-12-17"
+  },
+  {
+   "id": "A5YTgzNWQ2MzM1YQ",
+   "company": "Netflix",
+   "companyId": "netflix",
+   "title": "How Netflix Sees Inside GenAI Requests",
+   "url": "https://netflixtechblog.com/how-netflix-sees-inside-genai-requests-09a835d6335a",
+   "date": "2026-12-15",
+   "excerpt": "By Dharamendra Kumar , Luis Pollo and David Leen . Introduction At Netflix, understanding a GenAI interaction requires more than its latency or status code. Engineers need to inspect what an application sent to a model or tool and what came back. Our centralized gateways provide a common place to observe those exchanges, but turning them into analytical records introduces work that competes with serving requests.…",
+   "categories": [
+    "New System",
+    "Scaling",
+    "Streaming",
+    "Infrastructure"
+   ],
+   "score": 9,
+   "summary": null,
+   "addedAt": "2026-12-17"
+  },
+  {
+   "id": "jOGY2ZTRjNTA1ZTc",
+   "company": "Netflix",
+   "companyId": "netflix",
+   "title": "Isolating, observing and controlling AI agents",
+   "url": "https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7",
+   "date": "2026-12-15",
+   "excerpt": "How Netflix sandboxed agents without slowing developers down Alex Burnos , Ian Haken , Josh Leder , Justice Cassel , Scott Behrens At Netflix we embrace AI agents for tasks ranging from internal productivity to member-facing workflows. Our infrastructure trusts developers. When agents act on a developer’s behalf, they inherit that trust without the judgment the developer would bring. To make the problem more…",
+   "categories": [
+    "Migration",
+    "Architecture",
+    "AI / ML",
+    "Security"
+   ],
+   "score": 6,
+   "summary": null,
+   "addedAt": "2026-12-17"
+  },
+  {
+   "id": "bWEtcGxhdGZvcm0v",
+   "company": "Figma",
+   "companyId": "figma",
+   "title": "How we brought code to the Figma platform",
+   "url": "https://www.figma.com/blog/how-we-brought-code-to-the-figma-platform/",
+   "date": "2026-12-15",
+   "excerpt": "Over the past two years, we’ve expanded how you can build with code in Figma: from a static site builder to a full-stack code platform. To support this evolution, we’ve built new infrastructure and platforms that bring design and code together on the canvas. Here’s what we’ve learned along the",
+   "categories": [
+    "Architecture"
+   ],
+   "score": 3,
+   "summary": null,
+   "addedAt": "2026-12-17"
+  },
+  {
+   "id": "tbWV0YS1zY2FsZS8",
+   "company": "Meta",
+   "companyId": "meta",
+   "title": "From Batch to Streaming: Reusing a Migration Methodology at Meta Scale",
+   "url": "https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale/",
+   "date": "2026-12-14",
+   "excerpt": "We’re sharing how we applied the methodology we recently used to migrate Meta’s data ingestion system to the migration of our ads ranking data pipelines. This post covers what we reused, what we had to build from scratch, and where we see opportunities to make the next migration easier still. In our previous post, we [...] Read More... The post From Batch to Streaming: Reusing a Migration Methodology at Meta Scale…",
+   "categories": [
+    "Migration",
+    "New System",
+    "Scaling",
+    "Streaming"
+   ],
+   "score": 10,
+   "summary": null,
+   "addedAt": "2026-12-17"
+  },
+  {
+   "id": "uZGVkLW1lbW9yeS8",
+   "company": "Datadog",
+   "companyId": "datadog",
+   "title": "Scaling API security findings with streaming and bounded memory",
+   "url": "https://www.datadoghq.com/blog/engineering/scaling-api-security-findings-with-streaming-and-bounded-memory/",
+   "date": "2026-12-14",
+   "excerpt": "Learn how Datadog redesigned its API findings pipeline with streaming and bounded memory to process millions of endpoints and support compliance at",
+   "categories": [
+    "Scaling",
+    "Streaming",
+    "Architecture",
+    "Security"
+   ],
+   "score": 6,
+   "summary": null,
+   "addedAt": "2026-12-17"
+  },
+  {
+   "id": "3NWZmOWYxMzYwMjQ",
+   "company": "Lyft",
+   "companyId": "lyft",
+   "title": "Meet the Builder: Introducing the Applied Scientist Role at Lyft Data Science",
+   "url": "https://eng.lyft.com/meet-the-builder-introducing-the-applied-scientist-role-at-lyft-data-science-75ff9f136024",
+   "date": "2026-12-14",
+   "excerpt": "Written by Maria Rice and Hao Yi Ong If you’ve read our earlier post on interviewing with Lyft Data Science , you know scientists at Lyft have traditionally fallen into two archetypes: Decisions and Algorithms. Today we’re excited to introduce a third member of the family: the Applied Scientist ! This post covers what the role is, how it differs from our other tracks, and what to expect if you decide to interview…",
+   "categories": [
+    "New System",
+    "Architecture",
+    "AI / ML"
+   ],
+   "score": 5,
+   "summary": null,
+   "addedAt": "2026-12-17"
+  },
+  {
+   "id": "5LWRpc2NvdmVyeS8",
+   "company": "Meta",
+   "companyId": "meta",
+   "title": "Exploring AI-Assisted Privacy Vulnerability Discovery",
+   "url": "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/",
+   "date": "2026-12-14",
+   "excerpt": "Part of privacy compliance is continuously testing for privacy vulnerabilities — checking whether implementations meet the privacy requirements they are built against. We’re experimenting with an AI-assisted pipeline that takes our large library of privacy requirements as input, makes them specific enough to test, and tests them against our codebase. By bringing the AI-assisted techniques [...] Read More... The post…",
+   "categories": [
+    "AI / ML",
+    "Security"
+   ],
+   "score": 2,
+   "summary": null,
+   "addedAt": "2026-12-17"
+  },
   {
    "id": "2aWJlLWNvZGluZy8",
    "company": "Uber",
@@ -338,7 +591,7 @@
    ],
    "score": 5,
    "summary": null,
-   "addedAt": "2026-12-14"
+   "addedAt": "2026-12-17"
   },
   {
    "id": "seXRpY3MtYWdlbnQ",
@@ -355,7 +608,7 @@
    ],
    "score": 5,
    "summary": null,
-   "addedAt": "2026-12-14"
+   "addedAt": "2026-12-17"
   },
   {
    "id": "UtcnVtLXphcmF6Lw",
@@ -388,7 +641,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-14"
+   "addedAt": "2026-12-17"
   },
   {
    "id": "uZWVyaW5nL3J1c3Q",
@@ -473,7 +726,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-14"
+   "addedAt": "2026-12-17"
   },
   {
    "id": "MWQ1ODhiNzcyZjFl",
@@ -490,7 +743,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-14"
+   "addedAt": "2026-12-17"
   },
   {
    "id": "c2VuZGluZy1sZXNz",
@@ -507,7 +760,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-14"
+   "addedAt": "2026-12-17"
   },
   {
    "id": "bW9yeS1zZWFyY2gv",
@@ -571,7 +824,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-14"
+   "addedAt": "2026-12-17"
   },
   {
    "id": "nL3RyZWV3YWxrZXI",
@@ -654,7 +907,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-14"
+   "addedAt": "2026-12-17"
   },
   {
    "id": "vZi10aGUtY29kZS8",
@@ -686,7 +939,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-14"
+   "addedAt": "2026-12-17"
   },
   {
    "id": "ZS13aXRoLXNwYXJr",
@@ -752,7 +1005,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-14"
+   "addedAt": "2026-12-17"
   },
   {
    "id": "VyaW5nL3dlYm1jcA",
@@ -800,7 +1053,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-14"
+   "addedAt": "2026-12-17"
   },
   {
    "id": "ljcy1xdWVyaWVzLw",
@@ -884,7 +1137,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-14"
+   "addedAt": "2026-12-17"
   },
   {
    "id": "lLWFnZS1vZi1haS8",
@@ -932,7 +1185,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-14"
+   "addedAt": "2026-12-17"
   },
   {
    "id": "LWNsb3VkZmxhcmUv",
@@ -999,22 +1252,6 @@
    "score": 7,
    "summary": null,
    "addedAt": "2026-12-02"
-  },
-  {
-   "id": "wZW4tY2xhaXJpYy8",
-   "company": "Cloudflare",
-   "companyId": "cloudflare",
-   "title": "An updated Clairic and Clairic-flash are now open-weight, from the new Workers AI Superintelligence team",
-   "url": "https://blog.cloudflare.com/open-clairic/",
-   "date": "2026-11-18",
-   "excerpt": "Clairic graduates from preview, while Clairic-flash joins the repertoire on Workers AI. We’re doing an open-weight release for both extraction",
-   "categories": [
-    "New System",
-    "AI / ML"
-   ],
-   "score": 3,
-   "summary": null,
-   "addedAt": "2026-12-14"
   },
   {
    "id": "hZ2VudGljLWFwcHM",
@@ -1143,7 +1380,7 @@
    ],
    "score": 2,
    "summary": null,
-   "addedAt": "2026-12-14"
+   "addedAt": "2026-12-17"
   },
   {
    "id": "haS10cmFpbmluZy8",
@@ -1307,7 +1544,7 @@
    ],
    "score": 3,
    "summary": null,
-   "addedAt": "2026-12-14"
+   "addedAt": "2026-12-17"
   },
   {
    "id": "aW5nLXF1ZXBheGEv",
@@ -1476,7 +1713,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-14"
+   "addedAt": "2026-12-17"
   },
   {
    "id": "c2lkZS1kcm9wYm94",
@@ -1492,7 +1729,7 @@
    ],
    "score": 4,
    "summary": null,
-   "addedAt": "2026-12-14"
+   "addedAt": "2026-12-17"
   },
   {
    "id": "tZGVsZWdhdGlvbi8",
